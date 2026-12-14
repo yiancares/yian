@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#34BCB4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>怡安救護站 · 工區救護站班表系統</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+
+<!-- ============================================================= -->
+<!--  資料區 (SEED DATA)                                            -->
+<!--  ※ 一般使用請按畫面右上「編輯」直接修改,改完按「下載最新檔案」 -->
+<!-- ============================================================= -->
+<script type="application/json" id="seed-data">
+{
+  "company": {
+    "name": "怡安救護站",
+    "subtitle": "工區救護站 · 班表與管理規定系統"
+  },
+  "signin": {
+    "title": "GOOGLE 線上簽到表",
+    "note": "每日上班請務必記得 LINE 打卡,並完成線上簽到。",
+    "url": "https://docs.google.com/spreadsheets/d/1kV-lG1bEJDQLd9FjRvo8TP5Tw4AzJTTiK9m2_YEUVVQ/edit?gid=16520454#gid=16520454"
+  },
+  "stations": [
+    {
+      "id": "st-aatt2",
+      "name": "漢唐 AATT2 救護站",
+      "tag": "日班・夜班",
+      "address": "臺中市后里區后里里后科路二段 345 號",
+      "phone": "0933-718463",
+      "supervisor": "",
+      "dept": "怡安AATT2",
+      "caseNo": "G370",
+      "noteSections": [
+        {
+          "title": "注意事項",
+          "body": "▸ 目前救護站暫時設置在工務所內,進入前先至 UIS EHS 辦公室取鑰匙開門(鑰匙掛在進門左手邊白板下方)。\n\n▸ 負責救護的工區為 F16、TCP2、AATT2,值勤時間請一律在工務所內待命;若離開救護站,請隨身攜帶公務手機。\n\n▸ 若須進入工區救護,須配戴個人防護具(工地帽、護目鏡、反光背心、安全鞋)方可進入。\n　– 救護站有放一組公用的(工地帽 + 背心),沒有此裝備者可先借用;在救護站內可先脫下,只要離開救護站一定要穿戴在身上。若借用公用的,下班時務必記得歸還。\n\n▸ 汽、機車停車 → 可停放在工務所的停車場內,請勿任意違規停放。\n\n▸ 工務所內有飲水機、飲料、零食販賣機,周邊並無商店;上班請自備值勤時間內個人需要的食物與衛生用品。私人物品請放在藍色蓋子的置物箱內。"
+        },
+        {
+          "title": "漢唐＊后里救護站 — 工作常規",
+          "body": "1. 上下班請於「漢唐＊后里救護站」群組打卡\n　• 7:50 上班時 → AATT2救護站救護員已上班\n　• 15:50 換班時 → 夜班接班者打卡:AATT2救護站救護員已換班(16:00 白班人員直接下班)\n　• 24:00 下班時 → AATT2救護站救護員已下班\n　※ 每日上班也要記得上去 Google 表單簽到。\n\n2. 公務機〈0933-718463〉需隨時保持有電狀態。\n\n3. 每週一「白班」AED 功能測試並拍照上傳「漢唐＊后里救護站」群組,並回報餘電量。\n\n4. 〔每班〕清點醫、耗材數量並做記錄與簽名。每月 28 日請白班清點備品(數量、有效期限),過期的丟棄,數量不足的請從耗材庫存抽屜取出,補充至救護包。\n\n5. 出勤表填寫請注意:\n　部門(工地):怡安AATT2\n　工地案號:G370\n　每日填寫一份(白 + 黃共 2 頁),避免複印請先撕下一份再進行書寫,字跡請務必清晰工整(請款用),以 24 小時制填寫 →\n　　白班 07:50 ~ 16:00\n　　夜班 15:50 ~ 24:00\n\n6. 每日出勤表「夜班」於下班前拍照上傳「怡安-中區救護站」群組 - AATT2出勤表 - 相簿。\n\n7. 救護狀況處理完成後,需上傳至少 3 張照片至「漢唐＊后里救護站」相簿 - AATT2救護記錄 -\n　(1) 患者背章(有公司及個人名)\n　(2) 患處狀況(傷口)\n　(3) 完整的救護記錄單\n　※ 若在未執行救護的狀況下使用了耗材(例如幫工人舊傷口換藥…),請將使用的耗材填寫在耗材紀錄表。\n\n8. 若同仁上班有帶食物需冷藏,可暫放救護站內的冰箱;當日若未食用完畢,下班離開時請記得帶走。\n\n9. 下班前請順手將垃圾拿去倒,桌面物品復歸原位、排放整齊,再次確認冷氣關閉、插座電源關閉,門要「鎖上」後才離開。\n\n※ 美光與漢唐主管不時巡視,上班時間請保持精神警覺。",
+          "images": [
+            {
+              "src": "aimg_1",
+              "caption": "救護站鑰匙位置:鑰匙放在 UIS EHS 辦公室內,掛在進門左手邊的白板下方。"
+            },
+            {
+              "src": "aimg_3",
+              "caption": "鑰匙歸還:開門後請立即將鑰匙掛回原處(白板下方掛鉤)。"
+            },
+            {
+              "src": "aimg_2",
+              "caption": "負責救護工區範圍:F16、AATT2、TCP2(衛星圖標示)。"
+            },
+            {
+              "src": "aimg_4",
+              "caption": "裝備與物品擺放:共用的帽子、背心放在此紙盒內;私人物品請放在箱子內;盒內零食請自行取用。"
+            },
+            {
+              "src": "aimg_5",
+              "caption": "救護裝備樣式:救護帽(前/後/左/右)與救護員反光背心。"
+            },
+            {
+              "src": "aimg_8",
+              "caption": "員工出勤表 填寫範本:部門 怡安AATT2、案號 G370;白班 07:50~16:00、夜班 15:50~24:00。"
+            },
+            {
+              "src": "aimg_6",
+              "caption": "耗材清點表:每班清點,維持表訂數量即可。"
+            },
+            {
+              "src": "aimg_7",
+              "caption": "耗材庫存箱:數量不足時由此補充至救護包。"
+            }
+          ]
+        }
+      ],
+      "month": {
+        "label": "2026 年 6 月",
+        "shifts": [
+          "白 8~16",
+          "夜 16~24"
+        ],
+        "weeks": [
+          {
+            "dates": [
+              "6/1",
+              "6/2",
+              "6/3",
+              "6/4",
+              "6/5",
+              "6/6",
+              "6/7"
+            ],
+            "cells": [
+              [
+                "楊玟真",
+                "陳貞汝",
+                "侯怡如",
+                "陳摯恆",
+                "巫昕潔",
+                "楊玟真",
+                "鄭純敏"
+              ],
+              [
+                "簡嘉呈",
+                "江旻豪",
+                "謝菀婷",
+                "黃琬媚",
+                "鄭純敏",
+                "詹釗月",
+                "江旻豪"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/8",
+              "6/9",
+              "6/10",
+              "6/11",
+              "6/12",
+              "6/13",
+              "6/14"
+            ],
+            "cells": [
+              [
+                "陳貞汝",
+                "陳貞汝",
+                "黃琬媚",
+                "曾勝隆",
+                "巫昕潔",
+                "蔡宜珊",
+                "簡嘉呈"
+              ],
+              [
+                "陳摯恆",
+                "簡嘉呈",
+                "江旻豪",
+                "黃琬媚",
+                "侯怡如",
+                "侯怡如",
+                "黃琬媚"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/15",
+              "6/16",
+              "6/17",
+              "6/18",
+              "6/19",
+              "6/20",
+              "6/21"
+            ],
+            "cells": [
+              [
+                "曾勝隆",
+                "徐薏珊",
+                "楊玟真",
+                "侯怡如",
+                "詹釗月",
+                "侯怡如",
+                "李岳勳"
+              ],
+              [
+                "楊敏伶",
+                "謝菀婷",
+                "謝菀婷",
+                "謝菀婷",
+                "蔡宜珊",
+                "詹釗月",
+                "簡嘉呈"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/22",
+              "6/23",
+              "6/24",
+              "6/25",
+              "6/26",
+              "6/27",
+              "6/28"
+            ],
+            "cells": [
+              [
+                "陳貞汝",
+                "曾勝隆",
+                "侯怡如",
+                "陳摯恆",
+                "楊玟真",
+                "蔡宜珊",
+                "陳摯恆"
+              ],
+              [
+                "簡嘉呈",
+                "詹釗月",
+                "黃琬媚",
+                "沈柏方",
+                "侯怡如",
+                "侯怡如",
+                "黃琬媚"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/29",
+              "6/30",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "cells": [
+              [
+                "陳貞汝",
+                "巫昕潔",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ],
+              [
+                "沈柏方",
+                "徐薏珊",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "embeds": [
+        {
+          "label": "救護站位置",
+          "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14542.922708062719!2d120.7272628236717!3d24.3210276581006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34691b4af3cb8d81%3A0x4be9ddbad1b78e9b!2z5ryi5ZSQ5bel5YuZ5omA!5e0!3m2!1szh-TW!2stw!4v1780208382086!5m2!1szh-TW!2stw"
+        }
+      ]
+    },
+    {
+      "id": "st-p6",
+      "name": "榮工 P6 救護站",
+      "tag": "日班",
+      "address": "臺中市后里區甲后路一段 456 巷 16 弄 13 號",
+      "phone": "",
+      "supervisor": "",
+      "dept": "",
+      "caseNo": "",
+      "noteSections": [
+        {
+          "title": "注意事項",
+          "body": "▸ 若需進入工區執行救護,須配戴個人防護具(工地帽、護目鏡、反光背心、安全鞋)方可進入。\n\n▸ 工務所內有飲水機,上班請自備值勤時間內個人需要的食物與衛生用品。\n\n▸ 附近免費停車場位置:甲后路 355 巷 21 號(見上方地圖按鈕)。"
+        },
+        {
+          "title": "榮工P6救護站 — 工作常規",
+          "body": "1. 上下班請於「榮工P6救護站」群組打卡\n　• 7:50 上班時 → P6救護站救護員已上班\n　• 16:00 下班時 → P6救護站救護員已下班\n　※ 每日上班也要記得上去 Google 表單簽到。\n\n2. 目前暫不需點班,待救護站貨櫃及所有醫、耗材都到期後再開始點。\n\n3. 出勤表填寫請注意:\n　字跡請務必清晰工整(請款用),以 24 小時制填寫 →\n　　白班 07:50 ~ 16:00\n　每日出勤表於下班前拍照上傳「怡安＊中區救護站」群組 - P6出勤表 - 相簿。\n\n4. 救護狀況處理完成後,需上傳至少 3 張照片至「榮工P6救護站」相簿 - P6救護記錄 -\n　(1) 患者背章(有公司及個人名)\n　(2) 患處狀況(傷口)\n　(3) 完整的救護記錄單\n　※ 若在未執行救護的狀況下使用了耗材(例如幫工人舊傷口換藥…),請將使用的耗材填寫在耗材使用記錄表。"
+        }
+      ],
+      "month": {
+        "label": "2026 年 6 月",
+        "shifts": [
+          "白 8~16"
+        ],
+        "weeks": [
+          {
+            "dates": [
+              "6/1",
+              "6/2",
+              "6/3",
+              "6/4",
+              "6/5",
+              "6/6",
+              "6/7"
+            ],
+            "cells": [
+              [
+                "侯怡如",
+                "巫昕潔",
+                "曾勝隆",
+                "陳貞汝",
+                "侯怡如",
+                "蔡宜珊",
+                "簡嘉呈"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/8",
+              "6/9",
+              "6/10",
+              "6/11",
+              "6/12",
+              "6/13",
+              "6/14"
+            ],
+            "cells": [
+              [
+                "侯怡如",
+                "巫昕潔",
+                "楊玟真",
+                "陳貞汝",
+                "曾勝隆",
+                "吳振亦",
+                "陳摯恆"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/15",
+              "6/16",
+              "6/17",
+              "6/18",
+              "6/19",
+              "6/20",
+              "6/21"
+            ],
+            "cells": [
+              [
+                "侯怡如",
+                "巫昕潔",
+                "侯怡如",
+                "陳貞汝",
+                "侯怡如",
+                "陳貞汝",
+                "黃琬媚"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/22",
+              "6/23",
+              "6/24",
+              "6/25",
+              "6/26",
+              "6/27",
+              "6/28"
+            ],
+            "cells": [
+              [
+                "侯怡如",
+                "巫昕潔",
+                "楊玟真",
+                "黃琬媚",
+                "巫昕潔",
+                "楊玟真",
+                "詹釗月"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/29",
+              "6/30",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "cells": [
+              [
+                "侯怡如",
+                "楊玟真",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "embeds": [
+        {
+          "label": "救護站位置",
+          "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3636.055460753516!2d120.72485970000001!3d24.309700499999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34691abb40125059%3A0xa14d8cc6d8915e70!2zNDIx6Ie65Lit5biC5ZCO6YeM5Y2A576p5b636YeM55Sy5ZCO6Lev5LiA5q61NDU25be3MTblvIQxM-iZnw!5e0!3m2!1szh-TW!2stw!4v1780208506027!5m2!1szh-TW!2stw"
+        },
+        {
+          "label": "免費停車場",
+          "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3636.098700402521!2d120.7246539!3d24.3081921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34691abca14170bb%3A0xe34acf84f571ea3e!2zNDIx6Ie65Lit5biC5ZCO6YeM5Y2A576p5b636YeM55Sy5ZCO6LevMzU15be3MjHomZ8!5e0!3m2!1szh-TW!2stw!4v1780208540518!5m2!1szh-TW!2stw"
+        }
+      ]
+    },
+    {
+      "id": "st-tongluo",
+      "name": "漢唐 銅鑼救護站",
+      "tag": "日班",
+      "address": "苗栗縣銅鑼鄉銅科五路 8 號",
+      "phone": "0965-465379",
+      "supervisor": "",
+      "dept": "怡安",
+      "caseNo": "G570",
+      "noteSections": [
+        {
+          "title": "注意事項",
+          "body": "▸ 若需停車證,請私訊巫采縈護理長協助。\n▸ 每日出勤表請協助放置對面辦公室。\n▸ 請勿將機車騎到工務所前面停放,機車停車位在大門入口右手邊;也請勿直接騎經過互助工具箱會議的現場,如需載運物品請繞道,感謝配合。\n\n▸ 目前救護站暫時設置在工務所。\n\n▸ 若需進工區執行救護,須配戴個人防護具(工地帽、護目鏡、反光背心、安全鞋)方可進入。\n\n▸ 汽、機車停車 → 持停車證可停放在漢唐工務所的停車場內,請勿任意違規停放。\n\n▸ 工務所內有飲水機、零食與飲料販賣機,上班請自備值勤時間內個人需要的食物與衛生用品。"
+        },
+        {
+          "title": "漢唐＊銅鑼救護站 — 工作常規",
+          "body": "1. 上下班請於「漢唐＊銅鑼救護站」群組留言打卡時間\n　• 7:50 上班時 → 救護站救護員已上班\n　• 16:00 下班時 → 救護站救護員已下班\n　※ 每日上班也要記得上去 Google 表單簽到。\n\n2. 公務機(0965-465379)值勤時間請隨身攜帶,並保持開機及電力充足狀態。\n\n3. 每週一「白班」AED 功能測試並拍照上傳「漢唐＊銅鑼救護站」群組,並回報餘電量。\n　〔每班〕清點醫、耗材數量並做記錄與簽名。每月 28 日請白班清點備品(數量、有效期限),過期的丟棄,不足耗材請填申請表交鋐泰採購。\n\n4. 出勤表填寫請注意:\n　工地(部門):怡安\n　工地案號:G570\n　每日填寫一份(白 + 黃共 2 頁),避免複印請先撕下一份再進行書寫,字跡請務必清晰工整(請款用),以 24 小時制填寫 →\n　　白班 07:50 ~ 16:00\n　每日出勤表於下班前拍照上傳「怡安-中區救護站」群組 - 銅鑼出勤表 - 相簿。\n\n5. 救護狀況處理完成後,需上傳至少 3 張照片至「漢唐＊銅鑼救護站」相簿 - 銅鑼救護記錄 -\n　(1) 患者背章(有公司及個人名)\n　(2) 患處狀況(傷口)\n　(3) 完整的救護記錄單\n　※ 若在未執行救護的狀況下使用了耗材(例如幫工人舊傷口換藥…),請將使用的耗材填寫在耗材使用記錄表。\n\n6. 下班前請將桌面物品復歸原位、排放整齊,順手將垃圾拿去倒,然後再次確認冷氣關閉、插座電源關閉,才離開。",
+          "images": [
+            {
+              "src": "timg_1",
+              "caption": "廠區位置圖:C 棟為 UIS 緊急救護站,D 棟為 UIS 工具箱會議地點(A 棟、B 棟為互助營造)。"
+            },
+            {
+              "src": "timg_2",
+              "caption": "停車指引:進大門後往前為汽車停車場,往右邊為機車停車場。"
+            },
+            {
+              "src": "timg_3",
+              "caption": "機車停車場:大門進入後馬上往右邊騎,即可看到機車停車場。"
+            },
+            {
+              "src": "timg_4",
+              "caption": "工具箱會議地點:旁邊設有飲水機與零食、飲料販賣機。"
+            },
+            {
+              "src": "timg_5",
+              "caption": "每日出勤表:簽好後請拿到 UIS EHS 辦公室,放在指定位置(櫃上紙盒)。"
+            }
+          ]
+        }
+      ],
+      "month": {
+        "label": "2026 年 6 月",
+        "shifts": [
+          "白 8~16"
+        ],
+        "weeks": [
+          {
+            "dates": [
+              "6/1",
+              "6/2",
+              "6/3",
+              "6/4",
+              "6/5",
+              "6/6",
+              "6/7"
+            ],
+            "cells": [
+              [
+                "謝菀婷",
+                "巫采縈",
+                "歐陽成",
+                "巫采縈",
+                "巫采縈",
+                "簡嘉呈",
+                "吳振亦"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/8",
+              "6/9",
+              "6/10",
+              "6/11",
+              "6/12",
+              "6/13",
+              "6/14"
+            ],
+            "cells": [
+              [
+                "巫采縈",
+                "巫采縈",
+                "歐陽成",
+                "歐陽成",
+                "巫采縈",
+                "鍾昊廷",
+                "吳振亦"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/15",
+              "6/16",
+              "6/17",
+              "6/18",
+              "6/19",
+              "6/20",
+              "6/21"
+            ],
+            "cells": [
+              [
+                "簡嘉呈",
+                "吳姍樺",
+                "鍾昊廷",
+                "鍾昊廷",
+                "吳振亦",
+                "吳振亦",
+                "陳摯恆"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/22",
+              "6/23",
+              "6/24",
+              "6/25",
+              "6/26",
+              "6/27",
+              "6/28"
+            ],
+            "cells": [
+              [
+                "歐陽成",
+                "吳姍樺",
+                "鍾昊廷",
+                "巫采縈",
+                "簡嘉呈",
+                "吳振亦",
+                "吳振亦"
+              ]
+            ]
+          },
+          {
+            "dates": [
+              "6/29",
+              "6/30",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "cells": [
+              [
+                "歐陽成",
+                "簡嘉呈",
+                "",
+                "",
+                "",
+                "",
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "embeds": [
+        {
+          "label": "救護站位置",
+          "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3631.5952001928563!2d120.7535544!3d24.464825899999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3469074b841cf96d%3A0x21160a6c68768bfa!2zMzY26IuX5qCX57ij6YqF6ZG86YSJ5Lmd5rmW5p2R6YqF56eR5LqU6LevOOiZnw!5e0!3m2!1szh-TW!2stw!4v1780208560739!5m2!1szh-TW!2stw"
+        }
+      ]
+    }
+  ],
+  "regulations": [
+    {
+      "title": "預約排班規定",
+      "body": "上班時間(更新日 115.05.31,若有新增班別會在群組內通知):\n\n▸ 漢唐 銅鑼廠區　08:00 – 16:00\n▸ 漢唐 AATT2 廠區　08:00 – 16:00、16:00 – 24:00\n▸ 榮工 P6 廠區　　08:00 – 16:00\n\n開放預班會在群組內通知。\n通知後請 Line 巫采縈護理長。\n\n【預班格式】(填寫:班別 + 日期)\n‧ 銅鑼廠區 8~16\n‧ 后里區 8~16\n‧ 后里區 16~24",
+      "items": []
+    },
+    {
+      "title": "新進人員辦卡、在職人員換卡須知",
+      "body": "【美光黑卡識別證 考試時間】\n每週一至週五,每天 4 場次\n1. 08:15 ~ 10:00\n2. 10:15 ~ 12:00\n3. 13:15 ~ 15:00(儘量不排)\n4. 15:15 ~ 17:00\n\n考試地點:后里美光\n\n【提醒】\n考試當日請提早 1 小時到漢唐工務所(臺中市后里區后科路二段 345 號)。\n進 UIS EHS 辦公室找「緗婕」,確認資料完整後,她會帶你進美光考試。\n\n【記得攜帶】\n1. 雙證件\n2. 勞保在保證明資料\n3. 兩套衣物(方便現場拍照)\n\n【到考試教室會檢查】\n1. 身份證(核對身份)\n2. 會問你業主(就說是漢唐)\n3. 勞保在保證明,需呈現姓名與完整身份證字號(最好先列印出來帶去)\n4. 上課照片(開手機給她看)\n5. 上課教材(在工作群記事本內有張貼)\n\n※ 若已有「職安卡」就帶去,可取代第 4、5 項。\n\n※ 勞保、公保在保證明申請步驟請參看圖示。",
+      "items": [],
+      "imageGroups": [
+        {
+          "title": "勞保、公保 在保證明 申請步驟圖示",
+          "images": [
+            "img_1",
+            "img_2",
+            "img_3",
+            "img_4",
+            "img_5",
+            "img_6",
+            "img_7"
+          ]
+        },
+        {
+          "title": "上課教材(工作環境暨危害因素告知)",
+          "images": [
+            "img_8",
+            "img_9",
+            "img_10",
+            "img_11"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "出勤與交接班",
+      "body": "",
+      "items": [
+        "依班表到站值勤,需提前 10 分鐘完成交接班程序。",
+        "請著個人 PPE(工地帽 + 反光背心 + 護目鏡 + 鋼頭安全鞋)進工區救護站值勤。",
+        "交接班時請逐項清點救護站裝備與耗材,並於點班本簽名。",
+        "請假需於 24 小時前提出,緊急狀況請立即電話通報護理長。",
+        "不得擅自更改班表,調、代班需雙方協調好後告知護理長,由護理長修改班表。"
+      ]
+    },
+    {
+      "title": "現場勤務規範",
+      "body": "",
+      "items": [
+        "駐站期間維持儀容整潔,並配戴識別證。",
+        "接獲通報後依標準作業流程出勤,並完整填寫救護紀錄表。",
+        "嚴禁於勤務時間飲酒、離站脫崗或從事與職務無關事項。",
+        "與工區安衛人員保持聯繫,熟悉工區地形與緊急後送路線。"
+      ]
+    }
+  ]
+}
+</script>
+
+<!-- 圖片庫(代號 → 圖片;體積大但幾乎不變,留在檔案內,不上雲端) -->
+<script type="application/json" id="image-data">
+{"aimg_1": "DATAURI", "aimg_3": "DATAURI", "aimg_2": "DATAURI", "aimg_4": "DATAURI", "aimg_5": "DATAURI", "aimg_8": "DATAURI", "aimg_6": "DATAURI", "aimg_7": "DATAURI", "img_1": "DATAURI", "img_2": "DATAURI", "img_3": "DATAURI", "img_4": "DATAURI", "img_5": "DATAURI", "img_6": "DATAURI", "img_7": "DATAURI", "img_8": "DATAURI", "img_9": "DATAURI", "img_10": "DATAURI", "img_11": "DATAURI", "timg_1": "DATAURI", "timg_2": "DATAURI", "timg_3": "DATAURI", "timg_4": "DATAURI", "timg_5": "DATAURI", "mz_1": "DATAURI", "mz_2": "DATAURI", "mz_3": "DATAURI", "mz_4": "DATAURI", "mz_5": "DATAURI", "mz_6": "DATAURI", "mz_7": "DATAURI"}
+</script>
+
+<!-- ============================================================= -->
+<!--  Firebase 雲端設定                                             -->
+<!--  ※ 請把下面 6 行換成你自己的 Firebase 設定(從 Firebase 控制台複製)※ -->
+<!--    換好之後,主管登入修改就會即時同步到雲端,所有人都看得到。       -->
+<!--    在還沒換之前,本檔仍可正常瀏覽與「下載最新檔案」(離線模式)。     -->
+<!-- ============================================================= -->
+<script>
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDYkgWftFU_rwb9cEz56KI9ezk_ZhtDFAI",
+  authDomain: "yian-36d8e.firebaseapp.com",
+  projectId: "yian-36d8e",
+  storageBucket: "yian-36d8e.firebasestorage.app",
+  messagingSenderId: "616267156198",
+  appId: "1:616267156198:web:2af4d9bd03d0ede54c0927"
+};
+// 這份檔案在雲端的識別名稱(中部=central、南部=south,兩份請勿相同)
+const DATA_KEY = "central";
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+<style>
+:root{
+  --coral:#E07A82; --coral-deep:#C75F68;
+  --teal:#34BCB4;  --teal-deep:#1F9E97;
+  --ink:#2C3340;   --slate:#5B6472;  --muted:#9AA3B2;
+  --bg:#F3F5F8;     --card:#FFFFFF;   --line:#E5E9EF;  --line-soft:#EEF1F5;
+  --shadow:0 1px 2px rgba(44,51,64,.04), 0 8px 24px rgba(44,51,64,.06);
+  --shadow-lg:0 4px 12px rgba(44,51,64,.08), 0 18px 48px rgba(44,51,64,.10);
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-size:106%;}
+body{
+  font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;
+  background:var(--bg); color:var(--ink);
+  line-height:1.65; -webkit-font-smoothing:antialiased; min-height:100vh;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(900px 500px at 88% -8%, rgba(52,188,180,.10), transparent 60%),
+    radial-gradient(800px 500px at -5% 110%, rgba(224,122,130,.10), transparent 60%);
+}
+h1,h2,h3,.serif{font-family:"Noto Serif TC",serif;}
+a{color:inherit;}
+
+/* ---------- Header ---------- */
+header{position:sticky; top:0; z-index:50;
+  background:rgba(255,255,255,.86); backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top);}
+header .accent{height:4px;background:linear-gradient(90deg,var(--coral),var(--teal));}
+.head-inner{max-width:1280px; margin:0 auto; padding:13px 22px;
+  display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:12px;}
+.brand img{width:46px;height:46px;border-radius:12px;object-fit:contain;
+  background:#fff;padding:5px;box-shadow:var(--shadow);}
+.brand .txt h1{font-size:1.3rem;font-weight:900;letter-spacing:.5px;line-height:1.1;}
+.brand .txt .sub{font-size:.72rem;color:var(--muted);letter-spacing:.5px;margin-top:2px;}
+.head-actions{margin-left:auto;display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
+.date-chip{font-size:.76rem;color:var(--slate);background:var(--line-soft);
+  padding:8px 13px;border-radius:999px;font-variant-numeric:tabular-nums;}
+.btn{font-family:inherit;font-size:.83rem;font-weight:700;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:10px 15px;border-radius:11px;transition:.18s ease;display:inline-flex;
+  align-items:center;gap:7px;white-space:nowrap;min-height:42px;-webkit-tap-highlight-color:transparent;}
+.btn:hover{border-color:var(--teal);color:var(--teal-deep);transform:translateY(-1px);}
+.btn:active{transform:translateY(0);}
+.btn.primary{background:linear-gradient(135deg,var(--teal),var(--teal-deep));
+  color:#fff;border:none;box-shadow:0 6px 16px rgba(31,158,151,.30);}
+.btn.primary:hover{color:#fff;filter:brightness(1.05);}
+.btn.warm{background:linear-gradient(135deg,var(--coral),var(--coral-deep));
+  color:#fff;border:none;box-shadow:0 6px 16px rgba(199,95,104,.28);}
+.btn.warm:hover{color:#fff;filter:brightness(1.05);}
+.btn svg{width:15px;height:15px;flex:none;}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1280px;margin:0 auto;padding:24px 22px 70px;
+  display:grid;grid-template-columns:260px 1fr;gap:24px;}
+
+/* ---------- Sidebar / Nav ---------- */
+aside{position:sticky;top:92px;align-self:start;}
+.side-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:13px;}
+.side-label{font-size:.68rem;font-weight:700;letter-spacing:2px;color:var(--muted);
+  padding:6px 10px 9px;text-transform:uppercase;}
+.nav-item{display:flex;align-items:center;gap:11px;padding:12px 12px;border-radius:11px;
+  cursor:pointer;transition:.15s;border:1px solid transparent;
+  -webkit-tap-highlight-color:transparent;}
+.nav-item:hover{background:var(--line-soft);}
+.nav-item.active{background:linear-gradient(135deg,rgba(224,122,130,.12),rgba(52,188,180,.12));
+  border-color:rgba(52,188,180,.35);}
+.nav-item .dot{width:9px;height:9px;border-radius:50%;flex:none;
+  background:var(--teal);box-shadow:0 0 0 3px rgba(52,188,180,.18);}
+.nav-item.warm-dot .dot{background:var(--coral);box-shadow:0 0 0 3px rgba(224,122,130,.18);}
+.nav-item .name{font-weight:700;font-size:.92rem;flex:1;}
+.nav-item .name small{display:block;font-weight:400;font-size:.7rem;color:var(--muted);margin-top:1px;}
+.nav-item .del{display:none;border:none;background:none;color:var(--coral-deep);
+  cursor:pointer;font-size:1rem;padding:4px 8px;border-radius:6px;}
+.nav-item .del:hover{background:rgba(224,122,130,.15);}
+body.editing .nav-item .del{display:block;}
+.nav-divider{height:1px;background:var(--line);margin:10px 4px;}
+.add-row{display:none;width:100%;justify-content:center;margin-top:6px;
+  border-style:dashed;color:var(--slate);}
+body.editing .add-row{display:flex;}
+
+/* 手機選單元件(桌機隱藏) */
+.mobile-bar{display:none;}
+.hamburger{display:none;}
+.nav-backdrop{display:none;}
+.drawer-head{display:none;}
+.drawer-close{border:none;background:none;font-size:1.6rem;line-height:1;color:var(--muted);
+  cursor:pointer;padding:0 4px;-webkit-tap-highlight-color:transparent;}
+
+/* ---------- Main ---------- */
+main{min-width:0;}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:28px 30px;margin-bottom:20px;}
+.station-head{border-bottom:1px solid var(--line-soft);padding-bottom:20px;margin-bottom:22px;}
+.station-head h2{font-size:1.6rem;font-weight:900;display:flex;align-items:center;
+  gap:11px;flex-wrap:wrap;line-height:1.25;}
+.tag{font-family:"Noto Sans TC";font-size:.72rem;font-weight:700;letter-spacing:.5px;
+  padding:5px 12px;border-radius:999px;background:rgba(52,188,180,.14);color:var(--teal-deep);}
+.info-rows{margin-top:15px;display:flex;flex-direction:column;gap:11px;}
+.info-line{display:flex;align-items:flex-start;gap:9px;font-size:.92rem;color:var(--slate);flex-wrap:wrap;}
+.info-line .addr{flex:1;min-width:160px;}
+.map-btn{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;
+  text-decoration:none;padding:8px 13px;border-radius:10px;min-height:38px;
+  background:rgba(52,188,180,.12);color:var(--teal-deep);border:1px solid rgba(52,188,180,.3);
+  transition:.15s;-webkit-tap-highlight-color:transparent;}
+.map-btn:hover{background:rgba(52,188,180,.2);}
+.map-btn.warm{background:rgba(224,122,130,.12);color:var(--coral-deep);border-color:rgba(224,122,130,.3);}
+.tel-link{font-weight:700;color:var(--coral-deep);text-decoration:none;border-bottom:1px dashed;}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:3px;}
+.chip{font-size:.74rem;font-weight:700;background:var(--line-soft);color:var(--slate);
+  padding:5px 11px;border-radius:8px;}
+
+.section-title{font-size:1.04rem;font-weight:900;font-family:"Noto Serif TC";
+  display:flex;align-items:center;gap:10px;margin:26px 0 14px;}
+.section-title:first-child{margin-top:0;}
+.section-title::before{content:"";width:5px;height:18px;border-radius:3px;flex:none;
+  background:linear-gradient(var(--coral),var(--teal));}
+
+/* ---------- Schedule table ---------- */
+.scroll-hint{font-size:.72rem;color:var(--muted);margin:-6px 0 8px;display:none;}
+.table-scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line);
+  -webkit-overflow-scrolling:touch;}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:680px;font-size:.95rem;}
+thead th{background:var(--ink);color:#fff;font-weight:700;font-size:.8rem;
+  letter-spacing:.5px;padding:13px 10px;text-align:center;white-space:nowrap;}
+thead th:first-child{text-align:left;padding-left:16px;position:sticky;left:0;z-index:3;
+  background:var(--ink);box-shadow:2px 0 0 rgba(255,255,255,.08);}
+thead th.weekend{background:#3a4150;}
+tbody td{padding:11px 10px;text-align:center;border-top:1px solid var(--line-soft);
+  color:var(--slate);font-variant-numeric:tabular-nums;}
+tbody tr:nth-child(even) td{background:#FAFBFC;}
+tbody td.shift{text-align:left;padding-left:16px;position:sticky;left:0;z-index:2;
+  background:#fff;box-shadow:2px 0 0 var(--line);min-width:150px;}
+tbody tr:nth-child(even) td.shift{background:#FAFBFC;}
+.shift .sname{font-weight:700;color:var(--ink);display:block;}
+.shift .stime{font-size:.74rem;color:var(--muted);white-space:nowrap;}
+tbody td.weekend{background:rgba(224,122,130,.05);}
+tbody tr:nth-child(even) td.weekend{background:rgba(224,122,130,.08);}
+.person{font-weight:500;color:var(--ink);}
+
+/* 月曆式月班表 */
+.month-table th.corner{min-width:96px;}
+.month-table thead th.sun{background:#5a3138;}
+.month-table td{min-width:78px;}
+.month-table td.shift{font-weight:700;color:var(--ink);min-width:96px;}
+.month-table .wk-date td{background:#F4F6F8;font-variant-numeric:tabular-nums;font-weight:700;color:var(--slate);}
+.month-table tbody tr:nth-child(even) td{background:transparent;}
+.month-table .wk-date td.shift{background:#EEF1F5;color:var(--ink);}
+.month-table td.sun{background:rgba(224,122,130,.06);}
+.month-table .wk-date td.sun{background:rgba(224,122,130,.12);color:var(--coral-deep);}
+.month-table td.sun .person{color:var(--coral-deep);}
+.month-table td.weekend{background:rgba(44,51,64,.025);}
+.month-table .wk-sep td{border-top:2px solid var(--line);}
+
+/* 手機逐日卡片 */
+.month-list{display:none;}
+.day-card{border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:11px;
+  background:#fff;box-shadow:0 1px 2px rgba(44,51,64,.04);}
+.day-card.sun{border-color:rgba(224,122,130,.45);background:rgba(224,122,130,.05);}
+.dc-head{display:flex;align-items:baseline;gap:11px;margin-bottom:9px;padding-bottom:9px;
+  border-bottom:1px dashed var(--line);}
+.dc-day{font-weight:900;font-size:1.05rem;color:var(--ink);font-family:"Noto Serif TC";}
+.dc-date{font-weight:700;font-size:1.1rem;color:var(--teal-deep);font-variant-numeric:tabular-nums;}
+.day-card.sun .dc-day,.day-card.sun .dc-date{color:var(--coral-deep);}
+.dc-shifts{display:flex;flex-direction:column;gap:8px;}
+.dc-row{display:flex;align-items:center;gap:11px;}
+.dc-sh{flex:none;min-width:88px;font-size:.86rem;font-weight:700;color:var(--slate);
+  background:var(--line-soft);padding:6px 11px;border-radius:8px;text-align:center;}
+.dc-name{font-size:1.12rem;font-weight:700;color:var(--ink);}
+
+/* ---------- Collapsible note sections ---------- */
+.nsec{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;
+  background:#fff;}
+.nsec-head{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;
+  font-weight:700;color:var(--ink);background:#FBFCFD;transition:.15s;
+  -webkit-tap-highlight-color:transparent;font-size:.95rem;}
+.nsec-head:hover{background:var(--line-soft);}
+.nsec-head .chev{margin-left:auto;flex:none;transition:transform .2s;color:var(--muted);}
+.nsec-head .ntitle{flex:none;}
+.nsec-head .nhint{flex:none;font-size:.72rem;font-weight:700;white-space:nowrap;margin-left:-2px;
+  padding:4px 10px;border-radius:999px;color:#fff;background:var(--coral);
+  animation:hintPulse 1.8s ease-in-out infinite;}
+.nsec-head .nhint::after{content:"點我展開";}
+.nsec.open .nsec-head .nhint{color:var(--slate);background:var(--line-soft);animation:none;}
+.nsec.open .nsec-head .nhint::after{content:"收合";}
+@keyframes hintPulse{0%,100%{opacity:1}50%{opacity:.55}}
+@keyframes breathe{
+  0%,100%{ box-shadow:0 2px 8px rgba(30,158,87,.35); transform:scale(1); }
+  50%{ box-shadow:0 0 0 7px rgba(53,185,110,.18), 0 7px 20px rgba(30,158,87,.62); transform:scale(1.035); }
+}
+@media(prefers-reduced-motion:reduce){ .hamburger{animation:none;} }
+.nsec.open .nsec-head{background:linear-gradient(135deg,rgba(224,122,130,.08),rgba(52,188,180,.08));}
+.nsec.open .chev{transform:rotate(90deg);}
+.nsec-body{display:none;padding:14px 18px 18px;}
+.nsec.open .nsec-body{display:block;}
+.note-body{white-space:pre-wrap;word-break:break-word;font-size:.95rem;color:var(--slate);
+  line-height:1.85;}
+.note-bar{display:flex;gap:8px;margin-bottom:12px;}
+.note-bar .mini-btn{font-size:.74rem;}
+
+/* ---------- Regulations ---------- */
+.reg-section{margin-bottom:24px;}
+.reg-section:last-child{margin-bottom:0;}
+.reg-body{white-space:pre-wrap;word-break:break-word;font-size:.92rem;color:var(--slate);
+  line-height:1.9;background:#FBFCFD;border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;}
+.reg-list{list-style:none;margin-top:6px;}
+.reg-list li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);
+  font-size:.92rem;color:var(--slate);align-items:flex-start;}
+.reg-list li:last-child{border-bottom:none;}
+.reg-list .num{flex:none;width:24px;height:24px;border-radius:7px;font-size:.74rem;
+  font-weight:700;display:flex;align-items:center;justify-content:center;
+  background:rgba(52,188,180,.14);color:var(--teal-deep);margin-top:1px;}
+
+/* ---------- Edit mode ---------- */
+.edit-only{display:none;}
+body.editing .edit-only{display:flex;}
+input.f, textarea.f{font-family:inherit;font-size:.92rem;color:var(--ink);
+  border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;
+  width:100%;transition:.15s;}
+input.f:focus, textarea.f:focus{outline:none;border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(52,188,180,.15);}
+textarea.f{resize:vertical;min-height:120px;line-height:1.7;white-space:pre-wrap;}
+.cell-in{text-align:center;font-size:.86rem;padding:7px 6px;}
+.mini-btn{border:1px solid var(--line);background:#fff;color:var(--slate);cursor:pointer;
+  border-radius:9px;padding:8px 13px;font-size:.8rem;font-weight:700;font-family:inherit;
+  transition:.15s;min-height:40px;-webkit-tap-highlight-color:transparent;}
+.mini-btn:hover{border-color:var(--teal);color:var(--teal-deep);}
+.mini-btn.danger:hover{border-color:var(--coral);color:var(--coral-deep);}
+.row-tools{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+.edit-banner{display:none;background:linear-gradient(135deg,rgba(224,122,130,.12),rgba(52,188,180,.12));
+  border:1px solid rgba(52,188,180,.3);border-radius:12px;padding:13px 18px;margin-bottom:18px;
+  font-size:.85rem;color:var(--slate);align-items:center;gap:10px;}
+body.editing .edit-banner{display:flex;}
+.edit-banner b{color:var(--teal-deep);}
+.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:13px;}
+.field-grid label,.fld label{font-size:.7rem;font-weight:700;color:var(--muted);
+  letter-spacing:.5px;display:block;margin-bottom:5px;}
+.fld{margin-bottom:13px;}
+.map-edit{display:flex;gap:8px;margin-bottom:9px;align-items:center;flex-wrap:wrap;}
+.map-edit input{flex:1;min-width:120px;}
+.nsec-edit{border:1px dashed var(--line);border-radius:12px;padding:14px;margin-bottom:12px;}
+
+/* ---------- Google 簽到橫幅 ---------- */
+.signin-banner{display:block;
+  background:linear-gradient(135deg,var(--teal),var(--teal-deep));
+  color:#fff;border-radius:var(--radius);padding:16px 22px;margin-bottom:14px;
+  box-shadow:0 10px 28px rgba(31,158,151,.30);position:relative;overflow:hidden;
+  animation:signinBreathe 2.6s ease-in-out infinite;}
+@keyframes signinBreathe{
+  0%,100%{ box-shadow:0 10px 28px rgba(31,158,151,.30); transform:scale(1); }
+  50%{ box-shadow:0 0 0 6px rgba(52,188,180,.18), 0 14px 40px rgba(31,158,151,.7); transform:scale(1.012); }
+}
+@media(prefers-reduced-motion:reduce){ .signin-banner{animation:none;} }
+.signin-banner::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;
+  background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);
+  animation:signinGlow 2.6s ease-in-out infinite;}
+@keyframes signinGlow{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* ---------- 公告事項橫幅(紅色 · 呼吸燈 · 可展開) ---------- */
+.announce-banner{display:block;
+  background:linear-gradient(135deg,var(--coral),var(--coral-deep));
+  color:#fff;border-radius:var(--radius);padding:16px 22px;margin-bottom:14px;
+  box-shadow:0 10px 28px rgba(199,95,104,.32);position:relative;overflow:hidden;
+  animation:announceBreathe 2.6s ease-in-out infinite;}
+@keyframes announceBreathe{
+  0%,100%{ box-shadow:0 10px 28px rgba(199,95,104,.32); transform:scale(1); }
+  50%{ box-shadow:0 0 0 6px rgba(224,122,130,.22), 0 14px 40px rgba(199,95,104,.72); transform:scale(1.012); }
+}
+@media(prefers-reduced-motion:reduce){ .announce-banner{animation:none;} }
+.announce-banner::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;
+  background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);
+  animation:signinGlow 2.6s ease-in-out infinite;}
+.ab-head{display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
+.ab-icon{flex:none;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;
+  justify-content:center;background:rgba(255,255,255,.2);}
+.ab-icon svg{width:25px;height:25px;color:#fff;}
+.ab-title{flex:1;min-width:0;font-family:"Noto Serif TC";font-weight:900;font-size:1.12rem;
+  letter-spacing:.5px;display:flex;align-items:center;gap:7px;}
+.ab-btn{flex:none;background:#fff;color:var(--coral-deep);font-weight:900;font-size:.9rem;border:none;
+  padding:12px 18px;border-radius:11px;white-space:nowrap;cursor:pointer;transition:.15s;
+  box-shadow:0 4px 12px rgba(0,0,0,.14);-webkit-tap-highlight-color:transparent;}
+.ab-btn:hover{transform:translateY(-1px);}
+.ab-panel{position:relative;z-index:1;max-height:0;overflow:hidden;opacity:0;
+  transition:max-height .32s ease,opacity .28s ease,margin-top .32s ease;}
+.ab-panel.open{max-height:1400px;opacity:1;margin-top:14px;}
+.ab-textarea,.ab-readbox{width:100%;background:#fff;color:#111;font-weight:700;border:none;
+  border-radius:12px;padding:14px 16px;font-family:inherit;font-size:1rem;line-height:1.8;
+  box-shadow:0 6px 16px rgba(0,0,0,.18);}
+.ab-textarea{min-height:130px;resize:vertical;}
+.ab-textarea:focus{outline:2px solid #fff;outline-offset:1px;}
+.ab-readbox{white-space:pre-wrap;word-break:break-word;min-height:46px;}
+.ab-readbox.empty{color:#666;font-weight:600;}
+.ab-edit-hint{font-size:.8rem;color:rgba(255,255,255,.92);font-weight:700;margin-top:8px;}
+.sb-head{display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
+.sb-icon{flex:none;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;
+  justify-content:center;background:rgba(255,255,255,.2);z-index:1;}
+.sb-icon svg{width:25px;height:25px;color:#fff;}
+.sb-text{flex:1;min-width:0;z-index:1;}
+.sb-title{flex:1;min-width:0;font-family:"Noto Serif TC";font-weight:900;font-size:1.12rem;letter-spacing:.5px;
+  display:flex;align-items:center;gap:7px;}
+.sb-note{font-size:.84rem;opacity:.95;margin-top:9px;line-height:1.6;position:relative;z-index:1;}
+.sb-btn{flex:none;z-index:1;background:#fff;color:var(--teal-deep);font-weight:900;font-size:.9rem;
+  text-decoration:none;padding:12px 18px;border-radius:11px;white-space:nowrap;transition:.15s;
+  box-shadow:0 4px 12px rgba(0,0,0,.14);-webkit-tap-highlight-color:transparent;}
+.sb-btn:hover{transform:translateY(-1px);}
+.sb-edit{position:relative;z-index:1;margin-top:11px;}
+.sb-edit input{width:100%;margin-bottom:8px;border:1px solid rgba(255,255,255,.45);
+  background:rgba(255,255,255,.94);border-radius:9px;padding:9px 11px;font-family:inherit;
+  font-size:.9rem;color:var(--ink);}
+.sb-edit input:last-child{margin-bottom:0;}
+@media(max-width:880px){
+  .signin-banner{padding:16px 18px;}
+  .sb-head{gap:12px;}
+  .sb-btn{text-align:center;padding:11px 14px;font-size:.86rem;}
+}
+/* 行內圖示 */
+.info-line .ic{flex:none;width:22px;display:flex;justify-content:center;color:var(--teal-deep);}
+.info-line .ic svg{width:18px;height:18px;}
+.map-btn svg{width:14px;height:14px;}
+.nsec-head .nicon{flex:none;display:flex;}
+.nsec-head .nicon svg{width:18px;height:18px;}
+
+.foot{text-align:center;color:var(--muted);font-size:.76rem;padding:14px;}
+
+/* 圖片群組 */
+.img-group-title{display:flex;align-items:center;gap:9px;margin:24px 0 12px;
+  font-family:"Noto Serif TC";font-weight:900;font-size:1.04rem;color:var(--ink);
+  padding:11px 14px;border-radius:11px;
+  background:linear-gradient(135deg,rgba(224,122,130,.12),rgba(52,188,180,.10));
+  border:1px solid rgba(224,122,130,.25);}
+.img-group-title .nicon{flex:none;display:flex;}
+.img-group-title .nicon svg{width:19px;height:19px;}
+.img-group-title .img-hint{margin-left:auto;font-family:"Noto Sans TC";font-size:.72rem;
+  font-weight:700;color:var(--teal-deep);background:rgba(52,188,180,.14);
+  padding:4px 10px;border-radius:999px;white-space:nowrap;}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:13px;margin:0 0 8px;}
+.img-card{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  background:#fff;box-shadow:var(--shadow);transition:.15s;cursor:zoom-in;-webkit-tap-highlight-color:transparent;}
+.img-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.img-card img{display:block;width:100%;height:auto;}
+.img-fig{margin:0;}
+.img-cap{font-size:.82rem;color:var(--slate);line-height:1.55;margin-top:7px;padding:0 2px;font-weight:500;}
+
+/* 圖片燈箱 */
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(20,24,31,.92);
+  display:none;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 0 0;}
+.lightbox.open{display:flex;}
+.lb-stage{width:100%;height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;
+  -webkit-overflow-scrolling:touch;padding:16px;}
+.lb-stage img{max-width:96%;max-height:92vh;width:auto;height:auto;object-fit:contain;
+  border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.5);cursor:zoom-in;transition:.1s;}
+.lb-stage.zoomed{align-items:flex-start;justify-content:flex-start;}
+.lb-stage.zoomed img{max-width:none;max-height:none;width:175%;cursor:zoom-out;}
+.lb-stage.zoom2{align-items:flex-start;justify-content:flex-start;}
+.lb-stage.zoom2 img{max-width:none;max-height:none;width:320%;cursor:zoom-out;}
+/* 班表圖片 */
+.shot-wrap{display:flex;flex-direction:column;gap:20px;}
+.shot-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:0 3px 12px rgba(0,0,0,.06);}
+.shot-cap{padding:12px 15px;font-weight:900;font-size:1.02rem;color:#fff;
+  background:linear-gradient(135deg,var(--teal),var(--teal-deep));letter-spacing:.3px;}
+.shot-card img{display:block;width:100%;height:auto;cursor:zoom-in;background:var(--line-soft);}
+.shot-hint{font-size:.88rem;color:var(--slate);margin-top:16px;line-height:1.8;
+  background:var(--line-soft);border-radius:11px;padding:12px 14px;}
+.shot-empty{padding:34px 20px;text-align:center;color:var(--muted);font-size:.95rem;
+  border:1px dashed var(--line);border-radius:14px;}
+.up-big{display:block;width:100%;border:2px dashed var(--teal);background:rgba(52,188,180,.08);
+  color:var(--teal-deep);font-family:inherit;font-weight:900;font-size:1.06rem;padding:22px 16px;
+  border-radius:14px;cursor:pointer;margin-bottom:12px;-webkit-tap-highlight-color:transparent;}
+.up-big:hover{background:rgba(52,188,180,.15);}
+.shot-guide{font-size:.86rem;color:var(--slate);line-height:1.85;background:rgba(52,188,180,.07);
+  border-radius:11px;padding:12px 14px;margin-bottom:16px;}
+.shot-edit{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;
+  background:#fff;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start;}
+.shot-edit img{width:126px;height:94px;object-fit:cover;border-radius:9px;cursor:zoom-in;flex:none;
+  background:var(--line-soft);}
+.shot-edit .se-body{flex:1;min-width:190px;display:flex;flex-direction:column;gap:9px;}
+.shot-btns{display:flex;gap:7px;flex-wrap:wrap;}
+.lb-close{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:14px;z-index:210;
+  width:46px;height:46px;border-radius:50%;border:none;background:rgba(255,255,255,.15);
+  color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;
+  justify-content:center;-webkit-tap-highlight-color:transparent;}
+.lb-close:hover{background:rgba(255,255,255,.28);}
+.lb-hint{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:0;right:0;text-align:center;
+  color:rgba(255,255,255,.8);font-size:.78rem;pointer-events:none;}
+
+/* 登入視窗 */
+.cloud-status{font-size:.78rem;color:var(--muted);font-weight:600;align-self:center;white-space:nowrap;}
+.cloud-status.ok{color:var(--teal-deep);}
+.cloud-status.warn{color:var(--coral-deep);}
+.login-modal{position:fixed;inset:0;z-index:300;background:rgba(20,24,31,.55);
+  display:none;align-items:center;justify-content:center;padding:20px;}
+.login-modal.open{display:flex;}
+.login-card{background:#fff;border-radius:18px;padding:26px 24px;width:100%;max-width:360px;
+  box-shadow:0 24px 60px rgba(0,0,0,.3);}
+.login-title{font-family:"Noto Serif TC";font-weight:900;font-size:1.3rem;color:var(--ink);}
+.login-sub{font-size:.86rem;color:var(--muted);margin:6px 0 18px;}
+.login-card input{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 13px;
+  font-family:inherit;font-size:1rem;margin-bottom:11px;color:var(--ink);}
+.login-card input:focus{outline:none;border-color:var(--teal);}
+.login-err{color:var(--coral-deep);font-size:.84rem;min-height:18px;margin-bottom:6px;}
+.login-actions{display:flex;gap:10px;justify-content:flex-end;}
+/* 儲存提示 */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:#fff;padding:13px 22px;border-radius:12px;font-weight:700;font-size:.92rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.25s;z-index:320;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.toast.err{background:var(--coral-deep);}
+
+/* 區塊圖片編輯 */
+.nsec-img-edit{margin-top:10px;}
+.img-edit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:10px;}
+.img-edit-cell{border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;
+  display:flex;flex-direction:column;gap:6px;}
+.img-edit-cell img{width:100%;height:110px;object-fit:cover;border-radius:7px;cursor:zoom-in;background:var(--line-soft);}
+.img-edit-cell input{font-size:.85rem;padding:7px 9px;}
+.upload-btn{border-style:dashed;color:var(--teal-deep);border-color:rgba(52,188,180,.5);}
+.import-box{margin-top:16px;border:1px dashed var(--teal);border-radius:14px;padding:15px 16px 14px;background:rgba(52,188,180,.06);}
+.import-title{font-weight:900;color:var(--teal-deep);font-size:.98rem;margin-bottom:5px;}
+.import-desc{font-size:.84rem;color:var(--slate);line-height:1.6;margin-bottom:11px;}
+.import-area{margin-top:11px;}
+.import-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center;}
+.import-sel{flex:1;min-width:180px;max-width:430px;}
+.import-hint{font-size:.8rem;color:var(--muted);margin-top:8px;}
+.import-warn{font-size:.86rem;color:var(--coral-deep);font-weight:700;}
+.sheet-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;}
+.sheet-title{font-family:"Noto Serif TC";font-weight:900;font-size:1.15rem;color:var(--ink);flex:1;min-width:150px;}
+.sheet-edit{display:flex;flex-direction:column;gap:9px;border:1px dashed var(--line);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--line-soft);}
+.sheet-tip{font-size:.82rem;color:var(--slate);line-height:1.6;}
+.sheet-frame-holder{position:relative;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;}
+.sheet-frame{width:100%;height:72vh;min-height:440px;border:0;display:block;}
+.sheet-note{font-size:.8rem;color:var(--muted);margin-top:9px;line-height:1.6;}
+.sheet-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;}
+.sheet-tab{border:1px solid var(--line);background:#fff;color:var(--slate);font-family:inherit;
+  font-weight:800;font-size:.88rem;padding:10px 15px;border-radius:10px;cursor:pointer;transition:.15s;
+  -webkit-tap-highlight-color:transparent;}
+.sheet-tab:hover{border-color:var(--teal);}
+.sheet-tab.active{background:linear-gradient(135deg,var(--teal),var(--teal-deep));color:#fff;
+  border-color:transparent;box-shadow:0 4px 12px rgba(31,158,151,.3);}
+.sheet-empty{padding:26px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;}
+.nav-item.sheet-dot .dot{background:#2E9E6B;}
+.nav-item.heat-dot .dot{background:#E4863C;}
+.nav-item.quiz-dot .dot{background:#6B7FD7;}
+.quiz-cta{border:1px solid rgba(107,127,215,.42);background:linear-gradient(135deg,rgba(107,127,215,.10),rgba(107,127,215,.04));
+  border-radius:14px;padding:18px 18px 16px;}
+.quiz-cta-t{font-family:"Noto Serif TC";font-weight:900;font-size:1.08rem;color:#4A5BB0;margin-bottom:7px;}
+.quiz-cta-b{font-size:.88rem;color:var(--slate);line-height:1.75;margin-bottom:13px;white-space:pre-wrap;}
+.quiz-cta-s{font-size:.8rem;color:var(--muted);margin-top:10px;}
+.quiz-btn{display:inline-block;background:linear-gradient(135deg,#6B7FD7,#4A5BB0);color:#fff;
+  font-weight:900;font-size:.94rem;padding:13px 22px;border-radius:11px;text-decoration:none;
+  box-shadow:0 6px 16px rgba(74,91,176,.3);-webkit-tap-highlight-color:transparent;}
+.quiz-btn:hover{transform:translateY(-1px);}
+.heat-open{border-color:rgba(228,134,60,.55)!important;color:#C96A22!important;}
+.heat-cta{border:1px solid rgba(228,134,60,.45);background:linear-gradient(135deg,rgba(228,134,60,.10),rgba(228,134,60,.04));
+  border-radius:14px;padding:18px 18px 16px;margin-bottom:16px;}
+.heat-cta-t{font-family:"Noto Serif TC";font-weight:900;font-size:1.08rem;color:#C96A22;margin-bottom:7px;}
+.heat-cta-b{font-size:.88rem;color:var(--slate);line-height:1.75;margin-bottom:13px;}
+.heat-cta-s{font-size:.8rem;color:var(--muted);margin-top:10px;}
+.heat-levels{border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:14px;background:#fff;}
+.hl-row{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:9px;margin-top:8px;flex-wrap:wrap;}
+.hl-row .hl-lv{font-weight:900;flex:none;min-width:52px;}
+.hl-row .hl-hi{font-weight:700;flex:none;min-width:150px;font-size:.88rem;}
+.hl-row .hl-ac{font-size:.86rem;color:var(--slate);flex:1;min-width:190px;line-height:1.6;}
+.hl1{background:rgba(52,188,180,.10);} .hl1 .hl-lv{color:#1F9E97;}
+.hl2{background:rgba(228,196,60,.16);} .hl2 .hl-lv{color:#A8830E;}
+.hl3{background:rgba(228,134,60,.15);} .hl3 .hl-lv{color:#C96A22;}
+.hl4{background:rgba(199,95,104,.15);} .hl4 .hl-lv{color:var(--coral-deep);}
+.heat-note-s{font-size:.79rem;color:var(--muted);line-height:1.7;margin-top:11px;}
+.heat-card{border:1px solid var(--line);border-radius:14px;padding:15px 16px;margin-bottom:14px;background:#fff;}
+.heat-card-t{font-family:"Noto Serif TC";font-weight:900;font-size:1rem;color:var(--ink);margin-bottom:9px;}
+.heat-li{font-size:.88rem;color:var(--slate);line-height:1.85;}
+.heat-li b{color:var(--ink);}
+/* 最新消息彈出視窗 */
+.news-modal{position:fixed;inset:0;z-index:400;background:rgba(20,24,31,.6);
+  display:none;align-items:center;justify-content:center;padding:20px;}
+.news-modal.open{display:flex;animation:newsFade .22s ease;}
+@keyframes newsFade{from{opacity:0}to{opacity:1}}
+.news-card{background:#fff;border-radius:18px;width:100%;max-width:440px;overflow:hidden;
+  box-shadow:0 26px 70px rgba(0,0,0,.35);animation:newsPop .26s cubic-bezier(.2,.9,.3,1.2);
+  display:flex;flex-direction:column;max-height:86vh;}
+@keyframes newsPop{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.news-head{display:flex;align-items:center;gap:13px;padding:16px 18px;
+  background:linear-gradient(135deg,var(--coral),var(--coral-deep));color:#fff;}
+.news-icon{flex:none;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;
+  justify-content:center;background:rgba(255,255,255,.2);}
+.news-icon svg{width:22px;height:22px;}
+.news-title{flex:1;min-width:0;font-family:"Noto Serif TC";font-weight:900;font-size:1.12rem;letter-spacing:.5px;}
+.news-x{flex:none;background:rgba(255,255,255,.2);border:none;color:#fff;width:32px;height:32px;
+  border-radius:9px;font-size:1.3rem;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.news-x:hover{background:rgba(255,255,255,.32);}
+.news-body{padding:18px;color:#111;font-weight:700;font-size:1rem;line-height:1.85;
+  white-space:pre-wrap;word-break:break-word;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.news-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;
+  padding:13px 18px 16px;border-top:1px solid var(--line);}
+.news-skip{display:flex;align-items:center;gap:7px;font-size:.84rem;color:var(--slate);cursor:pointer;}
+.news-skip input{width:16px;height:16px;accent-color:var(--coral-deep);}
+.news-ok{background:linear-gradient(135deg,var(--coral),var(--coral-deep));color:#fff;border:none;
+  font-family:inherit;font-weight:900;font-size:.94rem;padding:12px 20px;border-radius:11px;cursor:pointer;
+  box-shadow:0 6px 16px rgba(199,95,104,.3);-webkit-tap-highlight-color:transparent;}
+.news-ok:hover{transform:translateY(-1px);}
+.ab-popset{display:flex;align-items:center;gap:7px;font-size:.84rem;color:#fff;font-weight:700;
+  margin-top:9px;position:relative;z-index:1;cursor:pointer;}
+.ab-popset input{width:16px;height:16px;accent-color:#fff;}
+.heat-fb-btn{display:inline-block;background:linear-gradient(135deg,#E4863C,#C96A22);color:#fff;
+  font-weight:900;font-size:.92rem;padding:12px 20px;border-radius:11px;text-decoration:none;
+  box-shadow:0 6px 16px rgba(201,106,34,.3);-webkit-tap-highlight-color:transparent;}
+
+/* 最後編輯 / 編輯紀錄 */
+.lastedit-bar{text-align:center;font-size:.84rem;color:var(--slate);margin:10px 0 4px;}
+.lastedit-bar b{color:var(--ink);}
+.linkbtn{background:none;border:none;color:var(--teal-deep);font-family:inherit;font-size:.84rem;
+  font-weight:700;cursor:pointer;text-decoration:underline;padding:0 4px;-webkit-tap-highlight-color:transparent;}
+.history-card{max-width:440px;}
+.history-list{max-height:50vh;overflow-y:auto;border:1px solid var(--line);border-radius:10px;
+  margin-bottom:14px;-webkit-overflow-scrolling:touch;}
+.history-row{display:flex;justify-content:space-between;gap:10px;padding:10px 13px;
+  border-bottom:1px solid var(--line-soft);font-size:.88rem;}
+.history-row:last-child{border-bottom:none;}
+.history-row .who{font-weight:700;color:var(--ink);word-break:break-all;}
+.history-row .when{color:var(--muted);white-space:nowrap;}
+.history-empty{padding:22px;text-align:center;color:var(--muted);font-size:.88rem;}
+
+/* 嵌入地圖 */
+.map-embeds{margin-top:16px;}
+.map-embed-label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;
+  color:var(--ink);margin:16px 0 8px;}
+.map-embed-label:first-child{margin-top:0;}
+.map-embed-label .nicon{flex:none;display:flex;} .map-embed-label .nicon svg{width:17px;height:17px;}
+.map-embed{width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:var(--shadow);margin-bottom:6px;background:var(--line-soft);}
+.map-embed iframe{display:block;width:100%;height:360px;border:0;}
+.embed-edit{border:1px dashed var(--line);border-radius:10px;padding:11px;margin-bottom:10px;
+  display:flex;flex-direction:column;gap:8px;}
+@media(max-width:880px){ .map-embed iframe{height:250px;} }
+@media(max-width:880px){
+  .img-grid{grid-template-columns:1fr 1fr;gap:9px;}
+  .img-group-title{font-size:1rem;}
+}
+
+/* ---------- Mobile ---------- */
+@media(max-width:880px){
+  header{position:static;}
+  .head-inner{padding:11px 16px;gap:11px;}
+  .brand .txt h1{font-size:1.18rem;}
+  .date-chip{order:5;width:100%;text-align:center;}
+  .head-actions{width:100%;}
+  .head-actions .btn{flex:1;justify-content:center;}
+
+  .wrap{grid-template-columns:1fr;gap:14px;padding:14px 13px 60px;}
+
+  /* 頂端常駐選單列 */
+  .mobile-bar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:45;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
+    padding:9px 14px;padding-top:calc(env(safe-area-inset-top) + 9px);}
+  .hamburger{display:inline-flex;align-items:center;gap:7px;border:none;
+    background:linear-gradient(135deg,#35B96E,#1E9E57);
+    color:#fff;font-family:inherit;font-weight:800;font-size:.84rem;
+    padding:10px 15px;border-radius:11px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    white-space:nowrap;flex:none;animation:breathe 2.2s ease-in-out infinite;}
+  .hamburger:active{transform:scale(.97);}
+  .hamburger svg{width:17px;height:17px;flex:none;}
+  .mobile-title{font-weight:700;font-size:.9rem;color:var(--slate);overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;}
+
+  /* 左側抽屜 */
+  aside{position:fixed;top:0;left:0;height:100dvh;width:82%;max-width:300px;z-index:60;
+    transform:translateX(-100%);transition:transform .26s ease;margin:0;}
+  aside.open{transform:none;}
+  .side-card{height:100%;overflow-y:auto;border-radius:0;border:none;padding:16px 14px;
+    box-shadow:6px 0 28px rgba(0,0,0,.22);-webkit-overflow-scrolling:touch;}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;
+    font-weight:900;font-size:.95rem;color:var(--ink);padding:4px 6px 14px;margin-bottom:6px;
+    border-bottom:1px solid var(--line);}
+  .nav-item .name{font-size:1rem;}
+  .nav-item .name small{display:block;}
+  .nav-backdrop{display:block;position:fixed;inset:0;z-index:55;background:rgba(20,24,31,.45);
+    opacity:0;pointer-events:none;transition:opacity .26s ease;}
+  .nav-backdrop.open{opacity:1;pointer-events:auto;}
+
+  .panel{padding:20px 16px;border-radius:14px;}
+  .station-head h2{font-size:1.32rem;}
+  .field-grid{grid-template-columns:1fr;}
+  .scroll-hint{display:block;}
+
+  /* 班表:手機改逐日卡片 */
+  .month-table-wrap{display:none;}
+  .month-list{display:block;}
+  body.editing .month-table-wrap{display:block;}
+  body.editing .month-list{display:none;}
+
+  /* 加大手機字級,提升可讀性 */
+  .nsec-head{font-size:1.02rem;padding:15px 16px;}
+  .note-body{font-size:.98rem;line-height:1.95;}
+  .reg-body{font-size:1rem;line-height:2;}
+  .reg-list li{font-size:.98rem;}
+  .section-title{font-size:1.12rem;}
+  .info-line{font-size:.98rem;}
+  .nav-item .name{font-size:.96rem;}
+  .sb-title{font-size:1.15rem;}
+  .sb-note{font-size:.92rem;}
+}
+
+/* ---------- Print ---------- */
+@media print{
+  header,aside,.head-actions,.edit-banner,.edit-only,.row-tools,.add-row,.foot,
+  .scroll-hint,.note-bar{display:none!important;}
+  body{background:#fff;} body::before{display:none;}
+  .wrap{display:block;padding:0;}
+  .panel{box-shadow:none;border:1px solid #ccc;break-inside:avoid;}
+  .nsec-body{display:block!important;}
+  .table-scroll{overflow:visible;}
+}
+
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel{animation:rise .45s ease both;}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="accent"></div>
+  <div class="head-inner">
+    <div class="brand">
+      <img id="brand-logo" alt="怡安救護站 LOGO"
+        src="DATAURI">
+      <div class="txt">
+        <h1 id="co-name">怡安救護站</h1>
+        <div class="sub" id="co-sub"></div>
+      </div>
+    </div>
+    <div class="head-actions">
+      <div class="date-chip" id="today"></div>
+      <span class="cloud-status" id="cloud-status"></span>
+      <button class="btn" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+        列印
+      </button>
+      <button class="btn" id="edit-toggle" onclick="toggleEdit()" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>
+        編輯
+      </button>
+      <button class="btn primary" id="save-cloud" onclick="saveToCloud()" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+        儲存到雲端
+      </button>
+      <button class="btn" id="download-btn" onclick="downloadHTML()" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        下載最新檔案
+      </button>
+      <button class="btn" id="login-btn" onclick="openLogin()" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+        管理者登入
+      </button>
+      <button class="btn" id="name-btn" onclick="openName()" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        顯示名稱
+      </button>
+      <button class="btn warm" id="logout-btn" onclick="doLogout()" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        登出
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- 管理者登入視窗 -->
+<div id="login-modal" class="login-modal" onclick="if(event.target===this)closeLogin()">
+  <div class="login-card">
+    <div class="login-title">管理者登入</div>
+    <div class="login-sub">登入後才能修改班表與工作須知</div>
+    <input id="login-email" type="email" placeholder="管理者帳號(Email)" autocomplete="username">
+    <input id="login-pass" type="password" placeholder="密碼" autocomplete="current-password">
+    <div class="login-err" id="login-err"></div>
+    <div class="login-actions">
+      <button class="btn" onclick="closeLogin()">取消</button>
+      <button class="btn primary" id="login-submit" onclick="doLogin()">登入</button>
+    </div>
+  </div>
+</div>
+
+<!-- 編輯紀錄視窗 -->
+<div id="history-modal" class="login-modal" onclick="if(event.target===this)closeHistory()">
+  <div class="login-card history-card">
+    <div class="login-title">編輯紀錄</div>
+    <div class="login-sub">最近的修改(誰、什麼時候)</div>
+    <div id="history-list" class="history-list"></div>
+    <div class="login-actions">
+      <button class="btn primary" onclick="closeHistory()">關閉</button>
+    </div>
+  </div>
+</div>
+
+<!-- 設定顯示名稱視窗 -->
+<div id="name-modal" class="login-modal" onclick="if(event.target===this)closeName()">
+  <div class="login-card">
+    <div class="login-title">設定顯示名稱</div>
+    <div class="login-sub">編輯紀錄與「最後編輯」會顯示這個名稱(例如:巫主任)</div>
+    <input id="name-input" type="text" placeholder="輸入顯示名稱" maxlength="20">
+    <div class="login-err" id="name-err"></div>
+    <div class="login-actions">
+      <button class="btn" onclick="closeName()">取消</button>
+      <button class="btn primary" id="name-submit" onclick="saveDisplayName()">儲存名稱</button>
+    </div>
+  </div>
+</div>
+
+<!-- 最新消息彈出視窗 -->
+<div id="news-modal" class="news-modal" onclick="if(event.target===this)closeNews()">
+  <div class="news-card" role="dialog" aria-modal="true" aria-labelledby="news-title">
+    <div class="news-head">
+      <div class="news-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>
+      <div class="news-title" id="news-title">最新消息</div>
+      <button class="news-x" onclick="closeNews()" aria-label="關閉">×</button>
+    </div>
+    <div class="news-body" id="news-body"></div>
+    <div class="news-foot">
+      <label class="news-skip"><input type="checkbox" id="news-skip"><span>今天不再顯示</span></label>
+      <button class="news-ok" onclick="closeNews()">我知道了,開始使用</button>
+    </div>
+  </div>
+</div>
+
+<div class="mobile-bar">
+  <button class="hamburger" onclick="toggleNav()" aria-label="選擇救護站或工作須知">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    <span>點擊選擇救護站／工作須知 👆</span>
+  </button>
+  <span class="mobile-title" id="mobile-title"></span>
+</div>
+<div class="nav-backdrop" id="nav-backdrop" onclick="toggleNav()"></div>
+
+<div class="wrap">
+  <aside id="aside">
+    <div class="side-card">
+      <div class="drawer-head">
+        <span>選擇救護站 / 工作須知</span>
+        <button class="drawer-close" onclick="toggleNav()" aria-label="關閉">×</button>
+      </div>
+      <div class="side-label">即時班表</div>
+      <div id="nav-sheet"></div>
+      <div class="nav-divider"></div>
+      <div class="side-label">高氣溫熱危害</div>
+      <div id="nav-heat"></div>
+      <div class="nav-divider"></div>
+      <div class="side-label">教育訓練</div>
+      <div id="nav-quiz"></div>
+      <div class="nav-divider"></div>
+      <div class="side-label">救護站</div>
+      <div id="nav-stations"></div>
+      <button class="btn add-row" onclick="addStation()">＋ 新增救護站</button>
+      <div class="nav-divider"></div>
+      <div class="side-label">工作須知</div>
+      <div id="nav-rules"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="edit-banner">
+      <span id="edit-banner-text"><b>編輯模式</b>已開啟,直接點欄位修改即可。</span>
+    </div>
+    <div id="content"></div>
+    <div class="lastedit-bar" id="lastedit-bar" style="display:none">
+      最後編輯:<b id="lastedit-who"></b> · <span id="lastedit-time"></span>
+      <button class="linkbtn" onclick="openHistory()">查看編輯紀錄</button>
+    </div>
+    <div class="foot">怡安救護站 · 內部管理系統(雲端同步版)　|　管理者登入後編輯,按「儲存到雲端」即時同步給所有人</div>
+  </main>
+</div>
+
+<!-- 圖片燈箱 -->
+<div id="lightbox" class="lightbox" onclick="lbBackdrop(event)">
+  <button class="lb-close" onclick="closeLightbox()" aria-label="關閉">×</button>
+  <div class="lb-stage" id="lb-stage"><img id="lb-img" src="" alt="放大圖"></div>
+  <div class="lb-hint" id="lb-hint">點圖片可連續放大 · 點空白處或右上 × 關閉</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WEEK = ["週一","週二","週三","週四","週五","週六","週日"];
+let STATE, editMode = false, current = { type:"station", id:null };
+
+/* 圖片庫:代號 → 實際圖片(data URI)。資料只存代號,圖片留在本檔。 */
+let IMAGES = {};
+try{ IMAGES = JSON.parse(document.getElementById("image-data").textContent) || {}; }catch(e){ IMAGES = {}; }
+/* 雲端圖片:每張獨立存一筆 Firestore 文件(boards/{KEY}/images/{id}),避開單筆 1MB 上限。
+   STATE 內只放代號 "cimg:id";CLOUD_IMG 為執行期快取。 */
+let CLOUD_IMG = {};
+const UPLOADED_IMG = new Set();
+const TRANSPARENT_PX = "DATAURI";
+function newImgId(){ return "u"+Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
+function resolveSrc(s){
+  if(!s) return s;
+  if(s.indexOf("cimg:")===0){ const id=s.slice(5); return CLOUD_IMG[id] || TRANSPARENT_PX; }
+  return IMAGES[s] ? IMAGES[s] : s;
+}
+function collectCloudImgIds(state){
+  const ids=[];
+  const scan=arr=>{ (arr||[]).forEach(x=>{ const src=(x&&x.src!==undefined)?x.src:x; if(typeof src==="string" && src.indexOf("cimg:")===0){ const id=src.slice(5); if(ids.indexOf(id)<0) ids.push(id); } }); };
+  ((state&&state.stations)||[]).forEach(st=> (st.noteSections||[]).forEach(ns=> scan(ns.images)));
+  ((state&&state.regulations)||[]).forEach(r=> (r.imageGroups||[]).forEach(g=> scan(g.images)));
+  if(state&&state.sheetEmbed) scan(state.sheetEmbed.shots);
+  return ids;
+}
+function loadCloudImages(){
+  if(!fbDB) return;
+  const ids=collectCloudImgIds(STATE).filter(id=> !CLOUD_IMG[id]);
+  if(!ids.length) return;
+  Promise.all(ids.map(id=> fbDB.collection("boards").doc(DATA_KEY).collection("images").doc(id).get()
+    .then(d=>{ if(d.exists && d.data()){ CLOUD_IMG[id]=d.data().data; UPLOADED_IMG.add(id); } }).catch(()=>{})
+  )).then(()=>{ render(); });
+}
+function migrateInlineImages(state){
+  const conv=arr=>{ (arr||[]).forEach(x=>{ if(x && typeof x.src==="string" && x.src.indexOf("data:")===0){ const id=newImgId(); CLOUD_IMG[id]=x.src; x.src="cimg:"+id; } }); };
+  (state.stations||[]).forEach(st=> (st.noteSections||[]).forEach(ns=> conv(ns.images)));
+  (state.regulations||[]).forEach(r=> (r.imageGroups||[]).forEach(g=>{
+    if(Array.isArray(g.images)) g.images=g.images.map(src=>{ if(typeof src==="string" && src.indexOf("data:")===0){ const id=newImgId(); CLOUD_IMG[id]=src; return "cimg:"+id; } return src; });
+  }));
+  if(state.sheetEmbed) conv(state.sheetEmbed.shots);
+}
+
+/* 雲端狀態 */
+let cloudReady=false, isAdmin=false, fbAuth=null, fbDB=null;
+function cloudConfigured(){
+  return FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey.indexOf("貼上")!==0;
+}
+function toast(msg, isErr){
+  const t=document.getElementById("toast"); t.textContent=msg;
+  t.className="toast show"+(isErr?" err":""); clearTimeout(t._t);
+  t._t=setTimeout(()=>{ t.className="toast"+(isErr?" err":""); }, 2600);
+}
+
+/* 上傳圖片:在瀏覽器先壓縮(縮到最長邊 1100px、JPEG 72%),避免雲端容量爆掉 */
+function decodeImageFile(file){
+  return new Promise(function(resolve,reject){
+    const fallback=function(){
+      const r=new FileReader();
+      r.onerror=function(){ reject(new Error("read")); };
+      r.onload=function(){ const im=new Image(); im.onload=function(){ resolve(im); }; im.onerror=function(){ reject(new Error("img")); }; im.src=r.result; };
+      r.readAsDataURL(file);
+    };
+    if(window.createImageBitmap){
+      try{ createImageBitmap(file,{imageOrientation:"from-image"}).then(resolve)["catch"](fallback); return; }catch(e){}
+    }
+    fallback();
+  });
+}
+function drawToDataURL(src,maxDim,q){
+  let w=src.width,h=src.height; const mx=Math.max(w,h);
+  if(mx>maxDim){ const r=maxDim/mx; w=Math.round(w*r); h=Math.round(h*r); }
+  const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+  const ctx=cv.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,w,h);
+  ctx.drawImage(src,0,0,w,h);
+  return cv.toDataURL("image/jpeg",q);
+}
+/* 班表圖字小,先用高畫質;太大才自動降,確保單張能存進雲端 */
+function compressImageSmart(file){
+  const steps=[[1700,0.84],[1500,0.78],[1300,0.72],[1100,0.64],[900,0.55],[700,0.45],[500,0.4]];
+  return decodeImageFile(file).then(function(img){
+    let out=null;
+    for(let i=0;i<steps.length;i++){
+      out=drawToDataURL(img,steps[i][0],steps[i][1]);
+      if(out.length<900000) break;
+    }
+    if(img && img.close){ try{ img.close(); }catch(e){} }
+    return out;
+  });
+}
+function compressImage(file, maxDim, quality){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error("read"));
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>reject(new Error("img"));
+      img.onload=()=>{
+        let w=img.width, h=img.height; const mx=Math.max(w,h);
+        if(mx>maxDim){ const r=maxDim/mx; w=Math.round(w*r); h=Math.round(h*r); }
+        const cv=document.createElement("canvas"); cv.width=w; cv.height=h;
+        cv.getContext("2d").drawImage(img,0,0,w,h);
+        resolve(cv.toDataURL("image/jpeg", quality));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+function addImagesToSection(sec, fileList){
+  const files=Array.from(fileList||[]).filter(f=>f.type && f.type.indexOf("image/")===0);
+  if(!files.length) return;
+  toast("圖片處理中…");
+  Promise.all(files.map(f=>compressImage(f,1100,0.72))).then(uris=>{
+    if(!sec.images) sec.images=[];
+    uris.forEach(u=>{ const id=newImgId(); CLOUD_IMG[id]=u; sec.images.push({src:"cimg:"+id, caption:""}); });
+    render();
+    toast("已加入 "+uris.length+" 張圖,記得按「儲存到雲端」");
+  }).catch(()=>toast("圖片處理失敗,請換一張試試",true));
+}
+
+/* 內建工作須知區塊:雲端資料不含時自動補上(主管存檔後即永久保存) */
+const EXTRA_SECTIONS=[{"title": "互助工作證辦證", "body": "互助營造(銅鑼)工作證辦證應備資料與各項表單。所有資料請轉成電子檔(jpg)、以身分證字號命名後送件;資料不完全則不發放識別證。點圖可放大檢視。", "items": [], "imageGroups": [{"title": "一、辦證應備資料項目", "images": ["mz_1"]}, {"title": "二、危害告知課程 上課時間", "images": ["mz_2"]}, {"title": "三、人員資料表(需填欄位)", "images": ["mz_3"]}, {"title": "四、進廠人員安全紀律承諾書", "images": ["mz_4"]}, {"title": "五、施工人員健康承諾書", "images": ["mz_5", "mz_6"]}, {"title": "六、個人資料使用同意書", "images": ["mz_7"]}]}];
+function ensureExtraSections(){
+  STATE.regulations = STATE.regulations || [];
+  EXTRA_SECTIONS.forEach(function(sec){
+    if(!STATE.regulations.some(function(r){ return r && r.title===sec.title; })){
+      STATE.regulations.push(JSON.parse(JSON.stringify(sec)));
+    }
+  });
+}
+function normalizeState(){
+  STATE.company = STATE.company || {name:"怡安救護站",subtitle:""};
+  STATE.stations = STATE.stations || [];
+  STATE.regulations = STATE.regulations || [];
+  STATE.stations.forEach(s=>{ s.maps=s.maps||[]; s.noteSections=s.noteSections||[]; s.rows=s.rows||[]; });
+  STATE.signin = STATE.signin || {title:"GOOGLE 線上簽到表", note:"每日上班請務必記得 LINE 打卡,並完成線上簽到。", url:""};
+  ensureExtraSections();
+  STATE.announcement = STATE.announcement || {title:"公告事項", body:"", popup:true};
+  if(STATE.announcement.popup===undefined) STATE.announcement.popup=true;
+  STATE.sheetEmbed = STATE.sheetEmbed || {title:"最新班表", url:""};
+  STATE.sheetEmbed.shots = STATE.sheetEmbed.shots || [];
+  if(!STATE.sheetEmbed.title || STATE.sheetEmbed.title.indexOf("Google")>=0 || STATE.sheetEmbed.title.indexOf("試算表")>=0) STATE.sheetEmbed.title="最新班表";
+  STATE.heatEmbed = STATE.heatEmbed || {title:"高氣溫熱危害預防(職安署)", url:"https://hiosha.osha.gov.tw/content/info/heat1.aspx"};
+  STATE.quizLink = STATE.quizLink || {title:"承攬商環安衛闖關練習", url:"https://claude.ai/artifact/X6YjSYRQiG2j2zhCspdhFq", desc:""};
+}
+function loadState(){
+  try{ STATE = JSON.parse(document.getElementById("seed-data").textContent); }
+  catch(e){ STATE = { company:{name:"怡安救護站",subtitle:""}, stations:[], regulations:[] }; }
+  normalizeState();
+  if(!current.id && STATE.stations.length) current = { type:"station", id:STATE.stations[0].id };
+}
+
+function setToday(){
+  const d=new Date(), wd=["日","一","二","三","四","五","六"][d.getDay()];
+  document.getElementById("today").textContent =
+    `${d.getFullYear()} / ${String(d.getMonth()+1).padStart(2,"0")} / ${String(d.getDate()).padStart(2,"0")}　週${wd}`;
+}
+
+/* ---------- Sidebar ---------- */
+function renderSidebar(){
+  const nav=document.getElementById("nav-stations"); nav.innerHTML="";
+  STATE.stations.forEach(s=>{
+    const el=document.createElement("div");
+    el.className="nav-item"+(current.type==="station"&&current.id===s.id?" active":"");
+    el.innerHTML=`<span class="dot"></span>
+      <span class="name">${esc(s.name)}<small>${esc(s.tag||"")}</small></span>
+      <button class="del" title="刪除">×</button>`;
+    const go=()=>{ current={type:"station",id:s.id}; render(); closeNav(); scrollTopMobile(); };
+    el.querySelector(".name").onclick=go; el.querySelector(".dot").onclick=go;
+    el.querySelector(".del").onclick=(ev)=>{ ev.stopPropagation(); removeStation(s.id); };
+    nav.appendChild(el);
+  });
+  const rules=document.getElementById("nav-rules"); rules.innerHTML="";
+  STATE.regulations.forEach((sec,i)=>{
+    const r=document.createElement("div");
+    r.className="nav-item warm-dot"+(current.type==="rules"&&current.id===i?" active":"");
+    r.innerHTML=`<span class="dot"></span><span class="name">${esc(sec.title)}</span>`;
+    r.onclick=()=>{ current={type:"rules",id:i}; render(); closeNav(); scrollTopMobile(); };
+    rules.appendChild(r);
+  });
+  const sheetNav=document.getElementById("nav-sheet");
+  if(sheetNav){ sheetNav.innerHTML="";
+    const it=document.createElement("div");
+    it.className="nav-item sheet-dot"+(current.type==="sheet"?" active":"");
+    it.innerHTML=`<span class="dot"></span><span class="name">${esc((STATE.sheetEmbed&&STATE.sheetEmbed.title)||"即時班表")}</span>`;
+    it.onclick=()=>{ current={type:"sheet"}; render(); closeNav(); scrollTopMobile(); };
+    sheetNav.appendChild(it);
+  }
+  const heatNav=document.getElementById("nav-heat");
+  if(heatNav){ heatNav.innerHTML="";
+    const it2=document.createElement("div");
+    it2.className="nav-item heat-dot"+(current.type==="heat"?" active":"");
+    it2.innerHTML=`<span class="dot"></span><span class="name">${esc((STATE.heatEmbed&&STATE.heatEmbed.title)||"高氣溫熱危害預防")}</span>`;
+    it2.onclick=()=>{ current={type:"heat"}; render(); closeNav(); scrollTopMobile(); };
+    heatNav.appendChild(it2);
+  }
+  const quizNav=document.getElementById("nav-quiz");
+  if(quizNav){ quizNav.innerHTML="";
+    const it3=document.createElement("div");
+    it3.className="nav-item quiz-dot"+(current.type==="quiz"?" active":"");
+    it3.innerHTML=`<span class="dot"></span><span class="name">${esc((STATE.quizLink&&STATE.quizLink.title)||"承攬商環安衛闖關練習")}</span>`;
+    it3.onclick=()=>{ current={type:"quiz"}; render(); closeNav(); scrollTopMobile(); };
+    quizNav.appendChild(it3);
+  }
+}
+function scrollTopMobile(){ if(window.innerWidth<=880) window.scrollTo({top:0,behavior:"instant"}); }
+function toggleNav(){
+  const a=document.getElementById("aside"), b=document.getElementById("nav-backdrop");
+  const open=!a.classList.contains("open");
+  a.classList.toggle("open",open); b.classList.toggle("open",open);
+  document.body.style.overflow = open ? "hidden" : "";
+}
+function closeNav(){
+  const a=document.getElementById("aside"), b=document.getElementById("nav-backdrop");
+  a.classList.remove("open"); b.classList.remove("open"); document.body.style.overflow="";
+}
+
+/* ---------- Icons (inline SVG, 無 emoji) ---------- */
+const IC = {
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  building:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+  clip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/><path d="m9 11 3 3L22 4"/></svg>'
+};
+function noteIcon(t){ if(/注意|須知|警示|警告|停車/.test(t)) return IC.warn; if(/常規|流程|規定|規範|步驟|辦理/.test(t)) return IC.clip; return IC.info; }
+function noteColor(t){ if(/注意|須知|警示|警告|停車/.test(t)) return "var(--coral-deep)"; if(/常規|流程|規定|規範|步驟|辦理/.test(t)) return "var(--teal-deep)"; return "var(--slate)"; }
+
+/* ---------- Google 線上簽到橫幅(常駐顯眼處) ---------- */
+let announceOpen=false;
+function renderAnnouncement(){
+  const a=STATE.announcement||{};
+  if(editMode) announceOpen=true;
+  const wrap=document.createElement("div"); wrap.className="announce-banner";
+  const head=document.createElement("div"); head.className="ab-head";
+  head.innerHTML=`<div class="ab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>`
+    + `<div class="ab-title">${esc(a.title||"\u516C\u544A\u4E8B\u9805")} <span class="ab-emoji">\u26A0\uFE0F</span></div>`;
+  const panel=document.createElement("div"); panel.className="ab-panel"+(announceOpen?" open":"");
+  const btn=document.createElement("button"); btn.type="button"; btn.className="ab-btn";
+  btn.textContent = announceOpen ? "\u6536\u5408\u516C\u544A \u25B4" : "\u5C55\u958B\u516C\u544A \u25BE";
+  btn.onclick=()=>{ announceOpen=!announceOpen; panel.classList.toggle("open",announceOpen);
+    btn.textContent = announceOpen ? "\u6536\u5408\u516C\u544A \u25B4" : "\u5C55\u958B\u516C\u544A \u25BE"; };
+  head.appendChild(btn); wrap.appendChild(head);
+  if(editMode){
+    const ta=document.createElement("textarea"); ta.className="ab-textarea"; ta.value=a.body||"";
+    ta.placeholder="\u8F38\u5165\u516C\u544A\u5167\u5BB9\uFF08\u53EF\u63DB\u884C\uFF09";
+    ta.oninput=e=>{ STATE.announcement=STATE.announcement||{title:"\u516C\u544A\u4E8B\u9805",body:""}; STATE.announcement.body=e.target.value; };
+    const hint=document.createElement("div"); hint.className="ab-edit-hint"; hint.textContent="\u4FEE\u6539\u5F8C\u8ACB\u6309\u53F3\u4E0A\u300C\u5132\u5B58\u5230\u96F2\u7AEF\u300D";
+    const lab=document.createElement("label"); lab.className="ab-popset";
+    const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=(a.popup!==false);
+    cb.onchange=e=>{ STATE.announcement=STATE.announcement||{title:"\u516C\u544A\u4E8B\u9805",body:""}; STATE.announcement.popup=e.target.checked; };
+    const sp=document.createElement("span"); sp.textContent="\u8A2A\u5BA2\u9032\u7AD9\u6642\u81EA\u52D5\u5F48\u51FA\u6B64\u516C\u544A";
+    lab.append(cb,sp);
+    const prev=document.createElement("button"); prev.type="button"; prev.className="mini-btn"; prev.textContent="\u9810\u89BD\u5F48\u51FA\u6548\u679C";
+    prev.style.marginTop="10px";
+    prev.onclick=()=>{ const t=document.getElementById("news-title");
+      if(t) t.textContent=(STATE.announcement.title||"\u6700\u65B0\u6D88\u606F");
+      const b=document.getElementById("news-body"); if(b) b.textContent=(STATE.announcement.body||"").trim()||"(\u5C1A\u672A\u8F38\u5165\u516C\u544A\u5167\u5BB9)";
+      document.getElementById("news-modal").classList.add("open"); };
+    panel.append(ta,hint,lab,prev);
+  } else {
+    const has=a.body&&a.body.trim();
+    const box=document.createElement("div"); box.className="ab-readbox"+(has?"":" empty");
+    box.textContent = has ? a.body : "\u76EE\u524D\u7121\u516C\u544A\u4E8B\u9805";
+    panel.appendChild(box);
+  }
+  wrap.appendChild(panel);
+  return wrap;
+}
+function renderSignin(){
+  const sg=STATE.signin||{};
+  const wrap=document.createElement("div"); wrap.className="signin-banner";
+  if(!editMode){
+    wrap.innerHTML=`<div class="sb-head">
+        <div class="sb-icon">${IC.check}</div>
+        <div class="sb-title">${esc(sg.title||"GOOGLE 線上簽到表")} <span class="sb-emoji">📝</span></div>
+        ${sg.url?`<a class="sb-btn" href="${esc(sg.url)}" target="_blank" rel="noopener">開啟簽到表 →</a>`:""}
+      </div>
+      ${sg.note?`<div class="sb-note">${esc(sg.note)}</div>`:""}`;
+  } else {
+    wrap.innerHTML=`<div class="sb-head"><div class="sb-icon">${IC.check}</div>
+      <div class="sb-title">${esc(sg.title||"GOOGLE 線上簽到表")} <span class="sb-emoji">📝</span></div></div>`;
+    const box=document.createElement("div"); box.className="sb-edit";
+    const t=document.createElement("input"); t.value=sg.title||""; t.placeholder="專區名稱";
+    const n=document.createElement("input"); n.value=sg.note||""; n.placeholder="提醒文字";
+    const u=document.createElement("input"); u.value=sg.url||""; u.placeholder="Google 簽到表網址";
+    t.oninput=e=>sg.title=e.target.value; n.oninput=e=>sg.note=e.target.value; u.oninput=e=>sg.url=e.target.value;
+    box.append(t,n,u); wrap.appendChild(box);
+  }
+  return wrap;
+}
+
+function extractGid(u){
+  var m=String(u||"").match(/[#?&]gid=(\d+)/);
+  return m?m[1]:"";
+}
+function sheetEmbedURL(u, gidArg, singleArg){
+  u=String(u||"").trim(); if(!u) return "";
+  var m=u.match(/src\s*=\s*["']([^"']+)["']/i);   // 若貼整段 <iframe ... src="..."> 取出網址
+  if(m) u=m[1];
+  u=u.trim().replace(/^<+/,"");
+  if(u && !/^https?:\/\//i.test(u)) u="https://"+u.replace(/^\/+/,"");  // 自動補 https://
+  // 指定要預設開啟的分頁:優先用主管設定的 gid,其次沿用網址自帶的 gid
+  var se=STATE.sheetEmbed||{};
+  var gid=(gidArg!==undefined && gidArg!==null && String(gidArg).trim()!=="") ? String(gidArg).trim()
+         : ((se.gid!==undefined && String(se.gid).trim()!=="") ? String(se.gid).trim() : extractGid(u));
+  var single=(singleArg!==undefined) ? !!singleArg : (se.single===true);
+  if(u.indexOf("/edit")>=0) u=u.replace(/\/edit[\s\S]*$/,"/preview");
+  u=u.replace(/#[\s\S]*$/,"");                                   // 去掉舊片段
+  u=u.replace(/([?&])gid=\d+&?/g,"$1").replace(/([?&])single=(true|false)&?/g,"$1");
+  u=u.replace(/[?&]+$/,"");
+  if(gid){
+    var isPub=/pubhtml|\/pub(\?|$)/i.test(u);
+    if(isPub){
+      u += (u.indexOf("?")>=0?"&":"?")+"gid="+gid+(single?"&single=true":"");
+    }
+    u += "#gid="+gid;                                            // /preview 與試算表檢視器靠片段指定分頁
+  }
+  return u;
+}
+function withBuster(u){
+  if(!u) return u;
+  var hash="", i=u.indexOf("#");
+  if(i>=0){ hash=u.slice(i); u=u.slice(0,i); }
+  u += (u.indexOf("?")>=0?"&":"?")+"_r="+Date.now();
+  return u+hash;                                                 // 時間戳要放在 #gid 之前,否則會破壞分頁指定
+}
+let sheetTabIdx=0;
+function parseSheetTabs(txt){
+  const out=[];
+  String(txt||"").split(/\n/).forEach(function(line){
+    line=line.trim(); if(!line) return;
+    let name="", val=line;
+    const i=line.indexOf("|");
+    if(i>=0){ name=line.slice(0,i).trim(); val=line.slice(i+1).trim(); }
+    let gid=extractGid(val);
+    if(!gid){ const d=val.match(/(\d{3,})/); gid=d?d[1]:""; }
+    if(!gid) return;
+    out.push({name:name||("分頁"+(out.length+1)), gid:gid});
+  });
+  return out;
+}
+function tabsText(tabs){ return (tabs||[]).map(function(t){ return t.name+" | "+t.gid; }).join("\n"); }
+function currentSheetURL(){
+  const se=STATE.sheetEmbed||{}; const tabs=se.tabs||[];
+  if(tabs.length){
+    if(sheetTabIdx>=tabs.length || sheetTabIdx<0) sheetTabIdx=0;
+    return sheetEmbedURL(se.url, tabs[sheetTabIdx].gid, true);
+  }
+  return sheetEmbedURL(se.url);
+}
+function reloadSheetFrame(){
+  const se=STATE.sheetEmbed||{}; const base=currentSheetURL(); if(!base) return;
+  const f=document.getElementById("sheet-frame"); if(!f) return;
+  f.src="about:blank";
+  setTimeout(()=>{ f.src=withBuster(base); },60);
+}
+function heatCard(title, lines){
+  const d=document.createElement("div"); d.className="heat-card";
+  const t=document.createElement("div"); t.className="heat-card-t"; t.textContent=title;
+  const b=document.createElement("div"); b.className="heat-card-b";
+  b.innerHTML=lines.map(x=>"<div class=\"heat-li\">"+x+"</div>").join("");
+  d.append(t,b); return d;
+}
+function renderQuiz(){
+  const q=STATE.quizLink||{};
+  const url=String(q.url||"").trim();
+  const p=document.createElement("div"); p.className="panel sheet-panel";
+  const head=document.createElement("div"); head.className="sheet-head";
+  const h=document.createElement("div"); h.className="sheet-title"; h.textContent=(q.title||"承攬商環安衛闖關練習");
+  head.appendChild(h); p.appendChild(head);
+  if(editMode){
+    const box=document.createElement("div"); box.className="sheet-edit";
+    const t=document.createElement("input"); t.className="f"; t.value=q.title||""; t.placeholder="區塊名稱";
+    t.oninput=e=>{ STATE.quizLink=STATE.quizLink||{}; STATE.quizLink.title=e.target.value; };
+    const u=document.createElement("input"); u.className="f"; u.value=q.url||""; u.placeholder="練習網址";
+    u.oninput=e=>{ STATE.quizLink=STATE.quizLink||{}; STATE.quizLink.url=e.target.value; };
+    const d=document.createElement("textarea"); d.className="f"; d.value=q.desc||"";
+    d.placeholder="說明文字（可換行）"; d.style.minHeight="80px";
+    d.oninput=e=>{ STATE.quizLink=STATE.quizLink||{}; STATE.quizLink.desc=e.target.value; };
+    const tip=document.createElement("div"); tip.className="sheet-tip";
+    tip.textContent="修改後請按右上「儲存到雲端」。";
+    box.append(t,u,d,tip); p.appendChild(box);
+  }
+  const cta=document.createElement("div"); cta.className="quiz-cta";
+  const ct=document.createElement("div"); ct.className="quiz-cta-t"; ct.textContent="線上闖關練習";
+  const cb=document.createElement("div"); cb.className="quiz-cta-b";
+  cb.textContent=(q.desc&&q.desc.trim())?q.desc:"點下方按鈕開始練習，可重複作答、自我檢測。建議入廠前完成一次。";
+  cta.append(ct,cb);
+  if(url){
+    const big=document.createElement("a"); big.className="quiz-btn"; big.href=url; big.target="_blank"; big.rel="noopener";
+    big.textContent="開始闖關練習 →";
+    cta.appendChild(big);
+    const s=document.createElement("div"); s.className="quiz-cta-s";
+    s.textContent="※ 會以新分頁開啟，關閉後可回到本系統。";
+    cta.appendChild(s);
+  } else if(!editMode){
+    const e2=document.createElement("div"); e2.className="sheet-empty";
+    e2.textContent="尚未設定練習網址。"; cta.appendChild(e2);
+  }
+  p.appendChild(cta);
+  return p;
+}
+function renderHeat(){
+  const he=STATE.heatEmbed||{};
+  const url=String(he.url||"").trim();
+  const p=document.createElement("div"); p.className="panel sheet-panel";
+  const head=document.createElement("div"); head.className="sheet-head";
+  const h=document.createElement("div"); h.className="sheet-title"; h.textContent=(he.title||"高氣溫熱危害預防");
+  head.appendChild(h); p.appendChild(head);
+  if(editMode){
+    const box=document.createElement("div"); box.className="sheet-edit";
+    const t=document.createElement("input"); t.className="f"; t.value=he.title||""; t.placeholder="區塊名稱";
+    t.oninput=e=>{ STATE.heatEmbed=STATE.heatEmbed||{}; STATE.heatEmbed.title=e.target.value; };
+    const u=document.createElement("input"); u.className="f"; u.value=he.url||""; u.placeholder="查詢網址";
+    u.oninput=e=>{ STATE.heatEmbed=STATE.heatEmbed||{}; STATE.heatEmbed.url=e.target.value; };
+    const tip=document.createElement("div"); tip.className="sheet-tip";
+    tip.textContent="預設為職安署「高氣溫作業防護資訊網」。修改後請按右上「儲存到雲端」。";
+    box.append(t,u,tip); p.appendChild(box);
+  }
+  if(url){
+    const cta=document.createElement("div"); cta.className="heat-cta";
+    cta.innerHTML='<div class="heat-cta-t">查詢工作地點即時熱危害風險</div>'
+      +'<div class="heat-cta-b">勞動部職業安全衛生署「高氣溫作業防護資訊網」。以手機開啟並允許定位,即可取得所在地即時熱指數、熱危害風險等級,以及對應的管理措施與鄰近醫療機構資訊。</div>';
+    const big=document.createElement("a"); big.className="heat-fb-btn"; big.href=url; big.target="_blank"; big.rel="noopener";
+    big.textContent="前往查詢熱危害風險等級 →";
+    cta.appendChild(big);
+    const sub=document.createElement("div"); sub.className="heat-cta-s";
+    sub.textContent="※ 建議以手機開啟並允許定位權限,查詢結果最準確。";
+    cta.appendChild(sub); p.appendChild(cta);
+  }
+  const lv=document.createElement("div"); lv.className="heat-levels";
+  lv.innerHTML='<div class="heat-card-t">熱危害風險等級對照(熱指數 HI,單位:攝氏)</div>'
+    +'<div class="hl-row hl1"><span class="hl-lv">第一級</span><span class="hl-hi">26.7 以上,未達 32.2</span><span class="hl-ac">熱暴露基本防護;從事重體力作業應提高警覺</span></div>'
+    +'<div class="hl-row hl2"><span class="hl-lv">第二級</span><span class="hl-hi">32.2 以上,未達 40.6</span><span class="hl-ac">實施危害預防措施,提升人員危害認知</span></div>'
+    +'<div class="hl-row hl3"><span class="hl-lv">第三級</span><span class="hl-hi">40.6 以上,未達 54.4</span><span class="hl-ac">更積極執行防護;避免於高溫時段從事戶外作業</span></div>'
+    +'<div class="hl-row hl4"><span class="hl-lv">第四級</span><span class="hl-hi">54.4 以上</span><span class="hl-ac">應避免戶外作業;必要時強化防護並加強緊急應變</span></div>'
+    +'<div class="heat-note-s">※ 熱指數超過 58.9 者均列為第四級。※ 於陽光直接照射下,或穿著不透氣厚重、抗滲透性防護衣作業者,風險等級應「提升一級」並依提升後等級採取措施。</div>';
+  p.appendChild(lv);
+  p.appendChild(heatCard("風險達第四級時 雇主應辦事項(職業安全衛生設施規則 第303條之1)", [
+    "▸ 於作業場所設置<b>遮陽設施</b>",
+    "▸ 提供<b>風扇、水霧</b>或其他可降低作業環境溫度之設備",
+    "▸ 於鄰近作業場所設置<b>具實際降溫效果之休息場所</b>(遮陽、通風良好)",
+    "▸ 提供<b>充足飲用水</b>或適當飲料",
+    "※ 未依規定辦理者,可處新臺幣 3 萬元以上 30 萬元以下罰鍰,情節重大者得令停工改善。"
+  ]));
+  p.appendChild(heatCard("現場作業管理重點", [
+    "▸ 作業前及作業期間指派<b>專人定期巡視</b>,掌握人員健康狀況",
+    "▸ 提醒同仁<b>定時補充水分與鹽分</b>,勿等口渴才喝水",
+    "▸ 從事<b>重體力作業</b>時應減少作業時間,每小時給予<b>至少 20 分鐘休息</b>",
+    "▸ 穿著<b>淺色、寬鬆、透氣</b>之工作服與通風良好帽盔;紫外線過高時建議長袖",
+    "▸ 夏季來臨前應安排<b>熱適應</b>,新進或久未從事高溫作業者尤應循序漸進",
+    "▸ 依天候<b>彈性調整作業時間</b>,避開正午高溫時段"
+  ]));
+  p.appendChild(heatCard("發現疑似熱疾病時的處置", [
+    "▸ <b>立即停止作業</b>,將人員移至陰涼通風處,鬆脫衣物",
+    "▸ 以<b>灑水、擦拭、風扇</b>等方式降溫,意識清楚者補充含電解質飲品",
+    "▸ 意識不清、抽搐或嘔吐者<b>勿強行灌食</b>,應維持呼吸道通暢",
+    "▸ 有<b>體溫過高、意識改變、無汗、抽搐</b>等情形應視為熱中暑,<b>立即送醫</b>",
+    "※ 事前應建立緊急醫療通報與應變機制,並確認鄰近醫療機構位置。"
+  ]));
+  p.appendChild(heatCard("中央氣象署 高溫警示燈號", [
+    "▸ <b>黃燈</b>:氣溫達 36°C 以上",
+    "▸ <b>橙燈</b>:氣溫達 36°C 以上且持續 3 天以上;或氣溫達 38°C 以上",
+    "▸ <b>紅燈</b>:氣溫達 38°C 以上且持續 3 天以上"
+  ]));
+  const note=document.createElement("div"); note.className="sheet-note";
+  note.textContent="資料依據:勞動部「高氣溫作業熱危害預防指引(第三版,114年6月20日修正)」與職業安全衛生設施規則第303條之1。實際適用請以主管機關最新公告為準。";
+  p.appendChild(note);
+  return p;
+}
+function addSheetShots(fileList){
+  const files=Array.from(fileList||[]).filter(function(f){ return f.type && f.type.indexOf("image/")===0; });
+  if(!files.length){ toast("請選擇圖片檔",true); return; }
+  toast("圖片處理中,請稍候…");
+  Promise.all(files.map(function(f){ return compressImageSmart(f); })).then(function(list){
+    STATE.sheetEmbed=STATE.sheetEmbed||{}; STATE.sheetEmbed.shots=STATE.sheetEmbed.shots||[];
+    list.forEach(function(u){ STATE.sheetEmbed.shots.push({src:u, caption:""}); });
+    render();
+    toast("已加入 "+list.length+" 張班表,記得按「儲存到雲端」");
+  }).catch(function(){ toast("圖片讀取失敗,請換一張再試",true); });
+}
+function moveShot(i,d){
+  const a=(STATE.sheetEmbed&&STATE.sheetEmbed.shots)||[];
+  const j=i+d; if(j<0||j>=a.length) return;
+  const t=a[i]; a[i]=a[j]; a[j]=t; render();
+}
+function rotateShot(i){
+  const a=(STATE.sheetEmbed&&STATE.sheetEmbed.shots)||[]; const sh=a[i]; if(!sh) return;
+  const im=new Image();
+  im.onload=function(){
+    const cv=document.createElement("canvas"); cv.width=im.height; cv.height=im.width;
+    const ctx=cv.getContext("2d"); ctx.fillStyle="#fff"; ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.translate(cv.width/2,cv.height/2); ctx.rotate(Math.PI/2); ctx.drawImage(im,-im.width/2,-im.height/2);
+    sh.src=cv.toDataURL("image/jpeg",0.82); render();
+    toast("已旋轉,記得按「儲存到雲端」");
+  };
+  im.onerror=function(){ toast("旋轉失敗",true); };
+  im.src=resolveSrc(sh.src);
+}
+function renderSheet(){
+  const se=STATE.sheetEmbed||{};
+  const shots=se.shots||[];
+  const p=document.createElement("div"); p.className="panel sheet-panel";
+  const head=document.createElement("div"); head.className="sheet-head";
+  const h=document.createElement("div"); h.className="sheet-title"; h.textContent=(se.title||"最新班表");
+  head.appendChild(h); p.appendChild(head);
+
+  if(editMode){
+    const box=document.createElement("div"); box.className="sheet-edit";
+    const t=document.createElement("input"); t.className="f"; t.value=se.title||""; t.placeholder="區塊名稱(例:最新班表)";
+    t.oninput=function(e){ STATE.sheetEmbed=STATE.sheetEmbed||{}; STATE.sheetEmbed.title=e.target.value; };
+    box.appendChild(t); p.appendChild(box);
+
+    const up=document.createElement("button"); up.type="button"; up.className="up-big";
+    up.textContent="＋ 上傳班表圖片(可一次選多張)";
+    const fi=document.createElement("input"); fi.type="file"; fi.accept="image/*"; fi.multiple=true; fi.style.display="none";
+    fi.onchange=function(e){ addSheetShots(e.target.files); e.target.value=""; };
+    up.onclick=function(){ fi.click(); };
+    p.append(up,fi);
+
+    const g1=document.createElement("div"); g1.className="shot-guide";
+    g1.innerHTML="<b>怎麼做:</b>1. 先把班表拍照或截圖存到手機／電腦 → 2. 按上面藍框按鈕選圖 → 3. 在每張圖下面打上名稱(例:11月 銅鑼) → 4. 按右上<b>「儲存到雲端」</b>,大家就看得到了。";
+    p.appendChild(g1);
+
+    shots.forEach(function(sh,i){
+      const c=document.createElement("div"); c.className="shot-edit";
+      const im=document.createElement("img"); im.src=resolveSrc(sh.src);
+      im.onclick=function(){ openLightbox(resolveSrc(sh.src)); };
+      const body=document.createElement("div"); body.className="se-body";
+      const cap=document.createElement("input"); cap.className="f"; cap.value=sh.caption||"";
+      cap.placeholder="這張的名稱(例:11月 銅鑼)";
+      cap.oninput=function(e){ sh.caption=e.target.value; };
+      const btns=document.createElement("div"); btns.className="shot-btns";
+      const mk=function(txt,cls,fn){ const b=document.createElement("button"); b.type="button"; b.className="mini-btn"+(cls?" "+cls:""); b.textContent=txt; b.onclick=fn; return b; };
+      btns.append(
+        mk("▲ 往前",null,function(){ moveShot(i,-1); }),
+        mk("▼ 往後",null,function(){ moveShot(i,1); }),
+        mk("↻ 轉向",null,function(){ rotateShot(i); }),
+        mk("刪除",  "danger",function(){ shots.splice(i,1); render(); })
+      );
+      body.append(cap,btns); c.append(im,body); p.appendChild(c);
+    });
+    if(!shots.length){
+      const e0=document.createElement("div"); e0.className="shot-empty"; e0.textContent="還沒有任何班表圖片,請按上面的按鈕上傳。";
+      p.appendChild(e0);
+    }
+    return p;
+  }
+
+  if(!shots.length){
+    const empty=document.createElement("div"); empty.className="shot-empty";
+    empty.textContent="目前尚未上傳班表,請稍後再查看。";
+    p.appendChild(empty); return p;
+  }
+  const wrap=document.createElement("div"); wrap.className="shot-wrap";
+  shots.forEach(function(sh,i){
+    const card=document.createElement("div"); card.className="shot-card";
+    const cap=document.createElement("div"); cap.className="shot-cap";
+    cap.textContent=(sh.caption&&sh.caption.trim())?sh.caption:("班表 "+(i+1));
+    const im=document.createElement("img"); im.src=resolveSrc(sh.src); im.alt=cap.textContent;
+    im.onclick=function(){ openLightbox(resolveSrc(sh.src)); };
+    card.append(cap,im); wrap.appendChild(card);
+  });
+  p.appendChild(wrap);
+  const note=document.createElement("div"); note.className="shot-hint";
+  note.textContent="看不清楚嗎?直接點一下圖片就會放大,放大後再點一次會更大,看完點右上角的 × 就能回來。";
+  p.appendChild(note);
+  return p;
+}
+/* ---------- Main render ---------- */
+function render(){
+  renderSidebar();
+  let mt="";
+  if(current.type==="rules"){ const sec=STATE.regulations[current.id!=null?current.id:0]; mt=sec?sec.title:""; }
+  else if(current.type==="sheet"){ mt=(STATE.sheetEmbed&&STATE.sheetEmbed.title)||"即時班表"; }
+  else if(current.type==="heat"){ mt=(STATE.heatEmbed&&STATE.heatEmbed.title)||"高氣溫熱危害預防"; }
+  else if(current.type==="quiz"){ mt=(STATE.quizLink&&STATE.quizLink.title)||"承攬商環安衛闖關練習"; }
+  else { const s=STATE.stations.find(x=>x.id===current.id)||STATE.stations[0]; mt=s?s.name:""; }
+  const mtEl=document.getElementById("mobile-title"); if(mtEl) mtEl.textContent=mt;
+  const c=document.getElementById("content"); c.innerHTML="";
+  c.appendChild(renderAnnouncement());
+  c.appendChild(renderSignin());
+  if(current.type==="rules"){ c.appendChild(renderRules()); }
+  else if(current.type==="sheet"){ c.appendChild(renderSheet()); }
+  else if(current.type==="heat"){ c.appendChild(renderHeat()); }
+  else if(current.type==="quiz"){ c.appendChild(renderQuiz()); }
+  else{
+    const s=STATE.stations.find(x=>x.id===current.id)||STATE.stations[0];
+    if(s){ current={type:"station",id:s.id}; c.appendChild(renderStation(s)); }
+    else c.innerHTML=`<div class="panel">目前沒有救護站,請於上方「＋ 新增救護站」。</div>`;
+  }
+}
+
+/* ---------- Station ---------- */
+function telHref(p){ return "tel:"+String(p||"").replace(/[^\d+]/g,""); }
+function extractMapSrc(v){ const m=String(v||"").match(/src="([^"]+)"/i); return m?m[1]:String(v||"").trim(); }
+
+/* ---------- 嵌入地圖 ---------- */
+function renderEmbeds(p, s){
+  if(!editMode){
+    if(!(s.embeds&&s.embeds.length)) return;
+    const wrap=document.createElement("div"); wrap.className="map-embeds";
+    s.embeds.forEach(em=>{
+      if(em.label){ const lb=document.createElement("div"); lb.className="map-embed-label";
+        lb.innerHTML=`<span class="nicon" style="color:var(--teal-deep)">${IC.pin}</span><span>${esc(em.label)}</span>`; wrap.appendChild(lb); }
+      const box=document.createElement("div"); box.className="map-embed";
+      const f=document.createElement("iframe"); f.src=em.src; f.loading="lazy";
+      f.setAttribute("allowfullscreen",""); f.setAttribute("referrerpolicy","no-referrer-when-downgrade");
+      f.title=em.label||"地圖位置"; box.appendChild(f); wrap.appendChild(box);
+    });
+    p.appendChild(wrap);
+  } else {
+    const wrap=document.createElement("div"); wrap.className="fld";
+    wrap.innerHTML=`<label>嵌入地圖(Google 地圖 → 分享 → 嵌入地圖,把整段 iframe 或其中的 src 連結貼進來)</label>`;
+    (s.embeds||[]).forEach((em,i)=>{
+      const row=document.createElement("div"); row.className="embed-edit";
+      const li=document.createElement("input"); li.className="f"; li.value=em.label||""; li.placeholder="名稱(如:救護站位置)";
+      li.oninput=e=>em.label=e.target.value;
+      const sr=document.createElement("textarea"); sr.className="f"; sr.style.minHeight="64px"; sr.value=em.src||""; sr.placeholder="貼上 iframe 或 https://www.google.com/maps/embed?...";
+      sr.oninput=e=>em.src=extractMapSrc(e.target.value);
+      const rm=document.createElement("button"); rm.className="mini-btn danger"; rm.textContent="刪除此地圖"; rm.style.alignSelf="flex-start";
+      rm.onclick=()=>{ s.embeds.splice(i,1); render(); };
+      row.append(li,sr,rm); wrap.appendChild(row);
+    });
+    const add=document.createElement("button"); add.className="mini-btn"; add.textContent="＋ 新增嵌入地圖";
+    add.onclick=()=>{ if(!s.embeds)s.embeds=[]; s.embeds.push({label:"",src:""}); render(); };
+    wrap.appendChild(add); p.appendChild(wrap);
+  }
+}
+
+/* ---------- 月曆式月班表 ---------- */
+function renderMonth(p, s){
+  const m=s.month; const shifts=m.shifts||[];
+  if(editMode){
+    const head=document.createElement("div"); head.className="row-tools"; head.style.marginBottom="10px";
+    const lb=document.createElement("input"); lb.className="f"; lb.style.maxWidth="220px"; lb.value=m.label||""; lb.placeholder="月份標題(如 2026 年 6 月)";
+    lb.oninput=e=>m.label=e.target.value; head.appendChild(lb); p.appendChild(head);
+  }
+  const scroll=document.createElement("div"); scroll.className="table-scroll";
+  const table=document.createElement("table"); table.className="month-table";
+  let hrow=`<th class="corner"></th>`;
+  WEEK.forEach((w,i)=>hrow+=`<th class="${i>=5?'sun':''}">${w}</th>`);
+  table.innerHTML=`<thead><tr>${hrow}</tr></thead>`;
+  const tbody=document.createElement("tbody");
+
+  (m.weeks||[]).forEach((wk,wi)=>{
+    /* 日期列 */
+    const dtr=document.createElement("tr"); dtr.className="wk-date"+(wi>0?" wk-sep":"");
+    const dlab=document.createElement("td"); dlab.className="shift"; dlab.textContent="日 期"; dtr.appendChild(dlab);
+    for(let i=0;i<7;i++){
+      const td=document.createElement("td"); td.className=(i>=5?"sun":"");
+      const v=(wk.dates&&wk.dates[i])||"";
+      if(!editMode){ td.textContent=v||""; }
+      else{ const inp=document.createElement("input"); inp.className="f cell-in"; inp.value=v;
+        inp.oninput=e=>{ if(!wk.dates)wk.dates=Array(7).fill(""); wk.dates[i]=e.target.value; }; td.appendChild(inp); }
+      dtr.appendChild(td);
+    }
+    tbody.appendChild(dtr);
+    /* 各班別人員列 */
+    shifts.forEach((shLabel,si)=>{
+      const tr=document.createElement("tr");
+      const lab=document.createElement("td"); lab.className="shift";
+      if(!editMode){ lab.textContent=shLabel; }
+      else{ const inp=document.createElement("input"); inp.className="f"; inp.value=shLabel; inp.style.minWidth="92px";
+        inp.oninput=e=>{ m.shifts[si]=e.target.value; }; lab.appendChild(inp); }
+      tr.appendChild(lab);
+      for(let i=0;i<7;i++){
+        const td=document.createElement("td"); td.className=(i>=5?"sun":"");
+        const name=(wk.cells&&wk.cells[si]&&wk.cells[si][i])||"";
+        if(!editMode){ td.innerHTML=`<span class="person">${esc(name||"")}</span>`; }
+        else{ const inp=document.createElement("input"); inp.className="f cell-in"; inp.value=name;
+          inp.oninput=e=>{ if(!wk.cells)wk.cells=[]; if(!wk.cells[si])wk.cells[si]=Array(7).fill(""); wk.cells[si][i]=e.target.value; };
+          td.appendChild(inp); }
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    });
+  });
+  table.appendChild(tbody); scroll.appendChild(table);
+  const wrap=document.createElement("div"); wrap.className="month-table-wrap"; wrap.appendChild(scroll); p.appendChild(wrap);
+
+  /* 手機版:逐日卡片(免左右滑、字較大) */
+  if(!editMode){
+    const list=document.createElement("div"); list.className="month-list";
+    (m.weeks||[]).forEach(wk=>{
+      for(let i=0;i<7;i++){
+        const date=(wk.dates&&wk.dates[i])||"";
+        if(!date) continue;
+        const card=document.createElement("div"); card.className="day-card"+(i>=5?" sun":"");
+        let h=`<div class="dc-head"><span class="dc-day">${WEEK[i]}</span><span class="dc-date">${esc(date)}</span></div><div class="dc-shifts">`;
+        shifts.forEach((sh,si)=>{
+          const name=(wk.cells&&wk.cells[si]&&wk.cells[si][i])||"";
+          h+=`<div class="dc-row"><span class="dc-sh">${esc(sh)}</span><span class="dc-name">${esc(name||"—")}</span></div>`;
+        });
+        h+=`</div>`; card.innerHTML=h; list.appendChild(card);
+      }
+    });
+    p.appendChild(list);
+  }
+
+  if(editMode){
+    const tools=document.createElement("div"); tools.className="row-tools";
+    const a=document.createElement("button"); a.className="mini-btn"; a.textContent="＋ 新增一週";
+    a.onclick=()=>{ m.weeks.push({dates:Array(7).fill(""),cells:shifts.map(()=>Array(7).fill(""))}); render(); };
+    const d=document.createElement("button"); d.className="mini-btn danger"; d.textContent="－ 刪除最後一週";
+    d.onclick=()=>{ if(m.weeks.length){ m.weeks.pop(); render(); } };
+    tools.append(a,d); p.appendChild(tools);
+  }
+}
+
+/* ====== Excel 班表匯入(自動辨識分頁/欄位,支援數字日期與多站合併頁) ====== */
+const IMPORT_SHEET_KW={
+  "st-aatt2":["后里","AATT2"],
+  "st-p6":["榮工","P6","后里"],
+  "st-tongluo":["銅鑼"],
+  "st-hantang-tn":["漢唐台南"],
+  "st-yankee-a":["洋基","台南A","台南 A"],
+  "st-yankee-b":["洋基","台南B","台南 B"]
+};
+const IMPORT_STRONG_KW={ "st-p6":["榮工","P6"], "st-aatt2":["后里","AATT2"] };
+const IMPORT_REGION_KW={ "st-aatt2":["AATT2"], "st-p6":["P6","榮工"], "st-tongluo":["漢唐"] };
+function timeToken(s){ const m=String(s||"").match(/(\d{1,2})\s*~\s*(\d{1,2})/); return m?(m[1]+"~"+m[2]):""; }
+function sheetYM(name){ const m=String(name||"").match(/(\d{4})\.(\d{1,2})月/); return m?{y:+m[1],m:+m[2]}:null; }
+function monthNumFromLabel(lab){ const m=String(lab||"").match(/(\d{1,2})\s*月/); return m?parseInt(m[1],10):null; }
+function detectDayCols(rows){
+  const WD=["一","二","三","四","五","六","日"];
+  for(let r=0;r<Math.min(rows.length,6);r++){
+    const row=rows[r]||[]; const vals=row.map(v=> v==null?"":String(v).trim());
+    if(vals.indexOf("一")>=0 && vals.indexOf("日")>=0){
+      const cols=WD.map(wd=> vals.indexOf(wd));
+      if(cols.every(c=>c>=0)) return cols;
+    }
+  }
+  return null;
+}
+function parseScheduleSheet(rows, mon){
+  const dayCols=detectDayCols(rows); if(!dayCols) return [];
+  const first=dayCols[0]; const weeks=[]; let cur=null, carry="";
+  for(let r=0;r<rows.length;r++){
+    const row=rows[r]||[];
+    const labelCells=row.slice(0,first);
+    const dayVals=dayCols.map(c=> row[c]);
+    const full=labelCells.map(x=> x==null?"":String(x)).join(" ").trim();
+    const tok=timeToken(full);
+    if(tok){
+      let region=full;
+      if(first>=2){ let rc=labelCells[0]; rc=rc==null?"":String(rc).trim(); if(rc) carry=rc; region=carry+" "+full; }
+      const names=dayVals.map(v=> (v==null||v instanceof Date||typeof v==="number")?"":String(v).trim());
+      if(cur) cur.rows.push({token:tok, region:region, names:names});
+      continue;
+    }
+    const dc=dayVals.filter(v=> v instanceof Date || typeof v==="number").length;
+    if(dc>=1){
+      const dates=dayVals.map(v=>{ if(v instanceof Date) return (v.getMonth()+1)+"/"+v.getDate();
+        if(typeof v==="number") return (mon||"")+"/"+Math.round(v); return ""; });
+      cur={dates:dates, rows:[]}; weeks.push(cur);
+    }
+  }
+  return weeks;
+}
+function buildMonthFromWeeks(station, weeks, ym){
+  const shifts=(station.month&&station.month.shifts&&station.month.shifts.length)?station.month.shifts.slice():[];
+  const tokens=shifts.map(timeToken);
+  const kws=IMPORT_REGION_KW[station.id]||[];
+  const rmatch=(region,kw)=> (kw.length<=1 ? region.split(/\s+/).indexOf(kw)>=0 : region.indexOf(kw)>=0);
+  const newWeeks=weeks.map(wk=>{
+    const cells=shifts.map(()=>["","","","","","",""]);
+    tokens.forEach((tk,si)=>{
+      if(!tk) return;
+      const cands=wk.rows.filter(r=>r.token===tk);
+      let row=null;
+      if(cands.length===1) row=cands[0];
+      else if(cands.length>1) row=cands.find(r=> kws.some(k=> rmatch(r.region,k)))||null;
+      if(row){ for(let i=0;i<7;i++) cells[si][i]=row.names[i]||""; }
+    });
+    return {dates:wk.dates.slice(0,7), cells};
+  });
+  let label=(station.month&&station.month.label)||"";
+  if(ym) label=ym.y+" 年 "+ym.m+" 月";
+  return {label, shifts, weeks:newWeeks};
+}
+function renderImportUI(s){
+  const box=document.createElement("div"); box.className="import-box";
+  const title=document.createElement("div"); title.className="import-title"; title.textContent="Excel 班表匯入(懶人匯入)";
+  const desc=document.createElement("div"); desc.className="import-desc";
+  desc.textContent="選擇主管排班的 Excel,系統會自動找出此站對應的分頁並填入班表;匯入後仍可手動微調,確認後請按右上「儲存到雲端」。";
+  const fi=document.createElement("input"); fi.type="file"; fi.accept=".xlsx,.xls"; fi.style.display="none";
+  const pick=document.createElement("button"); pick.className="mini-btn upload-btn"; pick.textContent="選擇 Excel 檔案";
+  pick.onclick=()=>fi.click();
+  const area=document.createElement("div"); area.className="import-area";
+  box.append(title,desc,pick,fi,area);
+  fi.onchange=e=>{
+    const file=e.target.files[0]; e.target.value=""; if(!file) return;
+    if(typeof XLSX==="undefined"){ toast("Excel 元件尚未載入,請連網後重試",true); return; }
+    const reader=new FileReader();
+    reader.onerror=()=>toast("讀檔失敗",true);
+    reader.onload=ev=>{
+      let wb;
+      try{ wb=XLSX.read(new Uint8Array(ev.target.result),{type:"array",cellDates:true}); }
+      catch(err){ console.error(err); toast("讀取 Excel 失敗,請確認檔案格式",true); return; }
+      const kws=IMPORT_SHEET_KW[s.id]||[];
+      const sheets=wb.SheetNames.filter(n=> kws.some(k=> n.indexOf(k)>=0));
+      if(!sheets.length){ area.innerHTML='<div class="import-warn">在這個 Excel 找不到對應「'+esc(s.name)+'」的分頁。</div>'; return; }
+      const mn=monthNumFromLabel(s.month&&s.month.label);
+      const strong=IMPORT_STRONG_KW[s.id]||kws;
+      const monthMatch= mn? sheets.filter(n=> n.indexOf(mn+"月")>=0) : [];
+      let def=(monthMatch.filter(n=> strong.some(k=> n.indexOf(k)>=0))[0]) || monthMatch[0] || sheets[0];
+      area.innerHTML="";
+      const row=document.createElement("div"); row.className="import-row";
+      const sel=document.createElement("select"); sel.className="f import-sel";
+      sheets.forEach(n=>{ const o=document.createElement("option"); o.value=n; o.textContent=n; if(n===def)o.selected=true; sel.appendChild(o); });
+      const go=document.createElement("button"); go.className="mini-btn"; go.textContent="匯入此分頁";
+      go.onclick=()=>{
+        const name=sel.value, ws=wb.Sheets[name], ym=sheetYM(name);
+        const rows=XLSX.utils.sheet_to_json(ws,{header:1, raw:true, cellDates:true, blankrows:true, defval:null});
+        const weeks=parseScheduleSheet(rows, ym?ym.m:null);
+        if(!weeks.length){ toast("這個分頁讀不到班表內容",true); return; }
+        const nm=buildMonthFromWeeks(s, weeks, ym);
+        const total=nm.weeks.reduce((a,w)=>a+w.cells.reduce((b,c)=>b+c.filter(x=>x).length,0),0);
+        if(!total){ toast("此分頁與本站班別對不上,請確認選對分頁",true); return; }
+        s.month=nm; render();
+        toast("已從「"+name+"」匯入 "+total+" 格班表,請確認後按「儲存到雲端」");
+      };
+      row.append(sel,go);
+      const hint=document.createElement("div"); hint.className="import-hint"; hint.textContent="已自動帶出對應分頁,確認月份後按「匯入此分頁」。";
+      area.append(row,hint);
+    };
+    reader.readAsArrayBuffer(file);
+  };
+  return box;
+}
+function renderStation(s){
+  const p=document.createElement("div"); p.className="panel";
+  const head=document.createElement("div"); head.className="station-head";
+
+  if(!editMode){
+    let maps=(s.maps||[]).map((m,i)=>
+      `<a class="map-btn${i>0?' warm':''}" href="${esc(m.url)}" target="_blank" rel="noopener">${IC.pin} ${esc(m.label||"開啟地圖")}</a>`).join("");
+    let chips="";
+    if(s.dept) chips+=`<span class="chip">部門：${esc(s.dept)}</span>`;
+    if(s.caseNo) chips+=`<span class="chip">案號：${esc(s.caseNo)}</span>`;
+    head.innerHTML=`
+      <h2>${esc(s.name)} ${s.tag?`<span class="tag">${esc(s.tag)}</span>`:""}</h2>
+      <div class="info-rows">
+        ${s.address?`<div class="info-line"><span class="ic">${IC.pin}</span><span class="addr">${esc(s.address)}</span>${maps}</div>`:(maps?`<div class="info-line"><span class="ic">${IC.pin}</span>${maps}</div>`:"")}
+        ${s.phone?`<div class="info-line"><span class="ic">${IC.phone}</span><span>公務機 <a class="tel-link" href="${telHref(s.phone)}">${esc(s.phone)}</a></span></div>`:""}
+        ${chips?`<div class="info-line"><span class="ic">${IC.building}</span><div class="chips">${chips}</div></div>`:""}
+      </div>`;
+  } else {
+    head.innerHTML=`
+      <div class="field-grid">
+        <div class="fld"><label>救護站名稱</label><input class="f" id="f-name" value="${esc(s.name)}"></div>
+        <div class="fld"><label>類別標籤(如:日班・夜班)</label><input class="f" id="f-tag" value="${esc(s.tag||"")}"></div>
+      </div>
+      <div class="fld"><label>地址</label><input class="f" id="f-addr" value="${esc(s.address||"")}"></div>
+      <div class="field-grid">
+        <div class="fld"><label>公務機 / 電話</label><input class="f" id="f-phone" value="${esc(s.phone||"")}"></div>
+        <div class="fld"><label>站長 / 負責人</label><input class="f" id="f-sup" value="${esc(s.supervisor||"")}"></div>
+      </div>
+      <div class="field-grid">
+        <div class="fld"><label>部門(工地)</label><input class="f" id="f-dept" value="${esc(s.dept||"")}"></div>
+        <div class="fld"><label>工地案號</label><input class="f" id="f-case" value="${esc(s.caseNo||"")}"></div>
+      </div>
+      <div class="fld"><label>地圖連結(可多筆)</label><div id="maps-edit"></div>
+        <button class="mini-btn" id="add-map">＋ 新增地圖連結</button></div>`;
+    const q=id=>head.querySelector(id);
+    q("#f-name").oninput=e=>s.name=e.target.value;
+    q("#f-tag").oninput=e=>s.tag=e.target.value;
+    q("#f-addr").oninput=e=>s.address=e.target.value;
+    q("#f-phone").oninput=e=>s.phone=e.target.value;
+    q("#f-sup").oninput=e=>s.supervisor=e.target.value;
+    q("#f-dept").oninput=e=>s.dept=e.target.value;
+    q("#f-case").oninput=e=>s.caseNo=e.target.value;
+    const me=q("#maps-edit");
+    (s.maps||[]).forEach((m,i)=>{
+      const row=document.createElement("div"); row.className="map-edit";
+      row.innerHTML=`<input class="f" placeholder="名稱(如:救護站位置)" value="${esc(m.label||"")}">
+        <input class="f" placeholder="https://maps..." value="${esc(m.url||"")}">
+        <button class="mini-btn danger">×</button>`;
+      const ins=row.querySelectorAll("input");
+      ins[0].oninput=e=>m.label=e.target.value; ins[1].oninput=e=>m.url=e.target.value;
+      row.querySelector("button").onclick=()=>{ s.maps.splice(i,1); render(); };
+      me.appendChild(row);
+    });
+    q("#add-map").onclick=()=>{ s.maps.push({label:"",url:""}); render(); };
+  }
+  p.appendChild(head);
+  renderEmbeds(p, s);
+
+  /* schedule(建到 sched,稍後放在須知之後) */
+  const sched=document.createElement("div");
+  const st=document.createElement("div"); st.className="section-title";
+  st.textContent = s.month ? ("值班班表 — "+(s.month.label||"")) : "值班班表";
+  sched.appendChild(st);
+
+  if(s.month){
+    renderMonth(sched, s);
+  } else {
+  const hint=document.createElement("div"); hint.className="scroll-hint"; hint.textContent="← 左右滑動可查看整週 →";
+  sched.appendChild(hint);
+  const scroll=document.createElement("div"); scroll.className="table-scroll";
+  const table=document.createElement("table");
+  let hrow=`<th>班別 / 時段</th>`; WEEK.forEach((w,i)=>hrow+=`<th class="${i>=5?'weekend':''}">${w}</th>`);
+  table.innerHTML=`<thead><tr>${hrow}</tr></thead>`;
+  const tbody=document.createElement("tbody");
+  (s.rows||[]).forEach(row=>{
+    const tr=document.createElement("tr");
+    if(!editMode){
+      let c=`<td class="shift"><span class="sname">${esc(row.label)}</span><span class="stime">${esc(row.time||"")}</span></td>`;
+      WEEK.forEach((w,i)=>c+=`<td class="${i>=5?'weekend':''}"><span class="person">${esc((row.cells&&row.cells[i])||"—")}</span></td>`);
+      tr.innerHTML=c;
+    } else {
+      const td0=document.createElement("td"); td0.className="shift";
+      td0.innerHTML=`<input class="f" style="margin-bottom:6px" value="${esc(row.label)}" placeholder="班別">
+        <input class="f" value="${esc(row.time||"")}" placeholder="時段">`;
+      const ins=td0.querySelectorAll("input"); ins[0].oninput=e=>row.label=e.target.value; ins[1].oninput=e=>row.time=e.target.value;
+      tr.appendChild(td0);
+      WEEK.forEach((w,i)=>{
+        const td=document.createElement("td"); if(i>=5)td.className="weekend";
+        const inp=document.createElement("input"); inp.className="f cell-in"; inp.value=(row.cells&&row.cells[i])||"";
+        inp.oninput=e=>{ if(!row.cells)row.cells=Array(7).fill(""); row.cells[i]=e.target.value; };
+        td.appendChild(inp); tr.appendChild(td);
+      });
+    }
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody); scroll.appendChild(table); sched.appendChild(scroll);
+  if(editMode){
+    const tools=document.createElement("div"); tools.className="row-tools";
+    const a=document.createElement("button"); a.className="mini-btn"; a.textContent="＋ 新增班別";
+    a.onclick=()=>{ s.rows.push({label:"新班別",time:"",cells:Array(7).fill("")}); render(); };
+    const d=document.createElement("button"); d.className="mini-btn danger"; d.textContent="－ 刪除最後一列";
+    d.onclick=()=>{ if(s.rows.length){ s.rows.pop(); render(); } };
+    tools.append(a,d); sched.appendChild(tools);
+  }
+  }
+
+  /* note sections */
+  const nt=document.createElement("div"); nt.className="section-title"; nt.textContent="站務須知與工作常規";
+  p.appendChild(nt);
+  if(!editMode){
+    (s.noteSections||[]).forEach((sec,i)=>{
+      const box=document.createElement("div"); box.className="nsec";
+      const h=document.createElement("div"); h.className="nsec-head";
+      h.innerHTML=`<span class="nicon" style="color:${noteColor(sec.title)}">${noteIcon(sec.title)}</span><span class="ntitle">${esc(sec.title)}</span>
+        <span class="nhint"></span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>`;
+      h.onclick=()=>box.classList.toggle("open");
+      const b=document.createElement("div"); b.className="nsec-body";
+      const body=document.createElement("div"); body.className="note-body"; body.textContent=sec.body||"";
+      b.appendChild(body);
+      if(sec.images&&sec.images.length){
+        const lab=document.createElement("div"); lab.className="img-group-title"; lab.style.marginTop="16px";
+        lab.innerHTML=`<span class="nicon" style="color:var(--teal-deep)">${IC.info}</span><span>圖示參考</span><span class="img-hint">點圖可放大</span>`;
+        b.appendChild(lab);
+        const grid=document.createElement("div"); grid.className="img-grid";
+        sec.images.forEach((it,i)=>{
+          const fig=document.createElement("figure"); fig.className="img-fig";
+          const a=document.createElement("div"); a.className="img-card"; a.onclick=()=>openLightbox(resolveSrc(it.src));
+          const im=document.createElement("img"); im.src=resolveSrc(it.src); im.alt=it.caption||("圖 "+(i+1)); a.appendChild(im);
+          fig.appendChild(a);
+          if(it.caption){ const cap=document.createElement("figcaption"); cap.className="img-cap"; cap.textContent=it.caption; fig.appendChild(cap); }
+          grid.appendChild(fig);
+        });
+        b.appendChild(grid);
+      }
+      box.append(h,b); p.appendChild(box);
+    });
+    if(!(s.noteSections||[]).length) p.insertAdjacentHTML("beforeend",`<div class="note-body" style="color:var(--muted)">（無須知內容)</div>`);
+  } else {
+    (s.noteSections||[]).forEach((sec,i)=>{
+      const w=document.createElement("div"); w.className="nsec-edit";
+      const top=document.createElement("div"); top.style.cssText="display:flex;gap:8px;margin-bottom:8px";
+      const ti=document.createElement("input"); ti.className="f"; ti.value=sec.title; ti.placeholder="區塊標題";
+      ti.oninput=e=>sec.title=e.target.value;
+      const rm=document.createElement("button"); rm.className="mini-btn danger"; rm.textContent="刪除區塊";
+      rm.onclick=()=>{ s.noteSections.splice(i,1); render(); };
+      top.append(ti,rm);
+      const ta=document.createElement("textarea"); ta.className="f"; ta.value=sec.body||""; ta.placeholder="內容(可換行)";
+      ta.oninput=e=>sec.body=e.target.value;
+      // 圖片管理(可上傳、可放大、可刪除)
+      const imgWrap=document.createElement("div"); imgWrap.className="nsec-img-edit";
+      if(sec.images&&sec.images.length){
+        const grid=document.createElement("div"); grid.className="img-edit-grid";
+        sec.images.forEach((it,ii)=>{
+          const cell=document.createElement("div"); cell.className="img-edit-cell";
+          const im=document.createElement("img"); im.src=resolveSrc(it.src); im.onclick=()=>openLightbox(resolveSrc(it.src)); cell.appendChild(im);
+          const cap=document.createElement("input"); cap.className="f"; cap.value=it.caption||""; cap.placeholder="圖片說明(可留空)";
+          cap.oninput=e=>it.caption=e.target.value; cell.appendChild(cap);
+          const del=document.createElement("button"); del.className="mini-btn danger"; del.textContent="刪除圖片";
+          del.onclick=()=>{ sec.images.splice(ii,1); render(); }; cell.appendChild(del);
+          grid.appendChild(cell);
+        });
+        imgWrap.appendChild(grid);
+      }
+      const up=document.createElement("button"); up.className="mini-btn upload-btn"; up.textContent="＋ 上傳圖片(可多張)";
+      const fi=document.createElement("input"); fi.type="file"; fi.accept="image/*"; fi.multiple=true; fi.style.display="none";
+      fi.onchange=e=>{ addImagesToSection(sec, e.target.files); e.target.value=""; };
+      up.onclick=()=>fi.click();
+      imgWrap.append(up, fi);
+      w.append(top,ta,imgWrap); p.appendChild(w);
+    });
+    const add=document.createElement("button"); add.className="mini-btn"; add.textContent="＋ 新增須知區塊";
+    add.onclick=()=>{ s.noteSections.push({title:"新區塊",body:""}); render(); };
+    p.appendChild(add);
+  }
+  return p;
+}
+
+/* ---------- Regulations (single section view) ---------- */
+function renderRules(){
+  const idx=(current.id!=null?current.id:0);
+  const sec=STATE.regulations[idx]; 
+  const p=document.createElement("div"); p.className="panel";
+  if(!sec){ p.innerHTML="<div>找不到此文件。</div>"; return p; }
+
+  const head=document.createElement("div"); head.className="station-head";
+  if(!editMode){
+    head.innerHTML=`<h2>${esc(sec.title)} <span class="tag">工作須知</span></h2>`;
+  } else {
+    head.innerHTML=`<div class="fld"><label>文件標題</label><input class="f" id="r-title" value="${esc(sec.title)}"></div>
+      <button class="mini-btn danger" id="r-del">刪除整份文件</button>`;
+    head.querySelector("#r-title").oninput=e=>{ sec.title=e.target.value; renderSidebar(); };
+    head.querySelector("#r-del").onclick=()=>{
+      if(!confirm("確定刪除此文件?")) return;
+      STATE.regulations.splice(idx,1);
+      current={type: STATE.regulations.length?"rules":"station", id: STATE.regulations.length?0:(STATE.stations[0]&&STATE.stations[0].id)};
+      render();
+    };
+  }
+  p.appendChild(head);
+
+  /* free-text body */
+  if(!editMode){
+    if(sec.body){ const b=document.createElement("div"); b.className="reg-body"; b.textContent=sec.body; p.appendChild(b); }
+  } else {
+    const fl=document.createElement("div"); fl.className="fld";
+    fl.innerHTML=`<label>內文(自由文字,可換行)</label>`;
+    const ta=document.createElement("textarea"); ta.className="f"; ta.style.minHeight="220px"; ta.value=sec.body||"";
+    ta.oninput=e=>sec.body=e.target.value; fl.appendChild(ta); p.appendChild(fl);
+  }
+
+  /* numbered items (optional) */
+  if((sec.items&&sec.items.length)||editMode){
+    if(editMode){ const lab=document.createElement("div"); lab.className="section-title"; lab.style.fontSize=".95rem"; lab.textContent="條列項目(可選)"; p.appendChild(lab); }
+    const ul=document.createElement("ul"); ul.className="reg-list";
+    (sec.items||[]).forEach((it,ii)=>{
+      const li=document.createElement("li");
+      const num=document.createElement("span"); num.className="num"; num.textContent=ii+1; li.appendChild(num);
+      if(!editMode){ const sp=document.createElement("span"); sp.style.flex="1"; sp.textContent=it; li.appendChild(sp); }
+      else{
+        const inp=document.createElement("input"); inp.className="f"; inp.value=it; inp.oninput=e=>sec.items[ii]=e.target.value; li.appendChild(inp);
+        const rm=document.createElement("button"); rm.className="mini-btn danger"; rm.textContent="×"; rm.style.marginLeft="6px";
+        rm.onclick=()=>{ sec.items.splice(ii,1); render(); }; li.appendChild(rm);
+      }
+      ul.appendChild(li);
+    });
+    p.appendChild(ul);
+    if(editMode){ const a=document.createElement("button"); a.className="mini-btn"; a.style.marginTop="10px"; a.textContent="＋ 新增條目";
+      a.onclick=()=>{ if(!sec.items)sec.items=[]; sec.items.push("新條目"); render(); }; p.appendChild(a); }
+  }
+
+  /* 圖片群組(如:申請步驟圖示、上課教材) */
+  (sec.imageGroups||[]).forEach(g=>{
+    const gt=document.createElement("div"); gt.className="img-group-title";
+    gt.innerHTML=`<span class="nicon" style="color:var(--coral-deep)">${IC.clip}</span><span>${esc(g.title)}</span><span class="img-hint">點圖可放大</span>`;
+    p.appendChild(gt);
+    const grid=document.createElement("div"); grid.className="img-grid";
+    (g.images||[]).forEach((src,i)=>{
+      const a=document.createElement("div"); a.className="img-card"; a.onclick=()=>openLightbox(resolveSrc(src));
+      const im=document.createElement("img"); im.src=resolveSrc(src); im.alt=g.title+" "+(i+1);
+      a.appendChild(im); grid.appendChild(a);
+    });
+    p.appendChild(grid);
+  });
+
+  if(editMode){
+    const a=document.createElement("button"); a.className="btn add-row"; a.style.display="flex"; a.style.marginTop="18px";
+    a.textContent="＋ 在此後面新增一份工作須知";
+    a.onclick=()=>{ STATE.regulations.push({title:"新文件",body:"",items:[]}); current={type:"rules",id:STATE.regulations.length-1}; render(); };
+    p.appendChild(a);
+  }
+  return p;
+}
+
+/* ---------- Edit mode ---------- */
+function toggleEdit(){
+  editMode=!editMode;
+  document.body.classList.toggle("editing",editMode);
+  const btn=document.getElementById("edit-toggle"); btn.classList.toggle("warm",editMode);
+  btn.innerHTML=editMode
+    ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg> 完成編輯`
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4z"/></svg> 編輯`;
+  const co=document.getElementById("co-name");
+  co.contentEditable=editMode; co.style.outline=editMode?"1px dashed var(--teal)":"none";
+  co.style.borderRadius="6px"; co.style.padding=editMode?"0 4px":"0";
+  if(editMode) co.oninput=()=>STATE.company.name=co.textContent.trim();
+  const bt=document.getElementById("edit-banner-text");
+  if(bt) bt.innerHTML = cloudConfigured()
+    ? '<b>編輯模式</b>已開啟,直接點欄位修改。完成後請按右上「<b>儲存到雲端</b>」,所有人就會看到最新內容。'
+    : '<b>編輯模式</b>已開啟,直接點欄位修改。完成後請按右上「<b>下載最新檔案</b>」存成新網頁檔。';
+  render();
+}
+
+function addStation(){
+  const id="st-"+Date.now().toString(36);
+  STATE.stations.push({ id,name:"新救護站",tag:"日班",address:"",phone:"",supervisor:"",dept:"",caseNo:"",
+    maps:[], rows:[{label:"日班",time:"08:00 – 16:00",cells:Array(7).fill("")}],
+    noteSections:[{title:"注意事項",body:""},{title:"工作常規",body:""}] });
+  current={type:"station",id};
+  if(!editMode) toggleEdit(); else { render(); scrollTopMobile(); }
+}
+function removeStation(id){
+  if(!confirm("確定要刪除此救護站?此動作無法復原。")) return;
+  STATE.stations=STATE.stations.filter(s=>s.id!==id);
+  if(current.id===id) current=STATE.stations.length?{type:"station",id:STATE.stations[0].id}:{type:"rules",id:0};
+  render();
+}
+
+/* ---------- Download ---------- */
+function downloadHTML(){
+  const wasEdit=editMode; if(wasEdit) toggleEdit();
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelector("#seed-data").textContent="\n"+JSON.stringify(STATE,null,2)+"\n";
+  /* 清空會在開啟時自動重建的區域,避免圖片等內容重複存兩份 */
+  ["#content","#nav-stations","#nav-rules"].forEach(sel=>{ const el=clone.querySelector(sel); if(el) el.innerHTML=""; });
+  const co=clone.querySelector("#co-name"); if(co){ co.removeAttribute("contenteditable"); co.removeAttribute("style"); co.textContent=STATE.company.name; }
+  const html="<!DOCTYPE html>\n"+clone.outerHTML;
+  const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  const url=URL.createObjectURL(blob); const a=document.createElement("a");
+  const d=new Date(); const stamp=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`;
+  a.href=url; a.download=`怡安救護站_班表_${stamp}.html`;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  if(wasEdit) toggleEdit();
+}
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m])); }
+
+/* ---------- 圖片燈箱(點圖放大) ---------- */
+function openLightbox(src){
+  const lb=document.getElementById("lightbox"), img=document.getElementById("lb-img"), stage=document.getElementById("lb-stage");
+  img.src=src; stage.classList.remove("zoomed","zoom2");
+  lb.classList.add("open"); document.body.style.overflow="hidden";
+}
+function closeLightbox(){
+  const lb=document.getElementById("lightbox");
+  lb.classList.remove("open"); document.getElementById("lb-img").src=""; document.body.style.overflow="";
+}
+function lbBackdrop(e){
+  const stage=document.getElementById("lb-stage"), img=document.getElementById("lb-img");
+  if(e.target===img){
+    if(stage.classList.contains("zoom2")){ stage.classList.remove("zoomed","zoom2"); }
+    else if(stage.classList.contains("zoomed")){ stage.classList.add("zoom2"); }
+    else { stage.classList.add("zoomed"); }
+    stage.scrollTop=0; stage.scrollLeft=0; return;
+  }
+  closeLightbox();
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeLightbox(); });
+
+/* =================== Firebase 雲端 =================== */
+const CLOUD_FIELDS = ["company","signin","stations","regulations","announcement","sheetEmbed","heatEmbed","quizLink"];
+function cloudPayload(){
+  // 只存會變動的資料(圖片是代號,本來就很小);整包通常只有數十 KB
+  const o={}; CLOUD_FIELDS.forEach(k=>{ if(STATE[k]!==undefined) o[k]=STATE[k]; });
+  return o;
+}
+function setCloudStatus(text, cls){
+  const el=document.getElementById("cloud-status"); if(!el) return;
+  el.textContent=text||""; el.className="cloud-status"+(cls?(" "+cls):"");
+}
+function applyAuthUI(){
+  const show=(id,on)=>{ const e=document.getElementById(id); if(e) e.style.display=on?"":"none"; };
+  if(!cloudConfigured()){
+    // 離線模式:沿用原本「編輯 + 下載」
+    show("edit-toggle",true); show("download-btn",true);
+    show("save-cloud",false); show("login-btn",false); show("logout-btn",false);
+    setCloudStatus("離線模式(未連雲端)","warn");
+    return;
+  }
+  if(isAdmin){
+    show("login-btn",false); show("logout-btn",true); show("name-btn",true);
+    show("edit-toggle",true); show("save-cloud",true); show("download-btn",true);
+    setCloudStatus("已登入:"+currentUserName(),"ok");
+  }else{
+    show("login-btn",true); show("logout-btn",false); show("name-btn",false);
+    show("edit-toggle",false); show("save-cloud",false); show("download-btn",false);
+    setCloudStatus("唯讀模式","");
+    if(editMode) toggleEdit(); // 確保訪客不會停在編輯狀態
+  }
+}
+function applyCloudState(cs){
+  if(!cs) return;
+  CLOUD_FIELDS.forEach(k=>{ if(cs[k]!==undefined) STATE[k]=cs[k]; });
+  normalizeState();
+  if(current.type==="station" && current.id && !STATE.stations.some(s=>s.id===current.id)){
+    current = STATE.stations.length ? {type:"station",id:STATE.stations[0].id} : {type:"rules",id:0};
+  }
+  if(!current.id && STATE.stations.length) current={type:"station",id:STATE.stations[0].id};
+  document.getElementById("co-name").textContent=STATE.company.name||"怡安救護站";
+  document.getElementById("co-sub").textContent=STATE.company.subtitle||"";
+  render();
+  setTimeout(maybeShowNews, 250);
+}
+async function initCloud(){
+  if(!cloudConfigured()) return;
+  try{
+    firebase.initializeApp(FIREBASE_CONFIG);
+    fbAuth=firebase.auth(); fbDB=firebase.firestore();
+    cloudReady=true;
+    // 即時監聽雲端資料:任何人儲存後,所有開著的頁面都會立刻更新(編輯中則不覆蓋)
+    fbDB.collection("boards").doc(DATA_KEY).onSnapshot(snap=>{
+      if(!snap.exists) return;
+      const data=snap.data();
+      let cs=null;
+      if(data){
+        if(data.stateJson){ try{ cs=JSON.parse(data.stateJson); }catch(e){ console.warn("解析雲端資料失敗",e); } }
+        else if(data.state){ cs=data.state; }
+      }
+      if(!cs) return;
+      renderLastEdit(data.updatedBy, data.updatedAt);
+      if(editMode) return; // 主管正在編輯時不覆蓋,避免蓋掉正在輸入的內容
+      applyCloudState(cs);
+      loadCloudImages();
+      setCloudStatus(isAdmin?("已登入:"+currentUserName()):"唯讀模式", isAdmin?"ok":"");
+    }, err=>{ console.warn("讀取雲端失敗",err); setCloudStatus("雲端讀取失敗","warn"); });
+    // 監聽登入狀態
+    fbAuth.onAuthStateChanged(u=>{ isAdmin=!!u; applyAuthUI();
+      if(u){ const lb=document.getElementById("logout-btn"); if(lb) lb.title=u.email||"";
+        if(!u.displayName){ setTimeout(openName,500); } } });
+  }catch(err){ console.error(err); setCloudStatus("雲端初始化失敗","warn"); }
+}
+function currentUserName(){
+  const u = fbAuth && fbAuth.currentUser;
+  if(!u) return "管理者";
+  return (u.displayName && u.displayName.trim()) || u.email || "管理者";
+}
+function fmtTime(ts){
+  try{
+    const d = ts && ts.toDate ? ts.toDate() : (ts instanceof Date ? ts : null);
+    if(!d) return "";
+    const p=n=>String(n).padStart(2,"0");
+    return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+  }catch(e){ return ""; }
+}
+function renderLastEdit(by, at){
+  const bar=document.getElementById("lastedit-bar"); if(!bar) return;
+  if(!by){ bar.style.display="none"; return; }
+  bar.style.display="";
+  document.getElementById("lastedit-who").textContent=by;
+  document.getElementById("lastedit-time").textContent=fmtTime(at)||"剛剛";
+}
+function openHistory(){
+  const modal=document.getElementById("history-modal");
+  const list=document.getElementById("history-list");
+  list.innerHTML='<div class="history-empty">載入中…</div>';
+  modal.classList.add("open");
+  if(!cloudReady){ list.innerHTML='<div class="history-empty">未連雲端,無編輯紀錄。</div>'; return; }
+  fbDB.collection("boards").doc(DATA_KEY).collection("history")
+    .orderBy("at","desc").limit(50).get()
+    .then(qs=>{
+      if(qs.empty){ list.innerHTML='<div class="history-empty">目前尚無編輯紀錄。</div>'; return; }
+      list.innerHTML="";
+      qs.forEach(doc=>{
+        const d=doc.data();
+        const row=document.createElement("div"); row.className="history-row";
+        row.innerHTML=`<span class="who">${esc(d.by||"管理者")}</span><span class="when">${esc(fmtTime(d.at)||"")}</span>`;
+        list.appendChild(row);
+      });
+    })
+    .catch(err=>{ console.warn(err); list.innerHTML='<div class="history-empty">讀取紀錄失敗(可能是安全規則尚未更新)。</div>'; });
+}
+function closeHistory(){ document.getElementById("history-modal").classList.remove("open"); }
+
+function openName(){
+  const u=fbAuth&&fbAuth.currentUser;
+  document.getElementById("name-err").textContent="";
+  document.getElementById("name-input").value=(u&&u.displayName)||"";
+  document.getElementById("name-modal").classList.add("open");
+  setTimeout(()=>document.getElementById("name-input").focus(),50);
+}
+function closeName(){ document.getElementById("name-modal").classList.remove("open"); }
+async function saveDisplayName(){
+  const u=fbAuth&&fbAuth.currentUser; if(!u){ return; }
+  const name=document.getElementById("name-input").value.trim();
+  const err=document.getElementById("name-err");
+  if(!name){ err.textContent="請輸入名稱。"; return; }
+  const btn=document.getElementById("name-submit"); btn.disabled=true; btn.textContent="儲存中…";
+  try{
+    await u.updateProfile({displayName:name});
+    closeName(); applyAuthUI(); toast("顯示名稱已設定為:"+name);
+  }catch(e){ console.error(e); err.textContent="設定失敗,請稍後再試。"; }
+  finally{ btn.disabled=false; btn.textContent="儲存名稱"; }
+}
+
+function openLogin(){ document.getElementById("login-err").textContent="";
+  document.getElementById("login-modal").classList.add("open");
+  setTimeout(()=>document.getElementById("login-email").focus(),50); }
+function closeLogin(){ document.getElementById("login-modal").classList.remove("open"); }
+async function doLogin(){
+  const email=document.getElementById("login-email").value.trim();
+  const pass=document.getElementById("login-pass").value;
+  const err=document.getElementById("login-err"); err.textContent="";
+  if(!email||!pass){ err.textContent="請輸入帳號與密碼。"; return; }
+  const btn=document.getElementById("login-submit"); btn.disabled=true; btn.textContent="登入中…";
+  try{
+    await fbAuth.signInWithEmailAndPassword(email,pass);
+    closeLogin(); document.getElementById("login-pass").value="";
+    toast("登入成功,可以開始編輯");
+  }catch(e){
+    err.textContent="登入失敗:帳號或密碼錯誤。";
+  }finally{ btn.disabled=false; btn.textContent="登入"; }
+}
+async function doLogout(){
+  if(editMode) toggleEdit();
+  try{ await fbAuth.signOut(); toast("已登出"); }catch(e){}
+}
+async function saveToCloud(){
+  if(!cloudReady||!isAdmin){ toast("請先登入管理者",true); return; }
+  if(editMode) toggleEdit();
+  const btn=document.getElementById("save-cloud"); btn.disabled=true;
+  const who = currentUserName();
+  try{
+    // 1) 內嵌 data: 圖片轉成獨立雲端圖片(縮小主資料)
+    migrateInlineImages(STATE);
+    // 2) 上傳尚未寫入雲端的圖片(每張各一筆文件,不受單筆 1MB 影響)
+    const ids=collectCloudImgIds(STATE);
+    const toUp=ids.filter(id=> CLOUD_IMG[id] && !UPLOADED_IMG.has(id));
+    for(let i=0;i<toUp.length;i++){
+      const id=toUp[i];
+      await fbDB.collection("boards").doc(DATA_KEY).collection("images").doc(id).set({ data: CLOUD_IMG[id] });
+      UPLOADED_IMG.add(id);
+    }
+    // 3) 儲存主資料(只含文字與圖片代號,通常僅數十 KB)
+    const payloadStr = JSON.stringify(cloudPayload());
+    if(payloadStr.length > 950000){ toast("文字內容過大,請聯繫維護者",true); toggleEdit(); btn.disabled=false; return; }
+    const ts = firebase.firestore.FieldValue.serverTimestamp();
+    await fbDB.collection("boards").doc(DATA_KEY).set({ stateJson: payloadStr, updatedAt: ts, updatedBy: who });
+    try{ await fbDB.collection("boards").doc(DATA_KEY).collection("history").add({ by: who, at: ts }); }
+    catch(he){ console.warn("寫入編輯紀錄失敗(不影響儲存)",he); }
+    toast(toUp.length? ("已儲存,含 "+toUp.length+" 張圖片,所有人即時更新") : "已儲存到雲端,所有人即時更新");
+  }catch(e){
+    console.error(e);
+    toast("儲存失敗:"+(e&&e.code? e.code : "請檢查 Firestore 規則或網路"), true);
+    toggleEdit();
+  }
+  finally{ btn.disabled=false; }
+}
+
+/* ===== 進站自動彈出最新消息 ===== */
+let newsShown=false;
+function newsKey(txt){
+  let h=0; const s=String(txt||"");
+  for(let i=0;i<s.length;i++){ h=((h<<5)-h+s.charCodeAt(i))|0; }
+  return "yian_news_"+DATA_KEY+"_"+h;
+}
+function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function maybeShowNews(){
+  if(newsShown || editMode) return;
+  const a=STATE.announcement||{};
+  const body=(a.body||"").trim();
+  if(!body) return;                       // 沒有公告內容就不打擾
+  if(a.popup===false) return;             // 主管關閉了自動彈出
+  let skip=null;
+  try{ skip=localStorage.getItem(newsKey(body)); }catch(e){}
+  if(skip===todayStr()) return;           // 同一則公告,今天已勾選不再顯示
+  newsShown=true;
+  const t=document.getElementById("news-title");
+  if(t) t.textContent=(a.title&&a.title.trim())?a.title:"最新消息";
+  const b=document.getElementById("news-body"); if(b) b.textContent=body;
+  const cb=document.getElementById("news-skip"); if(cb) cb.checked=false;
+  document.getElementById("news-modal").classList.add("open");
+}
+function closeNews(){
+  const m=document.getElementById("news-modal"); if(!m) return;
+  const cb=document.getElementById("news-skip");
+  if(cb&&cb.checked){
+    const body=((STATE.announcement||{}).body||"").trim();
+    try{ localStorage.setItem(newsKey(body), todayStr()); }catch(e){}
+  }
+  m.classList.remove("open");
+}
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeNews(); });
+
+document.addEventListener("DOMContentLoaded",()=>{
+  loadState();
+  document.getElementById("co-name").textContent=STATE.company.name||"怡安救護站";
+  document.getElementById("co-sub").textContent=STATE.company.subtitle||"";
+  setToday(); render();
+  applyAuthUI();   // 先依設定顯示對應按鈕
+  initCloud();     // 再連雲端(非同步)
+  setTimeout(maybeShowNews, 450);   // 進站後跳出最新消息
+});
+</script>
+</body>
+</html>

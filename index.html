@@ -630,26 +630,14 @@
 </script>
 
 <!-- ============================================================= -->
-<!--  Firebase 雲端設定                                             -->
-<!--  ※ 請把下面 6 行換成你自己的 Firebase 設定(從 Firebase 控制台複製)※ -->
-<!--    換好之後,主管登入修改就會即時同步到雲端,所有人都看得到。       -->
-<!--    在還沒換之前,本檔仍可正常瀏覽與「下載最新檔案」(離線模式)。     -->
+<!--  Google 雲端後台設定（資料存在怡安自己的 Google 雲端硬碟）     -->
 <!-- ============================================================= -->
 <script>
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDYkgWftFU_rwb9cEz56KI9ezk_ZhtDFAI",
-  authDomain: "yian-36d8e.firebaseapp.com",
-  projectId: "yian-36d8e",
-  storageBucket: "yian-36d8e.firebasestorage.app",
-  messagingSenderId: "616267156198",
-  appId: "1:616267156198:web:2af4d9bd03d0ede54c0927"
-};
+// Google Apps Script 網址（部署後取得）
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyGv6f0CgUNkSf5aVNWtf5s4xnmwNRdAHVVM57L4TKc6JQ7i8ImVsFclrE-T0Vv5Ei7/exec";
 // 這份檔案在雲端的識別名稱(中部=central、南部=south,兩份請勿相同)
 const DATA_KEY = "central";
 </script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 
 <style>
 :root{
@@ -1327,7 +1315,7 @@ body.editing .edit-banner{display:flex;}
   <div class="login-card">
     <div class="login-title">管理者登入</div>
     <div class="login-sub">登入後才能修改班表與工作須知</div>
-    <input id="login-email" type="email" placeholder="管理者帳號(Email)" autocomplete="username">
+    <input id="login-email" type="text" placeholder="管理者姓名" autocomplete="username">
     <input id="login-pass" type="password" placeholder="密碼" autocomplete="current-password">
     <div class="login-err" id="login-err"></div>
     <div class="login-actions">
@@ -1461,11 +1449,12 @@ function collectCloudImgIds(state){
   return ids;
 }
 function loadCloudImages(){
-  if(!fbDB) return;
+  if(!cloudReady) return;
   const ids=collectCloudImgIds(STATE).filter(id=> !CLOUD_IMG[id]);
   if(!ids.length) return;
-  Promise.all(ids.map(id=> fbDB.collection("boards").doc(DATA_KEY).collection("images").doc(id).get()
-    .then(d=>{ if(d.exists && d.data()){ CLOUD_IMG[id]=d.data().data; UPLOADED_IMG.add(id); } }).catch(()=>{})
+  const groups=[]; for(let i=0;i<ids.length;i+=8) groups.push(ids.slice(i,i+8));
+  Promise.all(groups.map(g=> api({action:"images",key:DATA_KEY,ids:g})
+    .then(r=>{ Object.keys(r.images||{}).forEach(id=>{ CLOUD_IMG[id]=r.images[id]; UPLOADED_IMG.add(id); }); }).catch(()=>{})
   )).then(()=>{ render(); });
 }
 function migrateInlineImages(state){
@@ -1478,10 +1467,19 @@ function migrateInlineImages(state){
 }
 
 /* 雲端狀態 */
-let cloudReady=false, isAdmin=false, fbAuth=null, fbDB=null;
+let cloudReady=false, isAdmin=false, CRED=null, lastCloudAt=0;
 function cloudConfigured(){
-  return FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.apiKey.indexOf("貼上")!==0;
+  return /^https:\/\/script\.google\.com\//.test(GAS_URL);
 }
+async function api(body){
+  const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+  const j=await r.json();
+  if(!j.ok){ const e=new Error(j.error||"error"); e.code=j.error||"error"; throw e; }
+  return j;
+}
+function credKey(){ return "yian_admin_"+DATA_KEY; }
+function loadCred(){ try{ CRED=JSON.parse(localStorage.getItem(credKey())||"null"); }catch(e){ CRED=null; } }
+function storeCred(c){ CRED=c; try{ if(c) localStorage.setItem(credKey(),JSON.stringify(c)); else localStorage.removeItem(credKey()); }catch(e){} }
 function toast(msg, isErr){
   const t=document.getElementById("toast"); t.textContent=msg;
   t.className="toast show"+(isErr?" err":""); clearTimeout(t._t);
@@ -2598,7 +2596,7 @@ function lbBackdrop(e){
 }
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeLightbox(); });
 
-/* =================== Firebase 雲端 =================== */
+/* =================== Google 雲端 =================== */
 const CLOUD_FIELDS = ["company","signin","stations","regulations","announcement","sheetEmbed","heatEmbed","quizLink"];
 function cloudPayload(){
   // 只存會變動的資料(圖片是代號,本來就很小);整包通常只有數十 KB
@@ -2619,7 +2617,7 @@ function applyAuthUI(){
     return;
   }
   if(isAdmin){
-    show("login-btn",false); show("logout-btn",true); show("name-btn",true);
+    show("login-btn",false); show("logout-btn",true); show("name-btn",false);
     show("edit-toggle",true); show("save-cloud",true); show("download-btn",true);
     setCloudStatus("已登入:"+currentUserName(),"ok");
   }else{
@@ -2642,42 +2640,41 @@ function applyCloudState(cs){
   render();
   setTimeout(maybeShowNews, 250);
 }
+async function pullCloud(force){
+  if(!force){
+    const m=await api({action:"meta",key:DATA_KEY});
+    if(m.updatedAt===lastCloudAt) return;
+  }
+  const g=await api({action:"get",key:DATA_KEY});
+  if(!g.stateJson) return;
+  let cs=null; try{ cs=JSON.parse(g.stateJson); }catch(e){ console.warn("解析雲端資料失敗",e); return; }
+  renderLastEdit(g.updatedBy, g.updatedAt);
+  if(editMode) return; // 主管正在編輯時不覆蓋,避免蓋掉正在輸入的內容
+  lastCloudAt=g.updatedAt;
+  applyCloudState(cs);
+  loadCloudImages();
+  setCloudStatus(isAdmin?("已登入:"+currentUserName()):"唯讀模式", isAdmin?"ok":"");
+}
 async function initCloud(){
   if(!cloudConfigured()) return;
-  try{
-    firebase.initializeApp(FIREBASE_CONFIG);
-    fbAuth=firebase.auth(); fbDB=firebase.firestore();
-    cloudReady=true;
-    // 即時監聽雲端資料:任何人儲存後,所有開著的頁面都會立刻更新(編輯中則不覆蓋)
-    fbDB.collection("boards").doc(DATA_KEY).onSnapshot(snap=>{
-      if(!snap.exists) return;
-      const data=snap.data();
-      let cs=null;
-      if(data){
-        if(data.stateJson){ try{ cs=JSON.parse(data.stateJson); }catch(e){ console.warn("解析雲端資料失敗",e); } }
-        else if(data.state){ cs=data.state; }
-      }
-      if(!cs) return;
-      renderLastEdit(data.updatedBy, data.updatedAt);
-      if(editMode) return; // 主管正在編輯時不覆蓋,避免蓋掉正在輸入的內容
-      applyCloudState(cs);
-      loadCloudImages();
-      setCloudStatus(isAdmin?("已登入:"+currentUserName()):"唯讀模式", isAdmin?"ok":"");
-    }, err=>{ console.warn("讀取雲端失敗",err); setCloudStatus("雲端讀取失敗","warn"); });
-    // 監聽登入狀態
-    fbAuth.onAuthStateChanged(u=>{ isAdmin=!!u; applyAuthUI();
-      if(u){ const lb=document.getElementById("logout-btn"); if(lb) lb.title=u.email||"";
-        if(!u.displayName){ setTimeout(openName,500); } } });
-  }catch(err){ console.error(err); setCloudStatus("雲端初始化失敗","warn"); }
+  cloudReady=true;
+  loadCred();
+  if(CRED){
+    try{ const r=await api({action:"login",user:CRED.user,pass:CRED.pass}); CRED.name=r.name; isAdmin=true; }
+    catch(e){ if(e.code==="帳號或密碼錯誤") storeCred(null); }
+  }
+  applyAuthUI();
+  try{ await pullCloud(true); }catch(err){ console.warn("讀取雲端失敗",err); setCloudStatus("雲端讀取失敗","warn"); }
+  // 每分鐘檢查一次是否有人更新,有就自動刷新
+  setInterval(()=>{ if(document.visibilityState==="visible") pullCloud(false).catch(()=>{}); }, 60000);
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") pullCloud(false).catch(()=>{}); });
 }
 function currentUserName(){
-  const u = fbAuth && fbAuth.currentUser;
-  if(!u) return "管理者";
-  return (u.displayName && u.displayName.trim()) || u.email || "管理者";
+  return (CRED && (CRED.name||CRED.user)) || "管理者";
 }
 function fmtTime(ts){
   try{
-    const d = ts && ts.toDate ? ts.toDate() : (ts instanceof Date ? ts : null);
+    const d = typeof ts==="number" ? (ts? new Date(ts) : null) : (ts && ts.toDate ? ts.toDate() : (ts instanceof Date ? ts : null));
     if(!d) return "";
     const p=n=>String(n).padStart(2,"0");
     return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
@@ -2696,92 +2693,72 @@ function openHistory(){
   list.innerHTML='<div class="history-empty">載入中…</div>';
   modal.classList.add("open");
   if(!cloudReady){ list.innerHTML='<div class="history-empty">未連雲端,無編輯紀錄。</div>'; return; }
-  fbDB.collection("boards").doc(DATA_KEY).collection("history")
-    .orderBy("at","desc").limit(50).get()
-    .then(qs=>{
-      if(qs.empty){ list.innerHTML='<div class="history-empty">目前尚無編輯紀錄。</div>'; return; }
+  api({action:"history",key:DATA_KEY})
+    .then(r=>{
+      const rows=r.rows||[];
+      if(!rows.length){ list.innerHTML='<div class="history-empty">目前尚無編輯紀錄。</div>'; return; }
       list.innerHTML="";
-      qs.forEach(doc=>{
-        const d=doc.data();
+      rows.forEach(d=>{
         const row=document.createElement("div"); row.className="history-row";
         row.innerHTML=`<span class="who">${esc(d.by||"管理者")}</span><span class="when">${esc(fmtTime(d.at)||"")}</span>`;
         list.appendChild(row);
       });
     })
-    .catch(err=>{ console.warn(err); list.innerHTML='<div class="history-empty">讀取紀錄失敗(可能是安全規則尚未更新)。</div>'; });
+    .catch(err=>{ console.warn(err); list.innerHTML='<div class="history-empty">讀取紀錄失敗,請稍後再試。</div>'; });
 }
 function closeHistory(){ document.getElementById("history-modal").classList.remove("open"); }
 
-function openName(){
-  const u=fbAuth&&fbAuth.currentUser;
-  document.getElementById("name-err").textContent="";
-  document.getElementById("name-input").value=(u&&u.displayName)||"";
-  document.getElementById("name-modal").classList.add("open");
-  setTimeout(()=>document.getElementById("name-input").focus(),50);
-}
+function openName(){ toast("名稱請在 Google 試算表「管理者」分頁修改"); }
 function closeName(){ document.getElementById("name-modal").classList.remove("open"); }
-async function saveDisplayName(){
-  const u=fbAuth&&fbAuth.currentUser; if(!u){ return; }
-  const name=document.getElementById("name-input").value.trim();
-  const err=document.getElementById("name-err");
-  if(!name){ err.textContent="請輸入名稱。"; return; }
-  const btn=document.getElementById("name-submit"); btn.disabled=true; btn.textContent="儲存中…";
-  try{
-    await u.updateProfile({displayName:name});
-    closeName(); applyAuthUI(); toast("顯示名稱已設定為:"+name);
-  }catch(e){ console.error(e); err.textContent="設定失敗,請稍後再試。"; }
-  finally{ btn.disabled=false; btn.textContent="儲存名稱"; }
-}
+async function saveDisplayName(){ closeName(); }
 
 function openLogin(){ document.getElementById("login-err").textContent="";
   document.getElementById("login-modal").classList.add("open");
   setTimeout(()=>document.getElementById("login-email").focus(),50); }
 function closeLogin(){ document.getElementById("login-modal").classList.remove("open"); }
 async function doLogin(){
-  const email=document.getElementById("login-email").value.trim();
+  const user=document.getElementById("login-email").value.trim();
   const pass=document.getElementById("login-pass").value;
   const err=document.getElementById("login-err"); err.textContent="";
-  if(!email||!pass){ err.textContent="請輸入帳號與密碼。"; return; }
+  if(!user||!pass){ err.textContent="請輸入姓名與密碼。"; return; }
   const btn=document.getElementById("login-submit"); btn.disabled=true; btn.textContent="登入中…";
   try{
-    await fbAuth.signInWithEmailAndPassword(email,pass);
+    const r=await api({action:"login",user,pass});
+    storeCred({user,pass,name:r.name}); isAdmin=true; applyAuthUI();
     closeLogin(); document.getElementById("login-pass").value="";
     toast("登入成功,可以開始編輯");
   }catch(e){
-    err.textContent="登入失敗:帳號或密碼錯誤。";
+    err.textContent = e.code==="帳號或密碼錯誤" ? "登入失敗:姓名或密碼錯誤。" : "登入失敗:連不上雲端,請稍後再試。";
   }finally{ btn.disabled=false; btn.textContent="登入"; }
 }
 async function doLogout(){
   if(editMode) toggleEdit();
-  try{ await fbAuth.signOut(); toast("已登出"); }catch(e){}
+  storeCred(null); isAdmin=false; applyAuthUI(); toast("已登出");
 }
 async function saveToCloud(){
   if(!cloudReady||!isAdmin){ toast("請先登入管理者",true); return; }
   if(editMode) toggleEdit();
   const btn=document.getElementById("save-cloud"); btn.disabled=true;
-  const who = currentUserName();
   try{
-    // 1) 內嵌 data: 圖片轉成獨立雲端圖片(縮小主資料)
+    // 1) 內嵌 data: 圖片轉成獨立雲端圖片
     migrateInlineImages(STATE);
-    // 2) 上傳尚未寫入雲端的圖片(每張各一筆文件,不受單筆 1MB 影響)
+    // 2) 上傳尚未寫入雲端的圖片(每張各存成一個圖片檔)
     const ids=collectCloudImgIds(STATE);
     const toUp=ids.filter(id=> CLOUD_IMG[id] && !UPLOADED_IMG.has(id));
     for(let i=0;i<toUp.length;i++){
       const id=toUp[i];
-      await fbDB.collection("boards").doc(DATA_KEY).collection("images").doc(id).set({ data: CLOUD_IMG[id] });
+      await api({action:"putImage",key:DATA_KEY,user:CRED.user,pass:CRED.pass,id,data:CLOUD_IMG[id]});
       UPLOADED_IMG.add(id);
     }
-    // 3) 儲存主資料(只含文字與圖片代號,通常僅數十 KB)
+    // 3) 儲存主資料
     const payloadStr = JSON.stringify(cloudPayload());
-    if(payloadStr.length > 950000){ toast("文字內容過大,請聯繫維護者",true); toggleEdit(); btn.disabled=false; return; }
-    const ts = firebase.firestore.FieldValue.serverTimestamp();
-    await fbDB.collection("boards").doc(DATA_KEY).set({ stateJson: payloadStr, updatedAt: ts, updatedBy: who });
-    try{ await fbDB.collection("boards").doc(DATA_KEY).collection("history").add({ by: who, at: ts }); }
-    catch(he){ console.warn("寫入編輯紀錄失敗(不影響儲存)",he); }
-    toast(toUp.length? ("已儲存,含 "+toUp.length+" 張圖片,所有人即時更新") : "已儲存到雲端,所有人即時更新");
+    const r=await api({action:"save",key:DATA_KEY,user:CRED.user,pass:CRED.pass,stateJson:payloadStr});
+    lastCloudAt=r.updatedAt; renderLastEdit(r.updatedBy, r.updatedAt);
+    toast(toUp.length? ("已儲存,含 "+toUp.length+" 張圖片,所有人 1 分鐘內會更新") : "已儲存到雲端,所有人 1 分鐘內會更新");
   }catch(e){
     console.error(e);
-    toast("儲存失敗:"+(e&&e.code? e.code : "請檢查 Firestore 規則或網路"), true);
+    if(e.code==="auth"){ storeCred(null); isAdmin=false; applyAuthUI(); toast("登入已失效,請重新登入後再儲存",true); }
+    else toast("儲存失敗:"+(e&&e.code? e.code : "請檢查網路"), true);
     toggleEdit();
   }
   finally{ btn.disabled=false; }
