@@ -1046,6 +1046,23 @@ body.editing .edit-banner{display:flex;}
 .login-card input:focus{outline:none;border-color:var(--teal);}
 .login-err{color:var(--coral-deep);font-size:.84rem;min-height:18px;margin-bottom:6px;}
 .login-actions{display:flex;gap:10px;justify-content:flex-end;}
+.pin-step{border-top:1px dashed var(--line);margin-top:4px;padding-top:12px;}
+.punch-card{max-width:400px;}
+.punch-clock{font-family:"Noto Serif TC";font-weight:900;font-size:2.4rem;color:var(--ink);text-align:center;letter-spacing:2px;margin:6px 0 2px;}
+.punch-date{text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:14px;}
+.punch-who{text-align:center;font-weight:700;color:var(--teal-deep);margin-bottom:12px;}
+.punch-card select{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-family:inherit;font-size:1rem;margin-bottom:12px;background:#fff;color:var(--ink);}
+.punch-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+.punch-btns button{border:0;border-radius:14px;padding:18px 8px;font-family:inherit;font-size:1.15rem;font-weight:900;color:#fff;cursor:pointer;}
+.punch-btns .in{background:linear-gradient(135deg,var(--teal),var(--teal-deep));}
+.punch-btns .out{background:linear-gradient(135deg,var(--coral),var(--coral-deep));}
+.punch-btns button:disabled{opacity:.55;cursor:wait;}
+.punch-msg{min-height:20px;text-align:center;font-size:.9rem;font-weight:700;margin-bottom:8px;}
+.punch-msg.ok{color:var(--teal-deep);} .punch-msg.err{color:var(--coral-deep);}
+.punch-list{max-height:34vh;overflow-y:auto;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;font-size:.86rem;}
+.punch-row{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);}
+.punch-row:last-child{border-bottom:none;}
+.punch-row .warn{color:var(--coral-deep);font-weight:700;}
 /* 儲存提示 */
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
   background:var(--ink);color:#fff;padding:13px 22px;border-radius:12px;font-weight:700;font-size:.92rem;
@@ -1300,9 +1317,17 @@ body.editing .edit-banner{display:flex;}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
         下載最新檔案
       </button>
+      <button class="btn primary" id="punch-btn" onclick="openPunch()" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        打卡
+      </button>
+      <button class="btn" id="today-btn" onclick="openToday()" style="display:none">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        今日打卡
+      </button>
       <button class="btn" id="login-btn" onclick="openLogin()" style="display:none">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
-        管理者登入
+        登入
       </button>
       <button class="btn" id="name-btn" onclick="openName()" style="display:none">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -1319,15 +1344,50 @@ body.editing .edit-banner{display:flex;}
 <!-- 管理者登入視窗 -->
 <div id="login-modal" class="login-modal" onclick="if(event.target===this)closeLogin()">
   <div class="login-card">
-    <div class="login-title">管理者登入</div>
-    <div class="login-sub">登入後才能修改班表與工作須知</div>
-    <input id="login-email" type="text" placeholder="管理者姓名" autocomplete="username">
-    <input id="login-pass" type="password" placeholder="密碼" autocomplete="current-password">
+    <div class="login-title">登入</div>
+    <div class="login-sub">救護員登入後可以打卡；管理者登入後可以修改班表</div>
+    <input id="login-email" type="text" placeholder="姓名" autocomplete="username">
+    <input id="login-pass" type="password" placeholder="密碼（第一次請輸入啟用碼）" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <div id="pin-step" class="pin-step" style="display:none">
+      <div class="login-sub" style="margin:0 0 10px">第一次登入，請設定你自己的密碼（4～8 位數字），之後都用這組密碼登入。</div>
+      <input id="pin1" type="password" inputmode="numeric" placeholder="新密碼（4～8 位數字）" autocomplete="new-password">
+      <input id="pin2" type="password" inputmode="numeric" placeholder="再輸入一次新密碼" autocomplete="new-password">
+    </div>
     <div class="login-err" id="login-err"></div>
     <div class="login-actions">
       <button class="btn" onclick="closeLogin()">取消</button>
       <button class="btn primary" id="login-submit" onclick="doLogin()">登入</button>
     </div>
+  </div>
+</div>
+
+<!-- 打卡視窗 -->
+<div id="punch-modal" class="login-modal" onclick="if(event.target===this)closePunch()">
+  <div class="login-card punch-card">
+    <div class="login-title">上下班打卡</div>
+    <div class="punch-clock" id="punch-clock">--:--:--</div>
+    <div class="punch-date" id="punch-date"></div>
+    <div class="punch-who" id="punch-who"></div>
+    <select id="punch-station"></select>
+    <div class="punch-btns">
+      <button class="in" id="punch-in" onclick="doPunch('in')">上班打卡</button>
+      <button class="out" id="punch-out" onclick="doPunch('out')">下班打卡</button>
+    </div>
+    <div class="punch-msg" id="punch-msg"></div>
+    <div class="login-sub" style="margin:0 0 6px">我最近的打卡</div>
+    <div class="punch-list" id="punch-list"><div class="history-empty">載入中…</div></div>
+    <div class="login-sub" style="margin:0 0 12px;font-size:.78rem">打卡時間以系統時間為準，並會記錄手機定位。請允許瀏覽器使用定位。</div>
+    <div class="login-actions"><button class="btn" onclick="closePunch()">關閉</button></div>
+  </div>
+</div>
+
+<!-- 今日打卡（管理者） -->
+<div id="today-modal" class="login-modal" onclick="if(event.target===this)closeToday()">
+  <div class="login-card punch-card" style="max-width:520px">
+    <div class="login-title">今日打卡狀況</div>
+    <div class="login-sub" id="today-sub">完整紀錄在後台試算表「打卡紀錄」分頁</div>
+    <div class="punch-list" id="today-list" style="max-height:55vh"><div class="history-empty">載入中…</div></div>
+    <div class="login-actions"><button class="btn" onclick="openToday()">重新整理</button><button class="btn primary" onclick="closeToday()">關閉</button></div>
   </div>
 </div>
 
@@ -2708,17 +2768,20 @@ async function pullCloud(force){
   lastCloudAt=g.updatedAt;
   applyCloudState(cs);
   loadCloudImages();
-  setCloudStatus(isAdmin?("已登入:"+currentUserName()):"唯讀模式", isAdmin?"ok":"");
+  setCloudStatus((isAdmin||CRED)?("已登入:"+currentUserName()):"唯讀模式", (isAdmin||CRED)?"ok":"");
 }
 async function initCloud(){
   if(!cloudConfigured()) return;
   cloudReady=true;
   loadCred();
   if(CRED){
-    try{ const r=await api({action:"login",user:CRED.user,pass:CRED.pass}); CRED.name=r.name; isAdmin=true; }
-    catch(e){ if(e.code==="帳號或密碼錯誤") storeCred(null); }
+    if(CRED.token){ isAdmin = CRED.role==="管理者"; }
+    else if(CRED.user && CRED.pass){
+      try{ const r=await api({action:"login",user:CRED.user,pass:CRED.pass}); CRED.name=r.name; isAdmin=true; }
+      catch(e){ if(e.code==="帳號或密碼錯誤") storeCred(null); }
+    } else storeCred(null);
   }
-  applyAuthUI();
+  applyAuthUI(); applyUserUI();
   try{ await pullCloud(true); }catch(err){ console.warn("讀取雲端失敗",err); setCloudStatus("雲端讀取失敗","warn"); }
   // 每分鐘檢查一次是否有人更新,有就自動刷新
   setInterval(()=>{ if(document.visibilityState==="visible") pullCloud(false).catch(()=>{}); }, 60000);
@@ -2726,6 +2789,18 @@ async function initCloud(){
 }
 function currentUserName(){
   return (CRED && (CRED.name||CRED.user)) || "管理者";
+}
+function authParams(){ return CRED ? {token:CRED.token||"", user:CRED.user||"", pass:CRED.pass||""} : {}; }
+function applyUserUI(){
+  const show=(id,on)=>{ const e=document.getElementById(id); if(e) e.style.display=on?"":"none"; };
+  if(!cloudConfigured()) return;
+  const loggedIn=!!CRED;
+  show("punch-btn", loggedIn && !!CRED.token);
+  show("today-btn", isAdmin && !!CRED.token);
+  if(loggedIn && !isAdmin){
+    show("login-btn",false); show("logout-btn",true);
+    setCloudStatus("已登入:"+currentUserName(),"ok");
+  }
 }
 function fmtTime(ts){
   try{
@@ -2771,25 +2846,123 @@ function openLogin(){ document.getElementById("login-err").textContent="";
   document.getElementById("login-modal").classList.add("open");
   setTimeout(()=>document.getElementById("login-email").focus(),50); }
 function closeLogin(){ document.getElementById("login-modal").classList.remove("open"); }
+let pendingPin=null;
 async function doLogin(){
   const user=document.getElementById("login-email").value.trim();
-  const pass=document.getElementById("login-pass").value;
+  const pass=document.getElementById("login-pass").value.trim();
   const err=document.getElementById("login-err"); err.textContent="";
+  const btn=document.getElementById("login-submit");
+  if(pendingPin){
+    const p1=document.getElementById("pin1").value.trim(), p2=document.getElementById("pin2").value.trim();
+    if(!/^\d{4,8}$/.test(p1)){ err.textContent="密碼請設 4～8 位數字。"; return; }
+    if(p1!==p2){ err.textContent="兩次輸入的密碼不一樣。"; return; }
+    btn.disabled=true; btn.textContent="設定中…";
+    try{
+      const r=await api({action:"setPin",user:pendingPin.user,code:pendingPin.code,pin:p1});
+      finishLogin(r); toast("密碼設定完成,已登入");
+    }catch(e){ err.textContent = e.code||"設定失敗,請稍後再試。"; }
+    finally{ btn.disabled=false; btn.textContent="登入"; }
+    return;
+  }
   if(!user||!pass){ err.textContent="請輸入姓名與密碼。"; return; }
-  const btn=document.getElementById("login-submit"); btn.disabled=true; btn.textContent="登入中…";
+  btn.disabled=true; btn.textContent="登入中…";
   try{
     const r=await api({action:"login",user,pass});
-    storeCred({user,pass,name:r.name}); isAdmin=true; applyAuthUI();
-    closeLogin(); document.getElementById("login-pass").value="";
-    toast("登入成功,可以開始編輯");
+    if(r.needPin){
+      pendingPin={user:r.name,code:pass};
+      document.getElementById("pin-step").style.display="";
+      btn.textContent="設定密碼並登入";
+      setTimeout(()=>document.getElementById("pin1").focus(),50);
+      return;
+    }
+    if(r.legacy) r.user=user, r.pass=pass;
+    finishLogin(r); toast(r.role==="管理者"?"登入成功,可以開始編輯":"登入成功,可以打卡了");
   }catch(e){
-    err.textContent = e.code==="帳號或密碼錯誤" ? "登入失敗:姓名或密碼錯誤。" : "登入失敗:連不上雲端,請稍後再試。";
-  }finally{ btn.disabled=false; btn.textContent="登入"; }
+    err.textContent = (e.code && e.code!=="error") ? ("登入失敗:"+e.code) : "登入失敗:連不上雲端,請稍後再試。";
+  }finally{ btn.disabled=false; if(!pendingPin) btn.textContent="登入"; }
+}
+function finishLogin(r){
+  storeCred({name:r.name, role:r.role, site:r.site||"", token:r.token||"", user:r.user||"", pass:r.pass||""});
+  isAdmin = r.role==="管理者";
+  pendingPin=null; document.getElementById("pin-step").style.display="none";
+  ["login-pass","pin1","pin2"].forEach(id=>{ const e=document.getElementById(id); if(e) e.value=""; });
+  closeLogin(); applyAuthUI(); applyUserUI();
 }
 async function doLogout(){
   if(editMode) toggleEdit();
-  storeCred(null); isAdmin=false; applyAuthUI(); toast("已登出");
+  storeCred(null); isAdmin=false; applyAuthUI(); applyUserUI(); toast("已登出");
 }
+
+/* ===== 打卡 ===== */
+let punchTimer=null;
+function stationNames(){ return (STATE.stations||[]).map(s=>s.name).filter(Boolean); }
+function openPunch(){
+  if(!CRED||!CRED.token){ openLogin(); return; }
+  const sel=document.getElementById("punch-station"); sel.innerHTML="";
+  let last=""; try{ last=localStorage.getItem("yian_punch_station_"+DATA_KEY)||""; }catch(e){}
+  stationNames().forEach(n=>{ const o=document.createElement("option"); o.value=o.textContent=n; if(n===last) o.selected=true; sel.appendChild(o); });
+  document.getElementById("punch-who").textContent=CRED.name+(CRED.site?("・"+CRED.site):"");
+  document.getElementById("punch-msg").textContent=""; document.getElementById("punch-msg").className="punch-msg";
+  const tick=()=>{ const d=new Date(), p=n=>String(n).padStart(2,"0");
+    document.getElementById("punch-clock").textContent=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+    document.getElementById("punch-date").textContent=`${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${WEEK[(d.getDay()+6)%7]}`; };
+  tick(); clearInterval(punchTimer); punchTimer=setInterval(tick,1000);
+  document.getElementById("punch-modal").classList.add("open");
+  loadMyPunches();
+}
+function closePunch(){ clearInterval(punchTimer); document.getElementById("punch-modal").classList.remove("open"); }
+function getGeo(){
+  return new Promise(res=>{
+    if(!navigator.geolocation) return res(null);
+    navigator.geolocation.getCurrentPosition(p=>res({lat:p.coords.latitude,lng:p.coords.longitude,acc:p.coords.accuracy}),
+      ()=>res(null), {enableHighAccuracy:true, timeout:12000, maximumAge:30000});
+  });
+}
+async function doPunch(type){
+  const msg=document.getElementById("punch-msg"), bi=document.getElementById("punch-in"), bo=document.getElementById("punch-out");
+  const station=document.getElementById("punch-station").value;
+  bi.disabled=bo.disabled=true; msg.className="punch-msg"; msg.textContent="取得定位中…";
+  try{
+    try{ localStorage.setItem("yian_punch_station_"+DATA_KEY, station); }catch(e){}
+    const g=await getGeo();
+    msg.textContent="打卡中…";
+    const r=await api(Object.assign({action:"punch",type,station,key:DATA_KEY,ua:navigator.userAgent,
+      lat:g?g.lat:null,lng:g?g.lng:null,acc:g?g.acc:null}, authParams()));
+    const t=fmtTime(r.at).split(" ")[1]||"";
+    msg.className="punch-msg "+(r.status.indexOf("正常")===0?"ok":"err");
+    msg.textContent=`✔ ${r.type}打卡成功 ${t}`+(r.status.indexOf("正常")===0?"":`(${r.status})`);
+    loadMyPunches();
+  }catch(e){
+    msg.className="punch-msg err";
+    if(e.code==="auth"){ msg.textContent="登入已過期,請重新登入。"; storeCred(null); isAdmin=false; applyAuthUI(); applyUserUI(); }
+    else msg.textContent="打卡失敗,請確認網路後再試一次。";
+  }finally{ bi.disabled=bo.disabled=false; }
+}
+function punchRowHTML(d, withName){
+  const warn=String(d.status||"").indexOf("正常")!==0;
+  return `<div class="punch-row"><span>${withName?("<b>"+esc(d.name)+"</b> "):""}${esc(d.type)}・${esc(d.station||"")}</span>`+
+    `<span class="${warn?"warn":""}">${esc(fmtTime(d.at))}${warn?(" "+esc(d.status)):""}</span></div>`;
+}
+async function loadMyPunches(){
+  const list=document.getElementById("punch-list");
+  try{
+    const r=await api(Object.assign({action:"myPunches"}, authParams()));
+    list.innerHTML = r.rows.length ? r.rows.map(d=>punchRowHTML(d,false)).join("") : '<div class="history-empty">還沒有打卡紀錄。</div>';
+  }catch(e){ list.innerHTML='<div class="history-empty">讀取失敗。</div>'; }
+}
+async function openToday(){
+  document.getElementById("today-modal").classList.add("open");
+  const list=document.getElementById("today-list"); list.innerHTML='<div class="history-empty">載入中…</div>';
+  try{
+    const r=await api(Object.assign({action:"todayPunches"}, authParams()));
+    const rows=r.rows||[];
+    const ab=rows.filter(d=>String(d.status||"").indexOf("正常")!==0).length;
+    document.getElementById("today-sub").textContent=`今天共 ${rows.length} 筆` + (ab?`,其中 ${ab} 筆需要確認`:"") + "。完整紀錄在後台試算表「打卡紀錄」分頁。";
+    list.innerHTML = rows.length ? rows.map(d=>punchRowHTML(d,true)).join("") : '<div class="history-empty">今天還沒有人打卡。</div>';
+  }catch(e){ list.innerHTML='<div class="history-empty">讀取失敗'+(e.code==="auth"?",請重新登入":"")+'。</div>'; }
+}
+function closeToday(){ document.getElementById("today-modal").classList.remove("open"); }
+
 async function saveToCloud(){
   if(!cloudReady||!isAdmin){ toast("請先登入管理者",true); return; }
   if(editMode) toggleEdit();
@@ -2802,17 +2975,17 @@ async function saveToCloud(){
     const toUp=ids.filter(id=> CLOUD_IMG[id] && !UPLOADED_IMG.has(id));
     for(let i=0;i<toUp.length;i++){
       const id=toUp[i];
-      await api({action:"putImage",key:DATA_KEY,user:CRED.user,pass:CRED.pass,id,data:CLOUD_IMG[id]});
+      await api(Object.assign({action:"putImage",key:DATA_KEY,id,data:CLOUD_IMG[id]}, authParams()));
       UPLOADED_IMG.add(id);
     }
     // 3) 儲存主資料
     const payloadStr = JSON.stringify(cloudPayload());
-    const r=await api({action:"save",key:DATA_KEY,user:CRED.user,pass:CRED.pass,stateJson:payloadStr});
+    const r=await api(Object.assign({action:"save",key:DATA_KEY,stateJson:payloadStr}, authParams()));
     lastCloudAt=r.updatedAt; renderLastEdit(r.updatedBy, r.updatedAt);
     toast(toUp.length? ("已儲存,含 "+toUp.length+" 張圖片,所有人 1 分鐘內會更新") : "已儲存到雲端,所有人 1 分鐘內會更新");
   }catch(e){
     console.error(e);
-    if(e.code==="auth"){ storeCred(null); isAdmin=false; applyAuthUI(); toast("登入已失效,請重新登入後再儲存",true); }
+    if(e.code==="auth"){ storeCred(null); isAdmin=false; applyAuthUI(); applyUserUI(); toast("登入已失效,請重新登入後再儲存",true); }
     else toast("儲存失敗:"+(e&&e.code? e.code : "請檢查網路"), true);
     toggleEdit();
   }
