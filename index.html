@@ -1087,6 +1087,12 @@ body.editing .edit-banner{display:flex;}
 .nav-item.sheet-dot .dot{background:#2E9E6B;}
 .nav-item.heat-dot .dot{background:#E4863C;}
 .nav-item.quiz-dot .dot{background:#6B7FD7;}
+.nav-item.train-dot .dot{background:#E58B86;}
+.quiz-cta.train{border-color:rgba(229,139,134,.5);background:linear-gradient(135deg,rgba(229,139,134,.12),rgba(31,171,177,.05));}
+.quiz-cta.train .quiz-cta-t{color:#C9625C;}
+.quiz-btn.train{background:linear-gradient(135deg,#E58B86,#D9716B);box-shadow:0 6px 16px rgba(217,113,107,.32);}
+.train-meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 13px;}
+.train-meta span{font-size:.8rem;background:#fff;border:1px solid rgba(229,139,134,.45);color:#C9625C;border-radius:999px;padding:3px 10px;}
 .quiz-cta{border:1px solid rgba(107,127,215,.42);background:linear-gradient(135deg,rgba(107,127,215,.10),rgba(107,127,215,.04));
   border-radius:14px;padding:18px 18px 16px;}
 .quiz-cta-t{font-family:"Noto Serif TC";font-weight:900;font-size:1.08rem;color:#4A5BB0;margin-bottom:7px;}
@@ -1576,6 +1582,7 @@ function normalizeState(){
   STATE.sheetEmbed.shots = STATE.sheetEmbed.shots || [];
   if(!STATE.sheetEmbed.title || STATE.sheetEmbed.title.indexOf("Google")>=0 || STATE.sheetEmbed.title.indexOf("試算表")>=0) STATE.sheetEmbed.title="最新班表";
   STATE.heatEmbed = STATE.heatEmbed || {title:"高氣溫熱危害預防(職安署)", url:"https://hiosha.osha.gov.tw/content/info/heat1.aspx"};
+  STATE.trainingLink = STATE.trainingLink || {title:"化學物質緊急事件處置訓練", url:"training.html", desc:""};
   STATE.quizLink = STATE.quizLink || {title:"承攬商環安衛闖關練習", url:"https://claude.ai/artifact/X6YjSYRQiG2j2zhCspdhFq", desc:""};
 }
 function loadState(){
@@ -1636,6 +1643,11 @@ function renderSidebar(){
     it3.innerHTML=`<span class="dot"></span><span class="name">${esc((STATE.quizLink&&STATE.quizLink.title)||"承攬商環安衛闖關練習")}</span>`;
     it3.onclick=()=>{ current={type:"quiz"}; render(); closeNav(); scrollTopMobile(); };
     quizNav.appendChild(it3);
+    const it4=document.createElement("div");
+    it4.className="nav-item train-dot"+(current.type==="training"?" active":"");
+    it4.innerHTML=`<span class="dot"></span><span class="name">${esc((STATE.trainingLink&&STATE.trainingLink.title)||"化學物質緊急事件處置訓練")}</span>`;
+    it4.onclick=()=>{ current={type:"training"}; render(); closeNav(); scrollTopMobile(); };
+    quizNav.appendChild(it4);
   }
 }
 function scrollTopMobile(){ if(window.innerWidth<=880) window.scrollTo({top:0,behavior:"instant"}); }
@@ -1838,6 +1850,47 @@ function renderQuiz(){
   p.appendChild(cta);
   return p;
 }
+function renderTraining(){
+  const q=STATE.trainingLink||{};
+  const url=String(q.url||"").trim();
+  const p=document.createElement("div"); p.className="panel sheet-panel";
+  const head=document.createElement("div"); head.className="sheet-head";
+  const h=document.createElement("div"); h.className="sheet-title"; h.textContent=(q.title||"化學物質緊急事件處置訓練");
+  head.appendChild(h); p.appendChild(head);
+  if(editMode){
+    const box=document.createElement("div"); box.className="sheet-edit";
+    const t=document.createElement("input"); t.className="f"; t.value=q.title||""; t.placeholder="區塊名稱";
+    t.oninput=e=>{ STATE.trainingLink=STATE.trainingLink||{}; STATE.trainingLink.title=e.target.value; };
+    const u=document.createElement("input"); u.className="f"; u.value=q.url||""; u.placeholder="訓練網址（預設 training.html）";
+    u.oninput=e=>{ STATE.trainingLink=STATE.trainingLink||{}; STATE.trainingLink.url=e.target.value; };
+    const d=document.createElement("textarea"); d.className="f"; d.value=q.desc||"";
+    d.placeholder="說明文字（可換行）"; d.style.minHeight="80px";
+    d.oninput=e=>{ STATE.trainingLink=STATE.trainingLink||{}; STATE.trainingLink.desc=e.target.value; };
+    const tip=document.createElement("div"); tip.className="sheet-tip";
+    tip.textContent="修改後請按右上「儲存到雲端」。";
+    box.append(t,u,d,tip); p.appendChild(box);
+  }
+  const cta=document.createElement("div"); cta.className="quiz-cta train";
+  const ct=document.createElement("div"); ct.className="quiz-cta-t"; ct.textContent="救護員線上教育訓練";
+  const meta=document.createElement("div"); meta.className="train-meta";
+  ["閱讀 2 份教材","課後測驗 80 分及格","完訓自動發證明"].forEach(x=>{ const sp=document.createElement("span"); sp.textContent=x; meta.appendChild(sp); });
+  const cb=document.createElement("div"); cb.className="quiz-cta-b";
+  cb.textContent=(q.desc&&q.desc.trim())?q.desc:"依序閱讀「化學物質緊急事件病患處置原則與常用解毒劑」及「病患除汙程序」兩份教材，完成課後測驗後，系統會產生附證書編號的完訓證明，並自動留存完訓紀錄。\n請預留約 30 分鐘，用電腦或平板閱讀效果最好。";
+  cta.append(ct,meta,cb);
+  if(url){
+    const big=document.createElement("a"); big.className="quiz-btn train"; big.href=url; big.target="_blank"; big.rel="noopener";
+    big.textContent="開始受訓 →";
+    cta.appendChild(big);
+    const s=document.createElement("div"); s.className="quiz-cta-s";
+    s.textContent="※ 會以新分頁開啟；中途離開，下次回來可從原進度繼續。";
+    cta.appendChild(s);
+  } else if(!editMode){
+    const e2=document.createElement("div"); e2.className="sheet-empty";
+    e2.textContent="尚未設定訓練網址。"; cta.appendChild(e2);
+  }
+  p.appendChild(cta);
+  return p;
+}
 function renderHeat(){
   const he=STATE.heatEmbed||{};
   const url=String(he.url||"").trim();
@@ -2013,6 +2066,7 @@ function render(){
   else if(current.type==="sheet"){ mt=(STATE.sheetEmbed&&STATE.sheetEmbed.title)||"即時班表"; }
   else if(current.type==="heat"){ mt=(STATE.heatEmbed&&STATE.heatEmbed.title)||"高氣溫熱危害預防"; }
   else if(current.type==="quiz"){ mt=(STATE.quizLink&&STATE.quizLink.title)||"承攬商環安衛闖關練習"; }
+  else if(current.type==="training"){ mt=(STATE.trainingLink&&STATE.trainingLink.title)||"化學物質緊急事件處置訓練"; }
   else { const s=STATE.stations.find(x=>x.id===current.id)||STATE.stations[0]; mt=s?s.name:""; }
   const mtEl=document.getElementById("mobile-title"); if(mtEl) mtEl.textContent=mt;
   const c=document.getElementById("content"); c.innerHTML="";
@@ -2022,6 +2076,7 @@ function render(){
   else if(current.type==="sheet"){ c.appendChild(renderSheet()); }
   else if(current.type==="heat"){ c.appendChild(renderHeat()); }
   else if(current.type==="quiz"){ c.appendChild(renderQuiz()); }
+  else if(current.type==="training"){ c.appendChild(renderTraining()); }
   else{
     const s=STATE.stations.find(x=>x.id===current.id)||STATE.stations[0];
     if(s){ current={type:"station",id:s.id}; c.appendChild(renderStation(s)); }
@@ -2597,7 +2652,7 @@ function lbBackdrop(e){
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeLightbox(); });
 
 /* =================== Google 雲端 =================== */
-const CLOUD_FIELDS = ["company","signin","stations","regulations","announcement","sheetEmbed","heatEmbed","quizLink"];
+const CLOUD_FIELDS = ["company","signin","stations","regulations","announcement","sheetEmbed","heatEmbed","quizLink","trainingLink"];
 function cloudPayload(){
   // 只存會變動的資料(圖片是代號,本來就很小);整包通常只有數十 KB
   const o={}; CLOUD_FIELDS.forEach(k=>{ if(STATE[k]!==undefined) o[k]=STATE[k]; });
