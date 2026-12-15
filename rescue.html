@@ -79,8 +79,15 @@ textarea.f{min-height:84px;resize:vertical;}
 .submitbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:40;}
 .submitbar .in{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center;}
 .submitbar .msg{flex:1;font-size:.86rem;color:var(--slate);}
-.submitbar .btn{padding:12px 22px;font-size:1.02rem;}
+.submitbar .btn{padding:12px 16px;font-size:1rem;}
+@media (max-width:600px){ .submitbar .msg{display:none;} .submitbar .in{justify-content:flex-end;} .submitbar .btn{flex:1;padding:12px 6px;} }
 .banner{background:#FFF7E8;border:1px solid #F2D9A6;color:#8A5A00;border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.9rem;}
+.dtitle{font-weight:700;width:100%;}
+.chips{display:flex;gap:6px;flex-wrap:wrap;width:100%;}
+.chip{border:1px solid #E5C98F;background:#fff;border-radius:20px;padding:6px 12px;font-weight:700;cursor:pointer;font-size:.9rem;}
+.chip.ev{border-color:var(--coral);}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+.dacts{display:flex;gap:6px;flex-wrap:wrap;width:100%;}
 .banner.edit{background:#EEF9F8;border-color:#BFE6E2;color:var(--teal-deep);}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
 .filters .f{width:auto;flex:1;min-width:130px;}
@@ -292,8 +299,10 @@ textarea.f{min-height:84px;resize:vertical;}
 
 <div class="submitbar" id="submitbar" style="display:none">
   <div class="in">
-    <span class="msg" id="submit-msg">填完按「送出」，資料會存到雲端後台。</span>
-    <button class="btn" id="reset-btn" onclick="confirmReset()">清空</button>
+    <span class="msg" id="submit-msg">會自動暫存在手機；填完按「送出」才會存到雲端。</span>
+    <button class="btn" id="reset-btn" onclick="confirmReset()">捨棄</button>
+    <button class="btn" id="save-btn" onclick="snapshotNow();toast(curDid?'已暫存，可以換下一位簽名':'還沒有內容可以暫存',!curDid)">暫存</button>
+    <button class="btn" id="submit-all-btn" style="display:none" onclick="submitAll()">全部送出</button>
     <button class="btn primary" id="submit-btn" onclick="submitRecord()">送出</button>
   </div>
 </div>
@@ -405,6 +414,7 @@ function route(){
   $("tab-list").textContent=isAdmin()?"紀錄管理":"我的紀錄";
   $("csv-btn").style.display=isAdmin()?"":"none";
   $("flt-site").style.display=isAdmin()?"":"none";
+  loadDrafts(); newForm();
   if(!$("f-medic").value) $("f-medic").value=CRED.name;
   showTab(location.hash==="#list"?"list":"form");
   loadStations();
@@ -526,9 +536,9 @@ function makePad(box,who){
   const pos=e=>{ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*2,y:(e.clientY-r.top)*2}; };
   cv.addEventListener("pointerdown",e=>{ drawing=true; last=pos(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last.x,last.y,2,0,7); ctx.fillStyle="#111"; ctx.fill(); pad.dirty=true; });
   cv.addEventListener("pointermove",e=>{ if(!drawing) return; const p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
-  const end=()=>{ if(drawing){ drawing=false; bar.querySelector(".st").textContent="已簽名"; } };
+  const end=()=>{ if(drawing){ drawing=false; bar.querySelector(".st").textContent="已簽名"; saveDraft(); } };
   cv.addEventListener("pointerup",end); cv.addEventListener("pointercancel",end);
-  bar.querySelector("button").onclick=()=>pad.clear();
+  bar.querySelector("button").onclick=()=>{ pad.clear(); saveDraft(); };
   setTimeout(pad.resize,50); window.addEventListener("resize",()=>pad.resize());
   return pad;
 }
@@ -553,7 +563,7 @@ function collect(){
     history:checked("hx"),historyOther:"",allergy:checked("alg"),allergyDetail:{},
     vitals:[],tx:checked("tx"),txParams:{},marks:marks.map(m=>({...m})),
     hospital:$("f-hosp").value.trim(),educated:$("f-edu").checked,medic:$("f-medic").value.trim(),
-    signRel:(document.querySelector("input[name=signRel]:checked")||{}).value||"本人",signPhone:$("f-signphone").value.trim()};
+    signRel:(document.querySelector("input[name=signRel]:checked")||{}).value||"本人",signPhone:$("f-signphone").value.trim(),eventId:curEventId,eventIdx:curEventIdx};
   TIMES.forEach(([k])=>r.times[k]=$("t-"+k).value);
   const cd=r.complaintDetail;
   if(r.complaints.includes("墜落傷")) cd.fallM=subVals("comp","墜落傷")[0];
@@ -571,7 +581,7 @@ function collect(){
 function setChecks(name,vals){ document.querySelectorAll(`input[name=${name}]`).forEach(i=>i.checked=(vals||[]).includes(i.value)); }
 function setSub(name,label,vals){ document.querySelectorAll(`[data-sub^="${CSS.escape(name+"|"+label+"|")}"]`).forEach((i,j)=>i.value=(vals&&vals[j])||""); }
 function fillForm(r){
-  r=r||{};
+  r=r||{}; curEventId=r.eventId||""; curEventIdx=r.eventIdx||0;
   $("f-date").value=r.date||todayStr(); $("f-station").value=r.station||"";
   document.querySelectorAll("input[name=placeType]").forEach(i=>i.checked=i.value===(r.placeType||"scene"));
   $("f-place").value=r.place||"";
@@ -596,60 +606,122 @@ function fillForm(r){
 function resetPads(sig){ existingSig={medic:(sig&&sig.medic)||"",patient:(sig&&sig.patient)||""};
   Object.entries(sigPads).forEach(([k,p])=>{ p.cv.getContext("2d").clearRect(0,0,p.cv.width,p.cv.height); p.dirty=false; p.show(); }); }
 
-/* ===== 草稿 ===== */
-const draftKey=()=>"yian_rescue_draft_"+DATA_KEY+"_"+(CRED?CRED.name:"");
-let draftTimer=null, suppressDraft=false;
-function saveDraft(){
-  if(suppressDraft||editingId) return;
-  clearTimeout(draftTimer);
-  draftTimer=setTimeout(()=>{ try{ const r=collect(); localStorage.setItem(draftKey(),JSON.stringify({at:Date.now(),r})); }catch(e){} },500);
+/* ===== 暫存（可多位傷患） ===== */
+const draftsKey=()=>"yian_rescue_drafts_"+DATA_KEY+"_"+(CRED?CRED.name:"");
+let DRAFTS=[], curDid=null, curEventId="", curEventIdx=0, draftTimer=null, suppressDraft=false;
+function loadDrafts(){
+  try{ DRAFTS=JSON.parse(localStorage.getItem(draftsKey())||"[]"); }catch(e){ DRAFTS=[]; }
+  // 舊版只有一份草稿：轉成新格式
+  try{ const ok="yian_rescue_draft_"+DATA_KEY+"_"+(CRED?CRED.name:""), od=JSON.parse(localStorage.getItem(ok)||"null");
+    if(od&&od.r){ DRAFTS.push({did:"d"+Date.now(),at:od.at,r:od.r,sigs:{}}); localStorage.removeItem(ok); persistDrafts(); } }catch(e){}
 }
-function checkDraft(){
-  let d=null; try{ d=JSON.parse(localStorage.getItem(draftKey())||"null"); }catch(e){}
+function persistDrafts(){ try{ localStorage.setItem(draftsKey(),JSON.stringify(DRAFTS)); }catch(e){ toast("手機儲存空間不足，暫存失敗",true); } }
+function hasContent(r){ return !!((r.patient||{}).name||(r.complaints||[]).length||r.complaintOther||r.narrative||Object.values(r.times||{}).some(x=>x)); }
+function curSigs(){ const o={}; ["medic","patient"].forEach(k=>{ const p=sigPads[k]; o[k]=p.dirty?padData(p):(existingSig[k]||""); }); return o; }
+function snapshotDraft(){
+  if(suppressDraft||editingId) return;
+  const r=collect(), sg=curSigs();
+  if(!curDid){ if(!hasContent(r)&&!sg.medic&&!sg.patient) return; curDid="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,5); DRAFTS.push({did:curDid}); }
+  const d=DRAFTS.find(x=>x.did===curDid); if(!d) return;
+  d.r=r; d.sigs=sg; d.at=Date.now(); persistDrafts(); renderDraftBar();
+}
+function saveDraft(){ if(suppressDraft||editingId) return; clearTimeout(draftTimer); draftTimer=setTimeout(snapshotDraft,500); }
+function snapshotNow(){ clearTimeout(draftTimer); snapshotDraft(); }
+function loadDraft(did){
+  const d=DRAFTS.find(x=>x.did===did); if(!d) return;
+  curDid=did; suppressDraft=true; fillForm(d.r||{}); suppressDraft=false; resetPads(d.sigs||{});
+  renderDraftBar();
+}
+function switchDraft(did){ if(did===curDid) return; snapshotNow(); loadDraft(did); window.scrollTo({top:0}); }
+function draftLabel(d){ const r=d.r||{}; return (r.eventIdx?`第${r.eventIdx}位 `:"")+((r.patient||{}).name||"未填姓名")+((d.sigs||{}).patient?" ✍":""); }
+function renderDraftBar(){
   const b=$("draft-banner");
-  if(!d||!d.r||!(d.r.patient||{}).name && !(d.r.complaints||[]).length){ b.style.display="none"; return; }
+  if(editingId){ b.style.display="none"; return; }
   b.style.display="";
-  b.innerHTML=`有一份還沒送出的草稿（${esc(fmtTs(d.at))}，傷者：${esc((d.r.patient||{}).name||"未填")}）<span style="flex:1"></span><button class="btn small primary" id="dr-y">繼續填寫</button><button class="btn small" id="dr-n">捨棄</button>`;
-  $("dr-y").onclick=()=>{ suppressDraft=true; fillForm(d.r); suppressDraft=false; b.style.display="none"; };
-  $("dr-n").onclick=()=>{ localStorage.removeItem(draftKey()); b.style.display="none"; };
+  const chips=DRAFTS.map(d=>`<button class="chip${d.did===curDid?" on":""}${d.r&&d.r.eventId?" ev":""}" data-did="${esc(d.did)}">${esc(draftLabel(d))}</button>`).join("");
+  b.innerHTML=(DRAFTS.length?`<div class="dtitle">暫存中、還沒送出（點名字切換）</div><div class="chips">${chips}</div>`:"")+
+    `<div class="dacts"><button class="btn small" onclick="addSameEvent()">＋ 同事件再加一位傷患</button>`+
+    (DRAFTS.length?`<button class="btn small" onclick="newIncident()">＋ 新的一件</button><button class="btn small" onclick="discardCurrent()" style="color:var(--coral-deep)">捨棄這份</button>`:"")+`</div>`;
+  b.querySelectorAll("[data-did]").forEach(x=>x.onclick=()=>switchDraft(x.dataset.did));
+  $("submit-all-btn").style.display=DRAFTS.length>1?"":"none";
+}
+function addSameEvent(){
+  snapshotNow();
+  const cur=DRAFTS.find(x=>x.did===curDid);
+  if(!cur||!hasContent(cur.r)){ toast("請先填目前這位傷患的資料",true); return; }
+  if(!cur.r.eventId){ cur.r.eventId="E"+Date.now().toString(36).toUpperCase(); cur.r.eventIdx=1; }
+  const ev=cur.r.eventId, mx=Math.max(...DRAFTS.filter(x=>x.r&&x.r.eventId===ev).map(x=>x.r.eventIdx||1));
+  const b=cur.r, nr={date:b.date,station:b.station,placeType:b.placeType,place:b.place,times:{...b.times},medic:b.medic,eventId:ev,eventIdx:mx+1};
+  const did="d"+Date.now().toString(36)+"n";
+  DRAFTS.push({did,at:Date.now(),r:nr,sigs:{medic:(cur.sigs||{}).medic||"",patient:""}});
+  persistDrafts(); loadDraft(did); window.scrollTo({top:0});
+  toast(`已帶入同一事件的日期、地點、時間，請填第 ${mx+1} 位傷患`);
+}
+function newIncident(keep){ if(keep!==false) snapshotNow(); curDid=null; suppressDraft=true; fillForm({}); suppressDraft=false; resetPads(null); renderDraftBar(); window.scrollTo({top:0}); }
+function discardCurrent(){
+  if(!curDid){ if(confirm("清空目前填寫的內容？")) newIncident(false); return; }
+  const d=DRAFTS.find(x=>x.did===curDid);
+  if(!confirm(`捨棄「${d?draftLabel(d):""}」這份暫存？`)) return;
+  DRAFTS=DRAFTS.filter(x=>x.did!==curDid); persistDrafts(); curDid=null;
+  if(DRAFTS.length) loadDraft(DRAFTS[0].did); else newIncident(false);
 }
 function newForm(){
-  editingId=null; suppressDraft=true; fillForm({}); suppressDraft=false; resetPads(null);
-  $("edit-banner").style.display="none"; $("submit-btn").textContent="送出"; $("tab-form").textContent="＋ 填寫救護紀錄";
-  checkDraft();
+  editingId=null; $("edit-banner").style.display="none"; $("submit-btn").textContent="送出"; $("tab-form").textContent="＋ 填寫救護紀錄";
+  if(DRAFTS.length) loadDraft((DRAFTS.find(x=>x.did===curDid)||DRAFTS[DRAFTS.length-1]).did);
+  else { curDid=null; suppressDraft=true; fillForm({}); suppressDraft=false; resetPads(null); renderDraftBar(); }
 }
 function confirmReset(){
-  if(editingId){ if(confirm("放棄修改，回到新增空白表單？")) newForm(); return; }
-  if(!confirm("確定清空目前填寫的內容？")) return;
-  try{ localStorage.removeItem(draftKey()); }catch(e){}
-  newForm(); window.scrollTo({top:0});
+  if(editingId){ if(confirm("放棄修改，回到新增表單？")) newForm(); return; }
+  discardCurrent();
 }
 
 /* ===== 送出 ===== */
-async function submitRecord(){
+async function submitRecord(batch){
   const r=collect(), msg=$("submit-msg"), btn=$("submit-btn");
   const bad=[];
   if(!r.date) bad.push("救護日期");
   if(!r.patient.name) bad.push("傷者姓名");
-  if(bad.length){ toast("請填："+bad.join("、"),true); return; }
-  if(!r.complaints.length && !r.complaintOther && !r.narrative){ if(!confirm("還沒勾選主訴，也沒有補述，確定要送出嗎？")) return; }
-  if(/^[A-Z]\d{9}$/i.test(r.patient.empId)){ toast("請不要填完整身分證號，改填工號或末 4 碼",true); $("p-emp").focus(); return; }
-  const sigs={medic:padData(sigPads.medic),patient:padData(sigPads.patient)};
-  if(editingId){ ["medic","patient"].forEach(k=>{ if(sigs[k]===undefined && !existingSig[k]) sigs[k]=null; }); }
+  if(bad.length){ toast("請填："+bad.join("、"),true); return false; }
+  if(!r.complaints.length && !r.complaintOther && !r.narrative){ if(!confirm(`「${r.patient.name}」還沒勾選主訴，也沒有補述，確定要送出嗎？`)) return false; }
+  if(/^[A-Z]\d{9}$/i.test(r.patient.empId)){ toast("請不要填完整身分證號，改填工號或末 4 碼",true); $("p-emp").focus(); return false; }
+  const sigs={};
+  ["medic","patient"].forEach(k=>{ const p=sigPads[k];
+    if(p.dirty) sigs[k]=padData(p);
+    else if(!editingId && /^data:image\/png/.test(existingSig[k]||"")) sigs[k]=existingSig[k];
+    else if(editingId && !existingSig[k]) sigs[k]=null; });
   btn.disabled=true; msg.textContent="送出中…";
   try{
     const res=await api({action:"rescueSave",token:CRED.token,key:DATA_KEY,record:r,sigs});
-    try{ localStorage.removeItem(draftKey()); if(r.station) localStorage.setItem("yian_punch_station_"+DATA_KEY,r.station); }catch(e){}
-    toast((editingId?"已更新 ":"已送出 ")+res.id);
-    msg.textContent=`✔ ${editingId?"已更新":"已送出"}：${res.id}`;
+    try{ if(r.station) localStorage.setItem("yian_punch_station_"+DATA_KEY,r.station); }catch(e){}
     const wasEdit=!!editingId;
-    newForm(); window.scrollTo({top:0});
-    if(wasEdit) showTab("list");
+    msg.textContent=`✔ ${wasEdit?"已更新":"已送出"}：${res.id}（${r.patient.name}）`;
+    if(wasEdit){ toast("已更新 "+res.id); newForm(); showTab("list"); return true; }
+    clearTimeout(draftTimer);
+    DRAFTS=DRAFTS.filter(x=>x.did!==curDid); persistDrafts(); curDid=null;
+    const next=DRAFTS.find(x=>x.r&&r.eventId&&x.r.eventId===r.eventId)||DRAFTS[0];
+    if(next){ loadDraft(next.did); if(!batch) toast(`已送出 ${r.patient.name}，還有 ${DRAFTS.length} 份暫存`); }
+    else { newIncident(false); if(!batch) toast("已送出 "+res.id); }
+    window.scrollTo({top:0});
+    return true;
   }catch(e){
-    if(authErr(e)) return;
-    msg.textContent="送出失敗："+(e.code&&e.code!=="error"?e.code:"網路不穩，資料還在畫面上，請再按一次送出。");
-    toast("送出失敗",true);
+    if(authErr(e)) return false;
+    msg.textContent="送出失敗："+(e.code&&e.code!=="error"?e.code:"網路不穩，資料已暫存在手機，請再按一次送出。");
+    toast("送出失敗",true); return false;
   }finally{ btn.disabled=false; }
+}
+async function submitAll(){
+  snapshotNow();
+  const ids=DRAFTS.map(d=>d.did);
+  if(!confirm(`要把 ${ids.length} 份暫存全部送出嗎？`)) return;
+  const ab=$("submit-all-btn"); ab.disabled=true; let n=0;
+  for(const did of ids){
+    if(!DRAFTS.find(x=>x.did===did)) continue;
+    loadDraft(did);
+    const ok=await submitRecord(true);
+    if(!ok){ ab.disabled=false; toast(`已送出 ${n} 份，這一份還要補資料`,true); return; }
+    n++;
+  }
+  ab.disabled=false; toast(`已全部送出，共 ${n} 份`);
 }
 
 /* ===== 清單與統計 ===== */
@@ -709,7 +781,7 @@ function editCurrent(){
   closeModal(); showTab("form");
   editingId=d.record.id; suppressDraft=true; fillForm(d.record); suppressDraft=false;
   resetPads(d.sigData);
-  $("draft-banner").style.display="none";
+  renderDraftBar();
   const b=$("edit-banner"); b.style.display=""; b.innerHTML=`正在修改 <b>${esc(editingId)}</b>（${esc(d.record.patient.name)}）<span style="flex:1"></span><button class="btn small" onclick="newForm()">取消修改</button>`;
   $("submit-btn").textContent="儲存修改"; $("tab-form").textContent="修改紀錄";
   window.scrollTo({top:0});
@@ -743,7 +815,7 @@ function paperHTML(d){
   const age=p.age?("約 "+p.age+" 歲"):"";
   return `<div class="paper">
   <h1>救護紀錄表</h1>
-  <div class="keep"><span>紀錄編號：${esc(r.id)}　${d.status==="作廢"?'<span class="void-stamp">作廢</span>':""}</span><span>本表應保存 7 年</span></div>
+  <div class="keep"><span>紀錄編號：${esc(r.id)}　${r.eventId?`多人事件：第 ${esc(r.eventIdx||1)} 位（事件 ${esc(r.eventId)}）　`:""}${d.status==="作廢"?'<span class="void-stamp">作廢</span>':""}</span><span>本表應保存 7 年</span></div>
   <table>
     <colgroup><col style="width:13%"><col style="width:20%"><col style="width:13%"><col style="width:20%"><col style="width:14%"><col style="width:20%"></colgroup>
     <tr><th>日期</th><td>${esc((r.date||"").replace(/-/g,"/"))}</td><th>救護站</th><td>${esc(r.station||"")}</td><th>發生地點</th><td>${box(r.placeType==="self","自行至救護站")}${esc(r.place||"")}</td></tr>
@@ -828,7 +900,6 @@ async function exportPDFAll(){
   $("lg-pass").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
   buildForm(); fillForm({}); resetPads(null);
   route();
-  checkDraft();
 })();
 </script>
 </body>
