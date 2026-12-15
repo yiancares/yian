@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>救護紀錄｜怡安救護站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --coral:#E07A82; --coral-deep:#C75F68; --teal:#34BCB4; --teal-deep:#1F9E97;
+  --ink:#2C3340; --slate:#5B6472; --muted:#9AA3B2;
+  --bg:#F3F5F8; --card:#fff; --line:#E5E9EF; --line-soft:#EEF1F5;
+  --shadow:0 1px 2px rgba(44,51,64,.04),0 8px 24px rgba(44,51,64,.06); --radius:16px;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;}
+body{font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%;}
+button,input,select,textarea{font-family:inherit;font-size:1rem;color:inherit;}
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line);}
+.head-in{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--slate);text-decoration:none;font-size:.9rem;padding:6px 8px;border-radius:9px;}
+.back:hover{background:var(--line-soft);}
+.title{font-family:"Noto Serif TC";font-weight:900;font-size:1.25rem;}
+.who{margin-left:auto;font-size:.86rem;color:var(--teal-deep);font-weight:700;}
+.btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 14px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:6px;justify-content:center;}
+.btn:hover{border-color:var(--teal);}
+.btn.primary{background:linear-gradient(135deg,var(--teal),var(--teal-deep));border:0;color:#fff;}
+.btn.warm{background:linear-gradient(135deg,var(--coral),var(--coral-deep));border:0;color:#fff;}
+.btn.small{padding:5px 10px;font-size:.84rem;border-radius:9px;}
+.btn:disabled{opacity:.55;cursor:wait;}
+main{max-width:980px;margin:0 auto;padding:14px 14px 120px;}
+.tabs{display:flex;gap:8px;margin-bottom:14px;}
+.tab{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px;font-weight:900;cursor:pointer;}
+.tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px;}
+.card h3{margin:0 0 12px;font-size:1.02rem;display:flex;align-items:center;gap:8px;}
+.card h3 .n{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;flex:none;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px 12px;}
+.fld label{display:block;font-size:.8rem;color:var(--slate);margin-bottom:3px;font-weight:500;}
+.fld label .req{color:var(--coral-deep);}
+.f{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fff;}
+.f:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(52,188,180,.15);}
+textarea.f{min-height:84px;resize:vertical;}
+.timebox{display:flex;gap:6px;}
+.timebox .f{flex:1;min-width:0;}
+.now{border:1px solid var(--teal);color:var(--teal-deep);background:#fff;border-radius:10px;padding:0 10px;font-weight:700;cursor:pointer;white-space:nowrap;font-size:.85rem;}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 10px;}
+.ck{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;user-select:none;min-height:42px;flex-wrap:wrap;}
+.ck input[type=checkbox],.ck input[type=radio]{width:19px;height:19px;accent-color:var(--teal-deep);flex:none;margin:0;}
+.ck.on{border-color:var(--teal);background:#EEF9F8;}
+.ck .lt{flex:1;min-width:0;}
+.ck .sub{display:none;align-items:center;gap:4px;font-size:.85rem;color:var(--slate);width:100%;padding-left:27px;}
+.ck.on .sub{display:flex;}
+.ck .sub input{border:1px solid var(--line);border-radius:8px;padding:5px 7px;width:90px;min-width:0;flex:1;}
+.grp{font-weight:700;color:var(--teal-deep);font-size:.88rem;margin:12px 0 6px;}
+.grp:first-child{margin-top:0;}
+.radios{display:flex;gap:8px;flex-wrap:wrap;}
+.vt{width:100%;border-collapse:collapse;font-size:.9rem;}
+.vt th{font-size:.76rem;color:var(--slate);font-weight:500;text-align:left;padding:0 4px 4px;}
+.vt td{padding:3px;}
+.vt input,.vt select{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 6px;}
+.vwrap{overflow-x:auto;}
+.vt{min-width:640px;}
+.body-wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;}
+.body-fig{display:flex;gap:6px;background:#FAFBFC;border:1px solid var(--line);border-radius:12px;padding:8px;}
+.body-fig svg{width:130px;height:280px;cursor:crosshair;touch-action:manipulation;}
+.marks{flex:1;min-width:220px;}
+.mark-row{display:flex;gap:6px;align-items:center;margin-bottom:6px;}
+.mark-row .num{width:24px;height:24px;border-radius:50%;background:var(--coral-deep);color:#fff;font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;}
+.mark-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:7px 8px;}
+.x{border:none;background:none;color:var(--coral-deep);font-size:1.2rem;cursor:pointer;padding:0 6px;}
+.hint{font-size:.8rem;color:var(--muted);}
+.sigs{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
+.sigbox{border:1px dashed var(--muted);border-radius:12px;background:#fff;position:relative;}
+.sigbox canvas{width:100%;height:150px;display:block;touch-action:none;}
+.sigbox img{width:100%;height:150px;object-fit:contain;display:block;}
+.sigbar{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:.82rem;color:var(--slate);}
+.submitbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:40;}
+.submitbar .in{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center;}
+.submitbar .msg{flex:1;font-size:.86rem;color:var(--slate);}
+.submitbar .btn{padding:12px 22px;font-size:1.02rem;}
+.banner{background:#FFF7E8;border:1px solid #F2D9A6;color:#8A5A00;border-radius:12px;padding:10px 12px;margin-bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.9rem;}
+.banner.edit{background:#EEF9F8;border-color:#BFE6E2;color:var(--teal-deep);}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+.filters .f{width:auto;flex:1;min-width:130px;}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:12px;}
+.stat{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;}
+.stat .v{font-family:"Noto Serif TC";font-weight:900;font-size:1.6rem;}
+.stat .l{font-size:.8rem;color:var(--slate);}
+.topc{font-size:.85rem;}
+.topc .bar{display:flex;align-items:center;gap:8px;margin:4px 0;}
+.topc .bar span:first-child{width:9em;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.topc .bar i{display:block;height:9px;border-radius:6px;background:var(--teal);}
+.rec{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;margin-bottom:8px;cursor:pointer;border:1px solid transparent;}
+.rec:hover{border-color:var(--teal);}
+.rec .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.85rem;color:var(--slate);}
+.rec .nm{font-weight:900;font-size:1.02rem;color:var(--ink);}
+.rec .cp{font-size:.9rem;margin-top:3px;}
+.badge{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--line-soft);color:var(--slate);}
+.badge.r{background:rgba(224,122,130,.15);color:var(--coral-deep);}
+.badge.t{background:rgba(52,188,180,.15);color:var(--teal-deep);}
+.badge.void{background:#333;color:#fff;}
+.rec.voided{opacity:.55;}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;}
+.modal{position:fixed;inset:0;z-index:200;background:rgba(20,24,31,.55);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:16px 10px;}
+.modal.open{display:flex;}
+.mcard{background:#fff;border-radius:18px;width:100%;max-width:820px;padding:16px;}
+.mbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;}
+.mbar .sp{flex:1;}
+.login-card{background:#fff;border-radius:18px;padding:24px 22px;max-width:380px;margin:40px auto;box-shadow:var(--shadow);}
+.login-card h2{font-family:"Noto Serif TC";margin:0 0 4px;}
+.login-card .f{margin-bottom:10px;}
+.err{color:var(--coral-deep);font-size:.86rem;min-height:20px;}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;z-index:400;font-weight:700;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center;}
+.toast.show{opacity:1;}
+.toast.err{background:var(--coral-deep);}
+/* ---------- 列印版（仿紙本救護紀錄表） ---------- */
+.paper{font-family:"Noto Sans TC",sans-serif;color:#000;font-size:12px;line-height:1.45;}
+.paper h1{text-align:center;font-size:20px;letter-spacing:8px;margin:0 0 2px;font-family:"Noto Serif TC";}
+.paper .keep{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;}
+.paper table{width:calc(100% - 2px);border-collapse:collapse;table-layout:fixed;}
+.paper td,.paper th{border:1px solid #000;padding:3px 5px;vertical-align:top;word-break:break-all;}
+.paper th{background:#F2F2F2;font-weight:700;text-align:center;vertical-align:middle;}
+.paper .opt{display:inline-block;margin-right:8px;white-space:nowrap;}
+.paper .g{font-weight:700;margin-top:4px;}
+.paper .g:first-child{margin-top:0;}
+.paper .sigimg{height:60px;max-width:100%;object-fit:contain;display:block;}
+.paper .ctr{text-align:center;}
+.paper .void-stamp{color:#C00;border:2px solid #C00;display:inline-block;padding:2px 10px;font-weight:900;transform:rotate(-6deg);}
+@media print{
+  @page{size:A4;margin:10mm;}
+  body{background:#fff;}
+  body.printing > *:not(#modal){display:none !important;}
+  body.printing #modal{position:static;display:block;background:none;padding:0;overflow:visible;}
+  body.printing .mcard{max-width:none;padding:0;border-radius:0;}
+  body.printing .mbar{display:none;}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .checks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+  .ck{font-size:.9rem;padding:7px 8px;}
+  .title{font-size:1.1rem;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-in">
+    <a class="back" href="./">‹ 班表首頁</a>
+    <span class="title">救護紀錄</span>
+    <span class="who" id="who"></span>
+    <button class="btn small" id="logout" style="display:none" onclick="logout()">登出</button>
+  </div>
+</header>
+
+<main id="main">
+  <div id="login-view" style="display:none">
+    <div class="login-card">
+      <h2>請先登入</h2>
+      <div class="hint" style="margin-bottom:14px">使用救護站班表系統的同一組帳號（姓名＋密碼）</div>
+      <input class="f" id="lg-user" placeholder="姓名" autocomplete="username">
+      <input class="f" id="lg-pass" type="password" placeholder="密碼" autocomplete="current-password">
+      <div id="pin-step" style="display:none">
+        <div class="hint" style="margin-bottom:8px">第一次登入，請設定自己的密碼（4～8 位數字）</div>
+        <input class="f" id="pin1" type="password" inputmode="numeric" placeholder="新密碼">
+        <input class="f" id="pin2" type="password" inputmode="numeric" placeholder="再輸入一次">
+      </div>
+      <div class="err" id="lg-err"></div>
+      <button class="btn primary" style="width:100%" id="lg-btn" onclick="doLogin()">登入</button>
+    </div>
+  </div>
+
+  <div id="app-view" style="display:none">
+    <div class="tabs">
+      <button class="tab active" id="tab-form" onclick="showTab('form')">＋ 填寫救護紀錄</button>
+      <button class="tab" id="tab-list" onclick="showTab('list')">我的紀錄</button>
+    </div>
+
+    <!-- ===== 填寫 ===== -->
+    <div id="form-view">
+      <div id="draft-banner" class="banner" style="display:none"></div>
+      <div id="edit-banner" class="banner edit" style="display:none"></div>
+
+      <div class="card">
+        <h3><span class="n">1</span>發生時間與地點</h3>
+        <div class="grid">
+          <div class="fld"><label>救護日期 <span class="req">*</span></label><input class="f" type="date" id="f-date"></div>
+          <div class="fld"><label>救護站</label><input class="f" id="f-station" list="station-list" placeholder="選擇或輸入"><datalist id="station-list"></datalist></div>
+          <div class="fld" style="grid-column:1/-1"><label>發生地點</label>
+            <div class="radios" style="margin-bottom:6px">
+              <label class="ck"><input type="radio" name="placeType" value="self">自行至救護站</label>
+              <label class="ck"><input type="radio" name="placeType" value="scene" checked>現場出勤</label>
+            </div>
+            <input class="f" id="f-place" placeholder="地點（例如：B 棟 3F 東側、工區大門）">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">2</span>時間紀錄</h3>
+        <div class="grid" id="times"></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">3</span>傷病患資料</h3>
+        <div class="grid">
+          <div class="fld"><label>傷者姓名 <span class="req">*</span></label><input class="f" id="p-name"></div>
+          <div class="fld"><label>工號（或身分證末 4 碼）</label><input class="f" id="p-emp" placeholder="請勿填完整身分證號"></div>
+          <div class="fld"><label>所屬公司／部門／職稱</label><input class="f" id="p-dept"></div>
+          <div class="fld"><label>連絡電話</label><input class="f" id="p-phone" type="tel"></div>
+          <div class="fld"><label>出生日期</label><input class="f" id="p-birth" type="date"></div>
+          <div class="fld"><label>約幾歲（不知生日時填）</label><input class="f" id="p-age" type="number" min="0" max="120"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">4</span>傷患主訴</h3>
+        <div class="checks" id="complaints"></div>
+        <div class="fld" style="margin-top:12px"><label>傷病患／救護員補述</label><textarea class="f" id="f-narr" placeholder="受傷經過、症狀、現場狀況…"></textarea></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">5</span>過去病史與過敏史</h3>
+        <div class="grp">過去病史</div>
+        <div class="checks" id="history"></div>
+        <div class="grp">過敏史</div>
+        <div class="checks" id="allergy"></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">6</span>生命徵象</h3>
+        <div class="vwrap"><table class="vt"><thead><tr><th style="width:112px">時間</th><th style="width:88px">意識</th><th>呼吸 次/分</th><th>脈搏 次/分</th><th style="width:110px">血壓 mmHg</th><th>血氧 %</th><th>體溫 °C</th><th style="width:30px"></th></tr></thead><tbody id="vitals"></tbody></table></div>
+        <button class="btn small" style="margin-top:8px" onclick="addVital()">＋ 再量一次</button>
+        <div class="hint" style="margin-top:4px">意識：清＝清醒、聲＝對聲音有反應、痛＝對痛有反應、否＝無反應</div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">7</span>處置項目</h3>
+        <div id="tx"></div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">8</span>受傷部位</h3>
+        <div class="hint" style="margin-bottom:8px">點人體圖標出受傷位置，再在右邊寫部位與尺寸（例如：右前臂擦傷 3×2 cm）</div>
+        <div class="body-wrap">
+          <div class="body-fig" id="body-fig"></div>
+          <div class="marks" id="marks"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">9</span>後送與衛教</h3>
+        <div class="grid">
+          <div class="fld" style="grid-column:1/-1"><label>送往醫院／後送 119 車輛</label><input class="f" id="f-hosp" placeholder="未後送可留空"></div>
+        </div>
+        <label class="ck" style="margin-top:10px"><input type="checkbox" id="f-edu">已對患者進行衛教或建議就醫，並告知如有身體不適應立即至醫療院所就醫</label>
+      </div>
+
+      <div class="card">
+        <h3><span class="n">10</span>簽名</h3>
+        <div class="grid" style="margin-bottom:10px">
+          <div class="fld"><label>救護員（多人用頓號分開）</label><input class="f" id="f-medic"></div>
+          <div class="fld"><label>患者簽名者身分</label>
+            <div class="radios">
+              <label class="ck"><input type="radio" name="signRel" value="本人" checked>本人</label>
+              <label class="ck"><input type="radio" name="signRel" value="同事">同事</label>
+            </div></div>
+          <div class="fld"><label>簽名者連絡電話</label><input class="f" id="f-signphone" type="tel"></div>
+        </div>
+        <div class="sigs">
+          <div><div class="fld"><label>救護員簽名</label></div><div class="sigbox" id="sb-medic"></div></div>
+          <div><div class="fld"><label>患者／同事簽名</label></div><div class="sigbox" id="sb-patient"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 清單 ===== -->
+    <div id="list-view" style="display:none">
+      <div class="filters">
+        <input class="f" type="month" id="flt-month">
+        <select class="f" id="flt-site" style="display:none"><option value="">只看本網站</option><option value="all">兩個網站全部</option></select>
+        <input class="f" id="flt-q" placeholder="搜尋姓名、工號、主訴、站別">
+        <button class="btn" id="csv-btn" style="display:none" onclick="exportCSV()">匯出 Excel(CSV)</button>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div id="list"></div>
+    </div>
+  </div>
+</main>
+
+<div class="submitbar" id="submitbar" style="display:none">
+  <div class="in">
+    <span class="msg" id="submit-msg">填完按「送出」，資料會存到雲端後台。</span>
+    <button class="btn" id="reset-btn" onclick="confirmReset()">清空</button>
+    <button class="btn primary" id="submit-btn" onclick="submitRecord()">送出</button>
+  </div>
+</div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="mcard">
+    <div class="mbar">
+      <b id="m-title"></b><span class="sp"></span>
+      <button class="btn small" id="m-edit" onclick="editCurrent()">修改</button>
+      <button class="btn small primary" onclick="printCurrent()">列印／存 PDF</button>
+      <button class="btn small warm" id="m-void" onclick="voidCurrent()">作廢</button>
+      <button class="btn small" onclick="closeModal()">關閉</button>
+    </div>
+    <div id="m-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const GAS_URL = "https://script.google.com/macros/s/AKfycbyGv6f0CgUNkSf5aVNWtf5s4xnmwNRdAHVVM57L4TKc6JQ7i8ImVsFclrE-T0Vv5Ei7/exec";
+const DATA_KEY = /\/yiansouth(\/|$)/.test(location.pathname) ? "south" : "central";
+const SITE_NAME = {south:"台南", central:"后里／銅鑼"};
+
+/* ===== 表單選項（依救護紀錄表） ===== */
+const TIMES = [
+  ["report","通報時間"],["arrive","到達現場／抵達救護站"],["call119","通知 119 時間"],
+  ["arrive119","119 到達時間"],["leave","119 離開現場／患者離開救護站"]
+];
+const COMPLAINTS = [
+  ["呼吸問題(喘/呼吸急促)"],["胸悶/痛"],["墜落傷",[["fallM","約","公尺"]]],
+  ["呼吸道問題(異物哽塞)"],["路倒"],["穿刺傷"],
+  ["昏迷(意識不清)"],["溺水"],["生物螫咬傷",[["bite","種類",""]]],
+  ["疑似一氧化碳中毒"],["癲癇/抽搐"],["電擊燒傷"],
+  ["疑似毒藥物中毒"],["腹痛"],["燒燙傷",[["burnDeg","","度"],["burnPct","","%"]]],
+  ["噁心/嘔吐/腹瀉"],["發燒"],["肢體無力"],
+  ["頭暈/頭痛/昏倒/暈厥"],["到院前心肺功能停止(OHCA)",[["ohca","內科/外科",""]]],["其他",[["other","說明",""]]]
+];
+const HISTORY = ["無","心臟疾病","高血壓","糖尿病","中風","腎臟疾病","癲癇","肝臟疾病","癌症","精神疾病","慢性阻塞性肺病","氣喘",["其他",[["other","說明",""]]],"不清楚"];
+const ALLERGY = ["無",["藥物",[["drug","哪種",""]]],["食物",[["food","哪種",""]]],["其他",[["other","說明",""]]],"不清楚"];
+const TX = [
+  ["基本呼吸道／呼吸處置",[["鼻管",[["","","L/Min"]]],["面罩",[["","","L/Min"]]],["非再呼吸型面罩"],["BVM(甦醒球)"],["抽吸"],["口咽呼吸道"],["鼻咽呼吸道"],["哈姆立克法"],["LMA/ILMA",[["","","號"]]],["呼吸處置-其他",[["","說明",""]]]]],
+  ["創傷處置",[["頸圈"],["清洗傷口"],["止血、包紮"],["夾板固定/軟式護木"],["長背板固定"],["KED 固定"],["抽吸式護木"],["創傷處置-其他",[["","說明",""]]]]],
+  ["心肺復甦術",[["CPR",[["","","分鐘"]]],["使用 AED"],["電擊去顫",[["","","次"]]],["不建議電擊"]]],
+  ["藥物處置",[["靜脈輸液",[["","部位",""]]],["0.9% N/S",[["","","ml"]]],["L/R",[["","","ml"]]],["葡萄糖液",[["","","ml"]]],["給予口服葡萄糖液/粉"],["協助使用 NTG 含片",[["","","片"]]],["協助使用支氣管擴張劑",[["","","次"]]]]],
+  ["其他處置",[["保暖"],["心理支持"],["急產接生"],["血糖值",[["","","mg/dl"]]]]]
+];
+
+/* ===== 共用 ===== */
+let CRED=null, STATIONS=[], editingId=null, marks=[], sigPads={}, existingSig={}, listRows=[], currentDetail=null;
+const $=id=>document.getElementById(id);
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function toast(msg,isErr){ const t=$("toast"); t.textContent=msg; t.className="toast show"+(isErr?" err":""); clearTimeout(t._h); t._h=setTimeout(()=>t.className="toast",2600); }
+async function api(body){
+  const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+  const j=await r.json();
+  if(!j.ok){ const e=new Error(j.error||"error"); e.code=j.error||"error"; throw e; }
+  return j;
+}
+const credKey=()=>"yian_admin_"+DATA_KEY;
+function loadCred(){ try{ CRED=JSON.parse(localStorage.getItem(credKey())||"null"); }catch(e){ CRED=null; } }
+function storeCred(c){ CRED=c; try{ c?localStorage.setItem(credKey(),JSON.stringify(c)):localStorage.removeItem(credKey()); }catch(e){} }
+const isAdmin=()=>!!CRED && CRED.role==="管理者";
+const pad=n=>String(n).padStart(2,"0");
+const todayStr=()=>{ const d=new Date(); return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); };
+const nowHM=()=>{ const d=new Date(); return pad(d.getHours())+":"+pad(d.getMinutes()); };
+function fmtTs(ts){ if(!ts) return ""; const d=new Date(ts); return d.getFullYear()+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate())+" "+pad(d.getHours())+":"+pad(d.getMinutes()); }
+function authErr(e){ if(e.code==="auth"){ toast("登入已過期，請重新登入",true); storeCred(null); route(); return true; } return false; }
+
+/* ===== 登入 ===== */
+let pendingPin=null;
+async function doLogin(){
+  const err=$("lg-err"), btn=$("lg-btn"); err.textContent="";
+  if(pendingPin){
+    const p1=$("pin1").value.trim(), p2=$("pin2").value.trim();
+    if(!/^\d{4,8}$/.test(p1)){ err.textContent="密碼請設 4～8 位數字。"; return; }
+    if(p1!==p2){ err.textContent="兩次輸入的密碼不一樣。"; return; }
+    btn.disabled=true;
+    try{ const r=await api({action:"setPin",user:pendingPin.user,code:pendingPin.code,pin:p1}); finishLogin(r); }
+    catch(e){ err.textContent=e.code||"設定失敗"; } finally{ btn.disabled=false; }
+    return;
+  }
+  const user=$("lg-user").value.trim(), pass=$("lg-pass").value.trim();
+  if(!user||!pass){ err.textContent="請輸入姓名與密碼。"; return; }
+  btn.disabled=true; btn.textContent="登入中…";
+  try{
+    const r=await api({action:"login",user,pass});
+    if(r.needPin){ pendingPin={user:r.name,code:pass}; $("pin-step").style.display=""; btn.textContent="設定密碼並登入"; return; }
+    if(!r.token){ err.textContent="這個帳號是舊的管理者帳號，請改用「人員帳號」裡的姓名登入。"; return; }
+    finishLogin(r);
+  }catch(e){ err.textContent=(e.code&&e.code!=="error")?("登入失敗："+e.code):"連不上雲端，請稍後再試。"; }
+  finally{ btn.disabled=false; if(!pendingPin) btn.textContent="登入"; }
+}
+function finishLogin(r){
+  storeCred({name:r.name,role:r.role,site:r.site||"",token:r.token||"",user:"",pass:""});
+  pendingPin=null; $("pin-step").style.display="none"; $("lg-pass").value="";
+  route();
+}
+function logout(){ storeCred(null); route(); }
+
+function route(){
+  loadCred();
+  const ok=CRED && CRED.token;
+  $("login-view").style.display=ok?"none":"";
+  $("app-view").style.display=ok?"":"none";
+  $("logout").style.display=ok?"":"none";
+  $("who").textContent=ok?(CRED.name+(isAdmin()?"・管理者":"")):"";
+  if(!ok){ $("submitbar").style.display="none"; return; }
+  $("tab-list").textContent=isAdmin()?"紀錄管理":"我的紀錄";
+  $("csv-btn").style.display=isAdmin()?"":"none";
+  $("flt-site").style.display=isAdmin()?"":"none";
+  if(!$("f-medic").value) $("f-medic").value=CRED.name;
+  showTab(location.hash==="#list"?"list":"form");
+  loadStations();
+}
+function showTab(t){
+  $("tab-form").classList.toggle("active",t==="form"); $("tab-list").classList.toggle("active",t==="list");
+  $("form-view").style.display=t==="form"?"":"none"; $("list-view").style.display=t==="list"?"":"none";
+  $("submitbar").style.display=t==="form"?"":"none";
+  history.replaceState(null,"",t==="list"?"#list":location.pathname+location.search);
+  if(t==="list") loadList();
+  if(t==="form") setTimeout(()=>Object.values(sigPads).forEach(p=>p.resize()),30);
+}
+
+/* ===== 站別 ===== */
+async function loadStations(){
+  try{ STATIONS=JSON.parse(localStorage.getItem("yian_rescue_st_"+DATA_KEY)||"[]"); }catch(e){}
+  fillStations();
+  try{
+    const g=await api({action:"get",key:DATA_KEY});
+    const st=JSON.parse(g.stateJson||"{}");
+    STATIONS=(st.stations||[]).map(s=>s.name).filter(Boolean);
+    localStorage.setItem("yian_rescue_st_"+DATA_KEY,JSON.stringify(STATIONS));
+    fillStations();
+  }catch(e){}
+}
+function fillStations(){
+  $("station-list").innerHTML=STATIONS.map(n=>`<option value="${esc(n)}">`).join("");
+  if(!$("f-station").value && !editingId){
+    let last=""; try{ last=localStorage.getItem("yian_punch_station_"+DATA_KEY)||""; }catch(e){}
+    if(last) $("f-station").value=last; else if(STATIONS.length===1) $("f-station").value=STATIONS[0];
+  }
+}
+
+/* ===== 建立表單 ===== */
+function ckHTML(name,item,idx){
+  const label=Array.isArray(item)?item[0]:item, subs=Array.isArray(item)?(item[1]||[]):[];
+  const show=label.replace(/^(呼吸處置|創傷處置)-/,"");
+  const sub=subs.length?`<span class="sub">${subs.map((s,j)=>`${esc(s[1])}<input data-sub="${esc(name)}|${esc(label)}|${j}" placeholder="${esc(s[1]||"")}">${esc(s[2])}`).join(" ")}</span>`:"";
+  return `<label class="ck"><input type="checkbox" name="${name}" value="${esc(label)}"><span class="lt">${esc(show)}</span>${sub}</label>`;
+}
+function buildForm(){
+  $("times").innerHTML=TIMES.map(([k,l])=>`<div class="fld"><label>${l}</label><div class="timebox"><input class="f" type="time" id="t-${k}"><button class="now" type="button" onclick="$('t-${k}').value=nowHM();saveDraft()">現在</button></div></div>`).join("");
+  $("complaints").innerHTML=COMPLAINTS.map((c,i)=>ckHTML("comp",c.length>1?c:c[0],i)).join("");
+  $("history").innerHTML=HISTORY.map(h=>ckHTML("hx",h)).join("");
+  $("allergy").innerHTML=ALLERGY.map(h=>ckHTML("alg",h)).join("");
+  $("tx").innerHTML=TX.map(([g,items])=>`<div class="grp">${esc(g)}</div><div class="checks">${items.map(it=>ckHTML("tx",it.length>1?it:it[0])).join("")}</div>`).join("");
+  document.querySelectorAll(".ck input[type=checkbox],.ck input[type=radio]").forEach(cb=>cb.addEventListener("change",syncCk));
+  // 「無」與其他選項互斥
+  ["hx","alg"].forEach(n=>document.querySelectorAll(`input[name=${n}]`).forEach(cb=>cb.addEventListener("change",()=>{
+    if(!cb.checked) return;
+    document.querySelectorAll(`input[name=${n}]`).forEach(o=>{ if(o!==cb && (cb.value==="無"||cb.value==="不清楚"||o.value==="無"||o.value==="不清楚")) o.checked=false; });
+    syncCk();
+  })));
+  buildBody(); addVital();
+  sigPads.medic=makePad($("sb-medic"),"medic"); sigPads.patient=makePad($("sb-patient"),"patient");
+  $("form-view").addEventListener("input",()=>saveDraft());
+  $("form-view").addEventListener("change",()=>saveDraft());
+}
+function syncCk(){ document.querySelectorAll(".ck").forEach(l=>{ const i=l.querySelector("input"); if(i) l.classList.toggle("on",i.checked); }); }
+
+/* ===== 生命徵象 ===== */
+function addVital(v){
+  v=v||{};
+  const tb=$("vitals"); if(tb.children.length>=8){ toast("最多 8 筆",true); return; }
+  const tr=document.createElement("tr");
+  tr.innerHTML=`<td><input type="time" data-v="t" value="${esc(v.t||"")}"></td>
+   <td><select data-v="loc"><option></option>${["清","聲","痛","否"].map(o=>`<option${v.loc===o?" selected":""}>${o}</option>`).join("")}</select></td>
+   <td><input data-v="rr" inputmode="numeric" value="${esc(v.rr||"")}"></td><td><input data-v="pr" inputmode="numeric" value="${esc(v.pr||"")}"></td>
+   <td><input data-v="bp" placeholder="120/80" value="${esc(v.bp||"")}"></td><td><input data-v="spo2" inputmode="numeric" value="${esc(v.spo2||"")}"></td>
+   <td><input data-v="temp" inputmode="decimal" value="${esc(v.temp||"")}"></td>
+   <td><button class="x" type="button" title="刪除">×</button></td>`;
+  tr.querySelector(".x").onclick=()=>{ tr.remove(); saveDraft(); };
+  const ti=tr.querySelector('[data-v=t]');
+  ti.addEventListener("focus",()=>{ if(!ti.value) ti.value=nowHM(); });
+  tb.appendChild(tr);
+}
+
+/* ===== 人體圖 ===== */
+const BODY_PATH="M60 8a17 17 0 1 1 0 34a17 17 0 1 1 0-34z M48 44h24l4 8h14q8 0 10 8l14 64q2 6-4 7q-5 1-7-5l-13-56v48l4 86q1 8-7 8h-6q-6 0-7-7l-6-76h-4l-6 76q-1 7-7 7h-6q-8 0-7-8l4-86v-48l-13 56q-2 6-7 5q-6-1-4-7l14-64q2-8 10-8h14z";
+function buildBody(){
+  $("body-fig").innerHTML=["front","back"].map(s=>`<div style="text-align:center"><svg viewBox="0 0 120 260" data-side="${s}"><path d="${BODY_PATH}" fill="#E9EEF3" stroke="#9AA3B2" stroke-width="1.5"/>${s==="front"?'<text x="60" y="30" font-size="7" text-anchor="middle" fill="#9AA3B2">正面</text>':'<text x="60" y="30" font-size="7" text-anchor="middle" fill="#9AA3B2">背面</text>'}<g class="mk"></g></svg><div class="hint">${s==="front"?"正面":"背面"}（${s==="front"?"左右以患者為準":"左側＝患者左邊"}）</div></div>`).join("");
+  document.querySelectorAll("#body-fig svg").forEach(svg=>svg.addEventListener("click",e=>{
+    const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY;
+    const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+    marks.push({side:svg.dataset.side,x:Math.round(p.x),y:Math.round(p.y),note:""});
+    renderMarks(true); saveDraft();
+  }));
+  renderMarks();
+}
+function marksSVG(side,list){
+  return list.map((m,i)=>m.side===side?`<circle cx="${m.x}" cy="${m.y}" r="6" fill="#C75F68"/><text x="${m.x}" y="${m.y+3}" font-size="8" font-weight="700" text-anchor="middle" fill="#fff">${i+1}</text>`:"").join("");
+}
+function renderMarks(focusLast){
+  document.querySelectorAll("#body-fig svg").forEach(svg=>svg.querySelector(".mk").innerHTML=marksSVG(svg.dataset.side,marks));
+  const box=$("marks");
+  if(!marks.length){ box.innerHTML='<div class="hint">還沒有標示。</div>'; return; }
+  box.innerHTML=marks.map((m,i)=>`<div class="mark-row"><span class="num">${i+1}</span><input data-mi="${i}" value="${esc(m.note)}" placeholder="${m.side==="front"?"正面":"背面"}：部位、傷口類型、尺寸"><button class="x" data-del="${i}">×</button></div>`).join("");
+  box.querySelectorAll("input").forEach(inp=>inp.addEventListener("input",()=>{ marks[+inp.dataset.mi].note=inp.value; }));
+  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ marks.splice(+b.dataset.del,1); renderMarks(); saveDraft(); });
+  if(focusLast){ const ins=box.querySelectorAll("input"); ins[ins.length-1].focus(); }
+}
+
+/* ===== 簽名板 ===== */
+function makePad(box,who){
+  box.innerHTML=`<canvas></canvas>`;
+  const bar=document.createElement("div"); bar.className="sigbar";
+  bar.innerHTML=`<span class="st">請在框內簽名</span><button class="btn small" type="button">清除重簽</button>`;
+  box.after(bar);
+  const cv=box.querySelector("canvas"), ctx=cv.getContext("2d");
+  const pad={dirty:false,cv};
+  pad.resize=()=>{ const r=cv.getBoundingClientRect(); if(!r.width) return; const data=pad.dirty?cv.toDataURL():null;
+    cv.width=r.width*2; cv.height=r.height*2; ctx.lineWidth=4.2; ctx.lineCap="round"; ctx.lineJoin="round"; ctx.strokeStyle="#111";
+    if(data){ const im=new Image(); im.onload=()=>ctx.drawImage(im,0,0,cv.width,cv.height); im.src=data; } };
+  pad.clear=()=>{ ctx.clearRect(0,0,cv.width,cv.height); pad.dirty=false; existingSig[who]=""; showExisting(); bar.querySelector(".st").textContent="請在框內簽名"; };
+  const showExisting=()=>{ const old=box.querySelector("img"); if(old) old.remove(); cv.style.display="";
+    if(existingSig[who]){ cv.style.display="none"; const im=document.createElement("img"); im.src=existingSig[who]; box.appendChild(im); bar.querySelector(".st").textContent="已簽名（要重簽請按清除）"; } };
+  pad.show=showExisting;
+  let drawing=false, last=null;
+  const pos=e=>{ const r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left)*2,y:(e.clientY-r.top)*2}; };
+  cv.addEventListener("pointerdown",e=>{ drawing=true; last=pos(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(last.x,last.y,2,0,7); ctx.fillStyle="#111"; ctx.fill(); pad.dirty=true; });
+  cv.addEventListener("pointermove",e=>{ if(!drawing) return; const p=pos(e); ctx.beginPath(); ctx.moveTo(last.x,last.y); ctx.lineTo(p.x,p.y); ctx.stroke(); last=p; });
+  const end=()=>{ if(drawing){ drawing=false; bar.querySelector(".st").textContent="已簽名"; } };
+  cv.addEventListener("pointerup",end); cv.addEventListener("pointercancel",end);
+  bar.querySelector("button").onclick=()=>pad.clear();
+  setTimeout(pad.resize,50); window.addEventListener("resize",()=>pad.resize());
+  return pad;
+}
+function padData(p){
+  if(!p.dirty) return undefined;
+  // 裁成白底 PNG，縮小檔案
+  const src=p.cv, out=document.createElement("canvas"); out.width=600; out.height=Math.round(600*src.height/src.width);
+  const c=out.getContext("2d"); c.fillStyle="#fff"; c.fillRect(0,0,out.width,out.height); c.drawImage(src,0,0,out.width,out.height);
+  return out.toDataURL("image/png");
+}
+
+/* ===== 讀取／填入表單 ===== */
+function subVals(name,label){
+  return [...document.querySelectorAll(`[data-sub^="${CSS.escape(name+"|"+label+"|")}"]`)].map(i=>i.value.trim());
+}
+function checked(name){ return [...document.querySelectorAll(`input[name=${name}]:checked`)].map(i=>i.value); }
+function collect(){
+  const r={id:editingId||"",key:DATA_KEY,date:$("f-date").value,station:$("f-station").value.trim(),
+    placeType:(document.querySelector("input[name=placeType]:checked")||{}).value||"scene",place:$("f-place").value.trim(),
+    times:{},patient:{name:$("p-name").value.trim(),empId:$("p-emp").value.trim(),dept:$("p-dept").value.trim(),phone:$("p-phone").value.trim(),birth:$("p-birth").value,age:$("p-age").value},
+    complaints:checked("comp").filter(c=>c!=="其他"),complaintDetail:{},complaintOther:"",narrative:$("f-narr").value.trim(),
+    history:checked("hx"),historyOther:"",allergy:checked("alg"),allergyDetail:{},
+    vitals:[],tx:checked("tx"),txParams:{},marks:marks.map(m=>({...m})),
+    hospital:$("f-hosp").value.trim(),educated:$("f-edu").checked,medic:$("f-medic").value.trim(),
+    signRel:(document.querySelector("input[name=signRel]:checked")||{}).value||"本人",signPhone:$("f-signphone").value.trim()};
+  TIMES.forEach(([k])=>r.times[k]=$("t-"+k).value);
+  const cd=r.complaintDetail;
+  if(r.complaints.includes("墜落傷")) cd.fallM=subVals("comp","墜落傷")[0];
+  if(r.complaints.includes("生物螫咬傷")) cd.bite=subVals("comp","生物螫咬傷")[0];
+  if(r.complaints.includes("燒燙傷")){ const v=subVals("comp","燒燙傷"); cd.burnDeg=v[0]; cd.burnPct=v[1]; }
+  if(r.complaints.includes("到院前心肺功能停止(OHCA)")) cd.ohca=subVals("comp","到院前心肺功能停止(OHCA)")[0];
+  if(checked("comp").includes("其他")) r.complaintOther=subVals("comp","其他")[0]||"（未說明）";
+  if(r.history.includes("其他")) r.historyOther=subVals("hx","其他")[0];
+  ["藥物","食物","其他"].forEach(k=>{ if(r.allergy.includes(k)) r.allergyDetail[k]=subVals("alg",k)[0]; });
+  r.tx.forEach(t=>{ const v=subVals("tx",t); if(v.length) r.txParams[t]=v.join(" / "); });
+  document.querySelectorAll("#vitals tr").forEach(tr=>{ const v={}; tr.querySelectorAll("[data-v]").forEach(i=>v[i.dataset.v]=i.value.trim());
+    if(Object.values(v).some(x=>x)) r.vitals.push(v); });
+  return r;
+}
+function setChecks(name,vals){ document.querySelectorAll(`input[name=${name}]`).forEach(i=>i.checked=(vals||[]).includes(i.value)); }
+function setSub(name,label,vals){ document.querySelectorAll(`[data-sub^="${CSS.escape(name+"|"+label+"|")}"]`).forEach((i,j)=>i.value=(vals&&vals[j])||""); }
+function fillForm(r){
+  r=r||{};
+  $("f-date").value=r.date||todayStr(); $("f-station").value=r.station||"";
+  document.querySelectorAll("input[name=placeType]").forEach(i=>i.checked=i.value===(r.placeType||"scene"));
+  $("f-place").value=r.place||"";
+  TIMES.forEach(([k])=>$("t-"+k).value=(r.times||{})[k]||"");
+  const p=r.patient||{}; $("p-name").value=p.name||""; $("p-emp").value=p.empId||""; $("p-dept").value=p.dept||""; $("p-phone").value=p.phone||""; $("p-birth").value=p.birth||""; $("p-age").value=p.age||"";
+  document.querySelectorAll("[data-sub]").forEach(i=>i.value="");
+  const comps=(r.complaints||[]).slice(); if(r.complaintOther) comps.push("其他"); setChecks("comp",comps);
+  const cd=r.complaintDetail||{};
+  setSub("comp","墜落傷",[cd.fallM]); setSub("comp","生物螫咬傷",[cd.bite]); setSub("comp","燒燙傷",[cd.burnDeg,cd.burnPct]);
+  setSub("comp","到院前心肺功能停止(OHCA)",[cd.ohca]); setSub("comp","其他",[r.complaintOther==="（未說明）"?"":r.complaintOther]);
+  $("f-narr").value=r.narrative||"";
+  setChecks("hx",r.history); setSub("hx","其他",[r.historyOther]);
+  setChecks("alg",r.allergy); Object.entries(r.allergyDetail||{}).forEach(([k,v])=>setSub("alg",k,[v]));
+  $("vitals").innerHTML=""; (r.vitals&&r.vitals.length?r.vitals:[null]).forEach(v=>v?addVital(v):addVital());
+  setChecks("tx",r.tx); Object.entries(r.txParams||{}).forEach(([k,v])=>setSub("tx",k,String(v).split(" / ")));
+  marks=(r.marks||[]).map(m=>({...m})); renderMarks();
+  $("f-hosp").value=r.hospital||""; $("f-edu").checked=!!r.educated; $("f-medic").value=r.medic||(CRED?CRED.name:"");
+  document.querySelectorAll("input[name=signRel]").forEach(i=>i.checked=i.value===(r.signRel||"本人"));
+  $("f-signphone").value=r.signPhone||"";
+  syncCk();
+}
+function resetPads(sig){ existingSig={medic:(sig&&sig.medic)||"",patient:(sig&&sig.patient)||""};
+  Object.entries(sigPads).forEach(([k,p])=>{ p.cv.getContext("2d").clearRect(0,0,p.cv.width,p.cv.height); p.dirty=false; p.show(); }); }
+
+/* ===== 草稿 ===== */
+const draftKey=()=>"yian_rescue_draft_"+DATA_KEY+"_"+(CRED?CRED.name:"");
+let draftTimer=null, suppressDraft=false;
+function saveDraft(){
+  if(suppressDraft||editingId) return;
+  clearTimeout(draftTimer);
+  draftTimer=setTimeout(()=>{ try{ const r=collect(); localStorage.setItem(draftKey(),JSON.stringify({at:Date.now(),r})); }catch(e){} },500);
+}
+function checkDraft(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(draftKey())||"null"); }catch(e){}
+  const b=$("draft-banner");
+  if(!d||!d.r||!(d.r.patient||{}).name && !(d.r.complaints||[]).length){ b.style.display="none"; return; }
+  b.style.display="";
+  b.innerHTML=`有一份還沒送出的草稿（${esc(fmtTs(d.at))}，傷者：${esc((d.r.patient||{}).name||"未填")}）<span style="flex:1"></span><button class="btn small primary" id="dr-y">繼續填寫</button><button class="btn small" id="dr-n">捨棄</button>`;
+  $("dr-y").onclick=()=>{ suppressDraft=true; fillForm(d.r); suppressDraft=false; b.style.display="none"; };
+  $("dr-n").onclick=()=>{ localStorage.removeItem(draftKey()); b.style.display="none"; };
+}
+function newForm(){
+  editingId=null; suppressDraft=true; fillForm({}); suppressDraft=false; resetPads(null);
+  $("edit-banner").style.display="none"; $("submit-btn").textContent="送出"; $("tab-form").textContent="＋ 填寫救護紀錄";
+  checkDraft();
+}
+function confirmReset(){
+  if(editingId){ if(confirm("放棄修改，回到新增空白表單？")) newForm(); return; }
+  if(!confirm("確定清空目前填寫的內容？")) return;
+  try{ localStorage.removeItem(draftKey()); }catch(e){}
+  newForm(); window.scrollTo({top:0});
+}
+
+/* ===== 送出 ===== */
+async function submitRecord(){
+  const r=collect(), msg=$("submit-msg"), btn=$("submit-btn");
+  const bad=[];
+  if(!r.date) bad.push("救護日期");
+  if(!r.patient.name) bad.push("傷者姓名");
+  if(bad.length){ toast("請填："+bad.join("、"),true); return; }
+  if(!r.complaints.length && !r.complaintOther && !r.narrative){ if(!confirm("還沒勾選主訴，也沒有補述，確定要送出嗎？")) return; }
+  if(/^[A-Z]\d{9}$/i.test(r.patient.empId)){ toast("請不要填完整身分證號，改填工號或末 4 碼",true); $("p-emp").focus(); return; }
+  const sigs={medic:padData(sigPads.medic),patient:padData(sigPads.patient)};
+  if(editingId){ ["medic","patient"].forEach(k=>{ if(sigs[k]===undefined && !existingSig[k]) sigs[k]=null; }); }
+  btn.disabled=true; msg.textContent="送出中…";
+  try{
+    const res=await api({action:"rescueSave",token:CRED.token,key:DATA_KEY,record:r,sigs});
+    try{ localStorage.removeItem(draftKey()); if(r.station) localStorage.setItem("yian_punch_station_"+DATA_KEY,r.station); }catch(e){}
+    toast((editingId?"已更新 ":"已送出 ")+res.id);
+    msg.textContent=`✔ ${editingId?"已更新":"已送出"}：${res.id}`;
+    const wasEdit=!!editingId;
+    newForm(); window.scrollTo({top:0});
+    if(wasEdit) showTab("list");
+  }catch(e){
+    if(authErr(e)) return;
+    msg.textContent="送出失敗："+(e.code&&e.code!=="error"?e.code:"網路不穩，資料還在畫面上，請再按一次送出。");
+    toast("送出失敗",true);
+  }finally{ btn.disabled=false; }
+}
+
+/* ===== 清單與統計 ===== */
+async function loadList(){
+  const list=$("list"); list.innerHTML='<div class="empty">載入中…</div>'; $("stats").innerHTML="";
+  try{
+    const r=await api({action:"rescueList",token:CRED.token,key:DATA_KEY,month:$("flt-month").value,allSites:$("flt-site").value==="all"});
+    listRows=r.rows||[]; renderList();
+  }catch(e){ if(authErr(e)) return; list.innerHTML='<div class="empty">讀取失敗，請稍後再試。</div>'; }
+}
+function filtered(){
+  const q=$("flt-q").value.trim().toLowerCase();
+  return listRows.filter(x=>!q||[x.name,x.emp,x.comp,x.station,x.dept,x.id,x.medic].join(" ").toLowerCase().includes(q));
+}
+function renderList(){
+  const rows=filtered(), valid=rows.filter(x=>x.status!=="作廢");
+  const cnt={}; valid.forEach(x=>{ (x.complaints||[]).forEach(c=>cnt[c]=(cnt[c]||0)+1); if(/其他:/.test(x.comp)) cnt["其他"]=(cnt["其他"]||0)+1; });
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5), mx=top.length?top[0][1]:1;
+  $("stats").innerHTML=`<div class="stat"><div class="v">${valid.length}</div><div class="l">救護件數</div></div>
+    <div class="stat"><div class="v">${valid.filter(x=>x.c119).length}</div><div class="l">通知 119</div></div>
+    <div class="stat"><div class="v">${valid.filter(x=>x.hosp).length}</div><div class="l">後送醫院</div></div>
+    <div class="stat topc" style="grid-column:span 2"><div class="l" style="margin-bottom:4px">主訴前 5 名</div>${top.length?top.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><i style="width:${Math.max(8,v/mx*100)}%"></i><b>${v}</b></div>`).join(""):'<span class="hint">無資料</span>'}</div>`;
+  const list=$("list");
+  if(!rows.length){ list.innerHTML='<div class="empty">這段期間沒有紀錄。</div>'; return; }
+  list.innerHTML=rows.map(x=>`<div class="rec${x.status==="作廢"?" voided":""}" data-id="${esc(x.id)}">
+    <div class="top"><span>${esc(x.date)} ${esc(x.time)}</span><span>${esc(x.station)}</span>${x.key!==DATA_KEY?`<span class="badge">${esc(SITE_NAME[x.key]||x.key)}</span>`:""}
+      ${x.c119?'<span class="badge r">119</span>':""}${x.hosp?'<span class="badge t">後送</span>':""}${x.status==="作廢"?'<span class="badge void">作廢</span>':""}<span style="margin-left:auto">${esc(x.id)}</span></div>
+    <div><span class="nm">${esc(x.name)}</span> <span class="hint">${esc(x.dept)}</span></div>
+    <div class="cp">${esc(x.comp||"（未勾主訴）")}</div>
+    <div class="hint">救護員：${esc(x.medic)}${x.mby&&x.mby!==x.by?`・最後修改：${esc(x.mby)}`:""}</div></div>`).join("");
+  list.querySelectorAll(".rec").forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
+}
+function exportCSV(){
+  const rows=filtered();
+  const head=["紀錄編號","救護日期","通報時間","網站","站別","傷者姓名","工號","部門/職稱","主訴","通知119","後送醫院","救護員","建立者","狀態"];
+  const lines=[head].concat(rows.map(x=>[x.id,x.date,x.time,SITE_NAME[x.key]||x.key,x.station,x.name,x.emp,x.dept,x.comp,x.c119,x.hosp,x.medic,x.by,x.status]));
+  const csv="﻿"+lines.map(l=>l.map(v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download="救護紀錄_"+($("flt-month").value||"全部")+".csv"; a.click();
+}
+
+/* ===== 明細／列印 ===== */
+async function openDetail(id){
+  $("modal").classList.add("open"); $("m-title").textContent=id; $("m-body").innerHTML='<div class="empty">載入中…</div>';
+  $("m-edit").style.display="none"; $("m-void").style.display="none";
+  try{
+    const d=await api({action:"rescueGet",token:CRED.token,id});
+    currentDetail=d;
+    $("m-body").innerHTML=paperHTML(d);
+    $("m-edit").style.display=d.canEdit?"":"none";
+    $("m-void").style.display=isAdmin()&&d.status!=="作廢"?"":"none";
+  }catch(e){ if(authErr(e)) return; $("m-body").innerHTML='<div class="empty">讀取失敗：'+esc(e.code||"")+'</div>'; }
+}
+function closeModal(){ $("modal").classList.remove("open"); }
+function editCurrent(){
+  const d=currentDetail; if(!d) return;
+  closeModal(); showTab("form");
+  editingId=d.record.id; suppressDraft=true; fillForm(d.record); suppressDraft=false;
+  resetPads(d.sigData);
+  $("draft-banner").style.display="none";
+  const b=$("edit-banner"); b.style.display=""; b.innerHTML=`正在修改 <b>${esc(editingId)}</b>（${esc(d.record.patient.name)}）<span style="flex:1"></span><button class="btn small" onclick="newForm()">取消修改</button>`;
+  $("submit-btn").textContent="儲存修改"; $("tab-form").textContent="修改紀錄";
+  window.scrollTo({top:0});
+}
+async function voidCurrent(){
+  const d=currentDetail; if(!d) return;
+  const reason=prompt("作廢原因（紀錄會保留但標示作廢）：",""); if(reason===null) return;
+  try{ await api({action:"rescueVoid",token:CRED.token,id:d.record.id,reason}); toast("已作廢"); closeModal(); loadList(); }
+  catch(e){ if(!authErr(e)) toast("作廢失敗："+(e.code||""),true); }
+}
+function printCurrent(){
+  document.body.classList.add("printing");
+  const done=()=>{ document.body.classList.remove("printing"); window.removeEventListener("afterprint",done); };
+  window.addEventListener("afterprint",done);
+  setTimeout(()=>{ window.print(); setTimeout(done,1500); },50);
+}
+function box(on,label,extra){ return `<span class="opt">${on?"■":"□"}${esc(label)}${extra?`<u>&nbsp;${esc(extra)}&nbsp;</u>`:""}</span>`; }
+function paperHTML(d){
+  const r=d.record, p=r.patient||{}, t=r.times||{}, cd=r.complaintDetail||{};
+  const comp=COMPLAINTS.map(c=>{ const l=c[0]; let ex="";
+    if(l==="墜落傷"&&cd.fallM) ex="約"+cd.fallM+"公尺"; if(l==="生物螫咬傷") ex=cd.bite||""; if(l==="燒燙傷"&&(cd.burnDeg||cd.burnPct)) ex=(cd.burnDeg||"")+"度 "+(cd.burnPct||"")+"%";
+    if(l==="到院前心肺功能停止(OHCA)") ex=cd.ohca||""; if(l==="其他") return box(!!r.complaintOther,"其他",r.complaintOther);
+    return box((r.complaints||[]).includes(l),l,(r.complaints||[]).includes(l)?ex:""); }).join("");
+  const hx=HISTORY.map(h=>{ const l=Array.isArray(h)?h[0]:h; return box((r.history||[]).includes(l),l,l==="其他"?r.historyOther:""); }).join("");
+  const alg=ALLERGY.map(h=>{ const l=Array.isArray(h)?h[0]:h; return box((r.allergy||[]).includes(l),l,(r.allergyDetail||{})[l]); }).join("");
+  const tx=TX.map(([g,items])=>`<div class="g">${esc(g)}</div>`+items.map(it=>{ const l=it[0]; return box((r.tx||[]).includes(l),l.replace(/^(呼吸處置|創傷處置)-/,""),(r.txParams||{})[l]); }).join("")).join("");
+  const vit=(r.vitals&&r.vitals.length?r.vitals:[{}]).map(v=>`<tr><td class="ctr">${esc(v.t||"")}</td><td class="ctr">${["清","聲","痛","否"].map(o=>(v.loc===o?"■":"□")+o).join(" ")}</td><td class="ctr">${esc(v.rr||"")}</td><td class="ctr">${esc(v.pr||"")}</td><td class="ctr">${esc(v.bp||"")}</td><td class="ctr">${esc(v.spo2||"")}</td><td class="ctr">${esc(v.temp||"")}</td></tr>`).join("");
+  const fig=["front","back"].map(s=>`<svg viewBox="0 0 120 260" style="width:84px;height:182px"><path d="${BODY_PATH}" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="60" y="30" font-size="7" text-anchor="middle">${s==="front"?"正面":"背面"}</text>${marksSVG(s,r.marks||[])}</svg>`).join("");
+  const mk=(r.marks||[]).map((m,i)=>`${i+1}. ${esc(m.note||"(未說明)")}`).join("<br>");
+  const sig=k=>d.sigData&&d.sigData[k]?`<img class="sigimg" src="${d.sigData[k]}">`:'<div style="height:60px"></div>';
+  const age=p.age?("約 "+p.age+" 歲"):"";
+  return `<div class="paper">
+  <h1>救護紀錄表</h1>
+  <div class="keep"><span>紀錄編號：${esc(r.id)}　${d.status==="作廢"?'<span class="void-stamp">作廢</span>':""}</span><span>本表應保存 7 年</span></div>
+  <table>
+    <colgroup><col style="width:13%"><col style="width:20%"><col style="width:13%"><col style="width:20%"><col style="width:14%"><col style="width:20%"></colgroup>
+    <tr><th>日期</th><td>${esc((r.date||"").replace(/-/g,"/"))}</td><th>救護站</th><td>${esc(r.station||"")}</td><th>發生地點</th><td>${box(r.placeType==="self","自行至救護站")}${esc(r.place||"")}</td></tr>
+    <tr><th>通報時間</th><td>${esc(t.report||"")}</td><th>到達現場／<br>救護站時間</th><td>${esc(t.arrive||"")}</td><th>通知 119</th><td>${esc(t.call119||"")}</td></tr>
+    <tr><th>119 到達</th><td>${esc(t.arrive119||"")}</td><th>119 離開現場／<br>患者離開救護站</th><td colspan="3">${esc(t.leave||"")}</td></tr>
+    <tr><th>傷者姓名</th><td>${esc(p.name||"")}</td><th>工號</th><td>${esc(p.empId||"")}</td><th>出生日期</th><td>${esc((p.birth||"").replace(/-/g,"/"))} ${esc(age)}</td></tr>
+    <tr><th>部門／職稱</th><td colspan="3">${esc(p.dept||"")}</td><th>連絡電話</th><td>${esc(p.phone||"")}</td></tr>
+    <tr><th>傷患主訴</th><td colspan="5">${comp}</td></tr>
+    <tr><th>補述</th><td colspan="5" style="white-space:pre-wrap;min-height:40px">${esc(r.narrative||"")}</td></tr>
+    <tr><th>過去病史</th><td colspan="5">${hx}</td></tr>
+    <tr><th>過敏史</th><td colspan="5">${alg}</td></tr>
+  </table>
+  <table style="margin-top:-1px"><tr><th style="width:13%">時間</th><th style="width:25%">意識</th><th>呼吸(次/分)</th><th>脈搏(次/分)</th><th>血壓(mmHg)</th><th>血氧(%)</th><th>體溫(度)</th></tr>${vit}</table>
+  <table style="margin-top:-1px"><tr><th style="width:13%">處置項目</th><td>${tx}</td><td style="width:200px"><div class="ctr" style="font-weight:700">受傷部位</div><div class="ctr">${fig}</div><div>${mk}</div></td></tr></table>
+  <table style="margin-top:-1px">
+    <tr><th style="width:25%">救護員簽名</th><th style="width:35%">送往醫院／後送 119 車輛</th><th>患者簽名／同事簽名／連絡電話</th></tr>
+    <tr><td>${sig("medic")}<div>${esc(r.medic||"")}</div></td><td>${esc(r.hospital||"")}</td>
+      <td><div>${r.educated?"■":"□"}救護站救護員已對患者進行衛教或建議就醫，告知如有身體不適感應立即至醫療院所就醫。</div>${sig("patient")}
+      <div>連絡電話：${esc(r.signPhone||"")}　關係：${box(r.signRel!=="同事","本人")}${box(r.signRel==="同事","同事")}</div></td></tr>
+  </table>
+  <div style="font-size:10px;color:#555;margin-top:4px">建立：${esc(d.by)} ${esc(fmtTs(d.at))}　最後修改：${esc(d.mby)} ${esc(fmtTs(d.mat))}</div>
+  </div>`;
+}
+
+/* ===== 啟動 ===== */
+(function init(){
+  const d=new Date(); $("flt-month").value=d.getFullYear()+"-"+pad(d.getMonth()+1);
+  $("flt-month").addEventListener("change",loadList); $("flt-site").addEventListener("change",loadList);
+  $("flt-q").addEventListener("input",renderList);
+  $("lg-pass").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
+  buildForm(); fillForm({}); resetPads(null);
+  route();
+  checkDraft();
+})();
+</script>
+</body>
+</html>
