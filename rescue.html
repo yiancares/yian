@@ -281,6 +281,7 @@ textarea.f{min-height:84px;resize:vertical;}
         <input class="f" type="month" id="flt-month">
         <select class="f" id="flt-site" style="display:none"><option value="">只看本網站</option><option value="all">兩個網站全部</option></select>
         <input class="f" id="flt-q" placeholder="搜尋姓名、工號、主訴、站別">
+        <button class="btn" id="pdf-all-btn" onclick="exportPDFAll()">匯出 PDF</button>
         <button class="btn" id="csv-btn" style="display:none" onclick="exportCSV()">匯出 Excel(CSV)</button>
       </div>
       <div class="stats" id="stats"></div>
@@ -302,7 +303,8 @@ textarea.f{min-height:84px;resize:vertical;}
     <div class="mbar">
       <b id="m-title"></b><span class="sp"></span>
       <button class="btn small" id="m-edit" onclick="editCurrent()">修改</button>
-      <button class="btn small primary" onclick="printCurrent()">列印／存 PDF</button>
+      <button class="btn small primary" id="m-pdf" onclick="pdfCurrent()">下載 PDF</button>
+      <button class="btn small" onclick="printCurrent()">列印</button>
       <button class="btn small warm" id="m-void" onclick="voidCurrent()">作廢</button>
       <button class="btn small" onclick="closeModal()">關閉</button>
     </div>
@@ -764,6 +766,58 @@ function paperHTML(d){
   </table>
   <div style="font-size:10px;color:#555;margin-top:4px">建立：${esc(d.by)} ${esc(fmtTs(d.at))}　最後修改：${esc(d.mby)} ${esc(fmtTs(d.mat))}</div>
   </div>`;
+}
+
+/* ===== 匯出 PDF ===== */
+const PDF_LIBS=["https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js","https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"];
+const _scripts={};
+function loadScript(src){ return _scripts[src]||(_scripts[src]=new Promise((ok,no)=>{ const s=document.createElement("script"); s.src=src; s.onload=ok; s.onerror=()=>{ delete _scripts[src]; no(new Error("load")); }; document.head.appendChild(s); })); }
+async function papersToPDF(details,filename,onProgress){
+  await Promise.all(PDF_LIBS.map(loadScript));
+  try{ await document.fonts.ready; }catch(e){}
+  const host=document.createElement("div");
+  host.style.cssText="position:fixed;left:-12000px;top:0;width:760px;background:#fff;padding:6px;";
+  document.body.appendChild(host);
+  try{
+    const pdf=new window.jspdf.jsPDF({unit:"mm",format:"a4",compress:true});
+    const PW=210, PH=297, M=8;
+    for(let i=0;i<details.length;i++){
+      host.innerHTML=paperHTML(details[i]);
+      await Promise.all([...host.querySelectorAll("img")].map(im=>im.complete?0:new Promise(r=>{ im.onload=im.onerror=r; })));
+      const cv=await window.html2canvas(host,{scale:2,backgroundColor:"#ffffff",logging:false});
+      let w=PW-2*M, h=cv.height*w/cv.width;
+      if(h>PH-2*M){ h=PH-2*M; w=cv.width*h/cv.height; }
+      if(i) pdf.addPage();
+      pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",(PW-w)/2,M,w,h);
+      if(onProgress) onProgress(i+1,details.length);
+    }
+    pdf.save(filename);
+  }finally{ host.remove(); }
+}
+function safeName(s){ return String(s||"").replace(/[\\/:*?"<>|#&'\s]+/g,"_").slice(0,60); }
+async function pdfCurrent(){
+  const d=currentDetail; if(!d) return;
+  const b=$("m-pdf"); b.disabled=true; b.textContent="產生中…";
+  try{ await papersToPDF([d],"救護紀錄_"+safeName(d.record.id)+"_"+safeName(d.record.patient.name)+".pdf"); toast("PDF 已下載"); }
+  catch(e){ toast("PDF 產生失敗，請確認網路後再試",true); }
+  finally{ b.disabled=false; b.textContent="下載 PDF"; }
+}
+async function exportPDFAll(){
+  const rows=filtered().filter(x=>x.status!=="作廢");
+  if(!rows.length){ toast("目前清單沒有紀錄可以匯出",true); return; }
+  if(rows.length>60 && !confirm(`共 ${rows.length} 筆，產生會比較久，要繼續嗎？（建議用月份篩選）`)) return;
+  const b=$("pdf-all-btn"); b.disabled=true;
+  try{
+    const details=new Array(rows.length); let got=0, next=0;
+    b.textContent=`讀取 0/${rows.length}`;
+    const worker=async()=>{ while(next<rows.length){ const i=next++;
+      details[i]=await api({action:"rescueGet",token:CRED.token,id:rows[i].id}); got++; b.textContent=`讀取 ${got}/${rows.length}`; } };
+    await Promise.all([worker(),worker(),worker()]);
+    details.sort((a,c)=>String(a.record.id).localeCompare(String(c.record.id)));
+    await papersToPDF(details,"救護紀錄_"+safeName($("flt-month").value||"全部")+"_"+rows.length+"筆.pdf",(i,n)=>b.textContent=`產生 PDF ${i}/${n}`);
+    toast(`已匯出 ${rows.length} 筆`);
+  }catch(e){ if(!authErr(e)) toast("匯出失敗，請確認網路後再試",true); }
+  finally{ b.disabled=false; b.textContent="匯出 PDF"; }
 }
 
 /* ===== 啟動 ===== */
