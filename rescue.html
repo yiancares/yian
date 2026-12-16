@@ -75,6 +75,14 @@ textarea.f{min-height:84px;resize:vertical;}
 .sigbox{border:1px dashed var(--muted);border-radius:12px;background:#fff;position:relative;}
 .sigbox canvas{width:100%;height:150px;display:block;touch-action:none;}
 .sigbox img{width:100%;height:150px;object-fit:contain;display:block;}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;}
+.ph{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#EFF1F4;}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;}
+.ph .x{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.55);color:#fff;border-radius:50%;width:26px;height:26px;padding:0;font-size:1rem;line-height:26px;}
+.ph-add{aspect-ratio:1;border:2px dashed var(--muted);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--slate);font-weight:700;cursor:pointer;background:#fff;font-size:.9rem;gap:2px;}
+.paper .photo-page{page-break-before:always;break-before:page;margin-top:18px;}
+.paper .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.paper .pgrid img{width:100%;height:300px;object-fit:contain;border:1px solid #999;background:#fafafa;}
 .sigbar{display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:.82rem;color:var(--slate);}
 .submitbar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:40;}
 .submitbar .in{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center;}
@@ -265,7 +273,14 @@ textarea.f{min-height:84px;resize:vertical;}
       </div>
 
       <div class="card">
-        <h3><span class="n">10</span>簽名</h3>
+        <h3><span class="n">10</span>現場照片</h3>
+        <div class="hint" style="margin-bottom:8px">傷口、現場、生命徵象儀器等，最多 12 張。照片會隨紀錄存到雲端，並附在列印版後面。</div>
+        <div class="photos" id="photos"></div>
+        <input type="file" id="photo-input" accept="image/*" multiple style="display:none">
+      </div>
+
+      <div class="card">
+        <h3><span class="n">11</span>簽名</h3>
         <div class="grid" style="margin-bottom:10px">
           <div class="fld"><label>救護員（多人用頓號分開）</label><input class="f" id="f-medic"></div>
           <div class="fld"><label>患者簽名者身分</label>
@@ -615,7 +630,13 @@ function loadDrafts(){
   try{ const ok="yian_rescue_draft_"+DATA_KEY+"_"+(CRED?CRED.name:""), od=JSON.parse(localStorage.getItem(ok)||"null");
     if(od&&od.r){ DRAFTS.push({did:"d"+Date.now(),at:od.at,r:od.r,sigs:{}}); localStorage.removeItem(ok); persistDrafts(); } }catch(e){}
 }
-function persistDrafts(){ try{ localStorage.setItem(draftsKey(),JSON.stringify(DRAFTS)); }catch(e){ toast("手機儲存空間不足，暫存失敗",true); } }
+function persistDrafts(){
+  try{ localStorage.setItem(draftsKey(),JSON.stringify(DRAFTS)); }
+  catch(e){
+    try{ localStorage.setItem(draftsKey(),JSON.stringify(DRAFTS.map(d=>({...d,photos:[]})))); toast("手機空間不足：文字已暫存，照片請送出前再確認",true); }
+    catch(e2){ toast("手機儲存空間不足，暫存失敗",true); }
+  }
+}
 function hasContent(r){ return !!((r.patient||{}).name||(r.complaints||[]).length||r.complaintOther||r.narrative||Object.values(r.times||{}).some(x=>x)); }
 function curSigs(){ const o={}; ["medic","patient"].forEach(k=>{ const p=sigPads[k]; o[k]=p.dirty?padData(p):(existingSig[k]||""); }); return o; }
 function snapshotDraft(){
@@ -623,13 +644,13 @@ function snapshotDraft(){
   const r=collect(), sg=curSigs();
   if(!curDid){ if(!hasContent(r)&&!sg.medic&&!sg.patient) return; curDid="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,5); DRAFTS.push({did:curDid}); }
   const d=DRAFTS.find(x=>x.did===curDid); if(!d) return;
-  d.r=r; d.sigs=sg; d.at=Date.now(); persistDrafts(); renderDraftBar();
+  d.r=r; d.sigs=sg; d.photos=PHOTOS.filter(x=>!x.id).map(x=>({data:x.data})); d.at=Date.now(); persistDrafts(); renderDraftBar();
 }
 function saveDraft(){ if(suppressDraft||editingId) return; clearTimeout(draftTimer); draftTimer=setTimeout(snapshotDraft,500); }
 function snapshotNow(){ clearTimeout(draftTimer); snapshotDraft(); }
 function loadDraft(did){
   const d=DRAFTS.find(x=>x.did===did); if(!d) return;
-  curDid=did; suppressDraft=true; fillForm(d.r||{}); suppressDraft=false; resetPads(d.sigs||{});
+  curDid=did; suppressDraft=true; fillForm(d.r||{}); suppressDraft=false; resetPads(d.sigs||{}); setPhotos(d.photos||[]);
   renderDraftBar();
 }
 function switchDraft(did){ if(did===curDid) return; snapshotNow(); loadDraft(did); window.scrollTo({top:0}); }
@@ -657,7 +678,7 @@ function addSameEvent(){
   persistDrafts(); loadDraft(did); window.scrollTo({top:0});
   toast(`已帶入同一事件的日期、地點、時間，請填第 ${mx+1} 位傷患`);
 }
-function newIncident(keep){ if(keep!==false) snapshotNow(); curDid=null; suppressDraft=true; fillForm({}); suppressDraft=false; resetPads(null); renderDraftBar(); window.scrollTo({top:0}); }
+function newIncident(keep){ if(keep!==false) snapshotNow(); curDid=null; suppressDraft=true; fillForm({}); suppressDraft=false; resetPads(null); setPhotos([]); renderDraftBar(); window.scrollTo({top:0}); }
 function discardCurrent(){
   if(!curDid){ if(confirm("清空目前填寫的內容？")) newIncident(false); return; }
   const d=DRAFTS.find(x=>x.did===curDid);
@@ -668,7 +689,7 @@ function discardCurrent(){
 function newForm(){
   editingId=null; $("edit-banner").style.display="none"; $("submit-btn").textContent="送出"; $("tab-form").textContent="＋ 填寫救護紀錄";
   if(DRAFTS.length) loadDraft((DRAFTS.find(x=>x.did===curDid)||DRAFTS[DRAFTS.length-1]).did);
-  else { curDid=null; suppressDraft=true; fillForm({}); suppressDraft=false; resetPads(null); renderDraftBar(); }
+  else { curDid=null; suppressDraft=true; fillForm({}); suppressDraft=false; resetPads(null); setPhotos([]); renderDraftBar(); }
 }
 function confirmReset(){
   if(editingId){ if(confirm("放棄修改，回到新增表單？")) newForm(); return; }
@@ -691,7 +712,10 @@ async function submitRecord(batch){
     else if(editingId && !existingSig[k]) sigs[k]=null; });
   btn.disabled=true; msg.textContent="送出中…";
   try{
-    const res=await api({action:"rescueSave",token:CRED.token,key:DATA_KEY,record:r,sigs});
+    const newPhotos=PHOTOS.filter(x=>!x.id).map(x=>x.data);
+    const keepPhotos=editingId?PHOTOS.filter(x=>x.id).map(x=>x.id):undefined;
+    if(newPhotos.length) msg.textContent=`送出中（含 ${newPhotos.length} 張照片）…`;
+    const res=await api({action:"rescueSave",token:CRED.token,key:DATA_KEY,record:r,sigs,newPhotos,keepPhotos});
     try{ if(r.station) localStorage.setItem("yian_punch_station_"+DATA_KEY,r.station); }catch(e){}
     const wasEdit=!!editingId;
     msg.textContent=`✔ ${wasEdit?"已更新":"已送出"}：${res.id}（${r.patient.name}）`;
@@ -748,7 +772,7 @@ function renderList(){
   if(!rows.length){ list.innerHTML='<div class="empty">這段期間沒有紀錄。</div>'; return; }
   list.innerHTML=rows.map(x=>`<div class="rec${x.status==="作廢"?" voided":""}" data-id="${esc(x.id)}">
     <div class="top"><span>${esc(x.date)} ${esc(x.time)}</span><span>${esc(x.station)}</span>${x.key!==DATA_KEY?`<span class="badge">${esc(SITE_NAME[x.key]||x.key)}</span>`:""}
-      ${x.c119?'<span class="badge r">119</span>':""}${x.hosp?'<span class="badge t">後送</span>':""}${x.status==="作廢"?'<span class="badge void">作廢</span>':""}<span style="margin-left:auto">${esc(x.id)}</span></div>
+      ${x.c119?'<span class="badge r">119</span>':""}${x.hosp?'<span class="badge t">後送</span>':""}${x.photos?`<span class="badge">📷 ${x.photos}</span>`:""}${x.status==="作廢"?'<span class="badge void">作廢</span>':""}<span style="margin-left:auto">${esc(x.id)}</span></div>
     <div><span class="nm">${esc(x.name)}</span> <span class="hint">${esc(x.dept)}</span></div>
     <div class="cp">${esc(x.comp||"（未勾主訴）")}</div>
     <div class="hint">救護員：${esc(x.medic)}${x.mby&&x.mby!==x.by?`・最後修改：${esc(x.mby)}`:""}</div></div>`).join("");
@@ -770,7 +794,7 @@ async function openDetail(id){
   try{
     const d=await api({action:"rescueGet",token:CRED.token,id});
     currentDetail=d;
-    $("m-body").innerHTML=paperHTML(d);
+    $("m-body").innerHTML=paperHTML(d)+photoPageHTML(d);
     $("m-edit").style.display=d.canEdit?"":"none";
     $("m-void").style.display=isAdmin()&&d.status!=="作廢"?"":"none";
   }catch(e){ if(authErr(e)) return; $("m-body").innerHTML='<div class="empty">讀取失敗：'+esc(e.code||"")+'</div>'; }
@@ -781,6 +805,7 @@ function editCurrent(){
   closeModal(); showTab("form");
   editingId=d.record.id; suppressDraft=true; fillForm(d.record); suppressDraft=false;
   resetPads(d.sigData);
+  setPhotos((d.record.photos||[]).map((id,i)=>({id,data:(d.photoData||[])[i]||""})));
   renderDraftBar();
   const b=$("edit-banner"); b.style.display=""; b.innerHTML=`正在修改 <b>${esc(editingId)}</b>（${esc(d.record.patient.name)}）<span style="flex:1"></span><button class="btn small" onclick="newForm()">取消修改</button>`;
   $("submit-btn").textContent="儲存修改"; $("tab-form").textContent="修改紀錄";
@@ -799,6 +824,43 @@ function printCurrent(){
   setTimeout(()=>{ window.print(); setTimeout(done,1500); },50);
 }
 function box(on,label,extra){ return `<span class="opt">${on?"■":"□"}${esc(label)}${extra?`<u>&nbsp;${esc(extra)}&nbsp;</u>`:""}</span>`; }
+/* ===== 現場照片 ===== */
+let PHOTOS=[];
+const MAX_PHOTOS=12;
+function setPhotos(list){ PHOTOS=(list||[]).filter(x=>x&&(x.data||x.id)); renderPhotos(); }
+function renderPhotos(){
+  const box=$("photos"); if(!box) return;
+  box.innerHTML=PHOTOS.map((p,i)=>`<div class="ph"><img src="${p.data}"><button class="x" type="button" data-pi="${i}">×</button></div>`).join("")+
+    (PHOTOS.length<MAX_PHOTOS?`<label class="ph-add" for="photo-input"><span style="font-size:1.6rem">＋</span>拍照／選照片</label>`:"");
+  box.querySelectorAll("[data-pi]").forEach(b=>b.onclick=()=>{ if(!confirm("刪除這張照片？")) return; PHOTOS.splice(+b.dataset.pi,1); renderPhotos(); saveDraft(); });
+}
+function shrinkImage(file,max,q){
+  return new Promise((ok,no)=>{ const img=new Image(); img.onload=()=>{
+      const k=Math.min(1,max/Math.max(img.width,img.height)), c=document.createElement("canvas");
+      c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      const g=c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(img.src); ok(c.toDataURL("image/jpeg",q)); };
+    img.onerror=()=>no(new Error("img")); img.src=URL.createObjectURL(file); });
+}
+document.addEventListener("change",async e=>{
+  if(e.target.id!=="photo-input") return;
+  const files=[...e.target.files]; e.target.value="";
+  const room=MAX_PHOTOS-PHOTOS.length;
+  if(files.length>room) toast(`最多 ${MAX_PHOTOS} 張，只加入前 ${room} 張`,true);
+  for(const f of files.slice(0,room)){ try{ PHOTOS.push({data:await shrinkImage(f,1280,0.8)}); }catch(err){ toast("有一張照片讀不到",true); } }
+  renderPhotos(); saveDraft();
+});
+function photoPageHTML(d,start,count){
+  const all=d.photoData||[]; if(!all.length) return "";
+  start=start||0; const list=all.slice(start,count?start+count:undefined);
+  const r=d.record;
+  return `<div class="paper"><div class="photo-page"${count?' style="margin-top:0;break-before:auto;page-break-before:auto"':""}>
+    <h1 style="font-size:18px;letter-spacing:4px">現場照片</h1>
+    <div class="keep"><span>紀錄編號：${esc(r.id)}　傷者：${esc(r.patient.name)}　日期：${esc((r.date||"").replace(/-/g,"/"))}</span><span>共 ${all.length} 張${count&&all.length>count?`（第 ${start+1}～${start+list.length} 張）`:""}</span></div>
+    <div class="pgrid">${list.map((src,i)=>`<div><img src="${src}"><div style="font-size:11px;text-align:center">照片 ${start+i+1}</div></div>`).join("")}</div>
+  </div></div>`;
+}
+
 function paperHTML(d){
   const r=d.record, p=r.patient||{}, t=r.times||{}, cd=r.complaintDetail||{};
   const comp=COMPLAINTS.map(c=>{ const l=c[0]; let ex="";
@@ -861,6 +923,15 @@ async function papersToPDF(details,filename,onProgress){
       if(h>PH-2*M){ h=PH-2*M; w=cv.width*h/cv.height; }
       if(i) pdf.addPage();
       pdf.addImage(cv.toDataURL("image/jpeg",0.92),"JPEG",(PW-w)/2,M,w,h);
+      if((details[i].photoData||[]).length){
+        for(let j=0;j<details[i].photoData.length;j+=4){
+          host.innerHTML=photoPageHTML(details[i],j,4);
+          await Promise.all([...host.querySelectorAll("img")].map(im=>im.complete?0:new Promise(r=>{ im.onload=im.onerror=r; })));
+          const c2=await window.html2canvas(host,{scale:2,backgroundColor:"#ffffff",logging:false});
+          let w2=PW-2*M, h2=c2.height*w2/c2.width; if(h2>PH-2*M){ h2=PH-2*M; w2=c2.width*h2/c2.height; }
+          pdf.addPage(); pdf.addImage(c2.toDataURL("image/jpeg",0.9),"JPEG",(PW-w2)/2,M,w2,h2);
+        }
+      }
       if(onProgress) onProgress(i+1,details.length);
     }
     pdf.save(filename);
@@ -898,7 +969,7 @@ async function exportPDFAll(){
   $("flt-month").addEventListener("change",loadList); $("flt-site").addEventListener("change",loadList);
   $("flt-q").addEventListener("input",renderList);
   $("lg-pass").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
-  buildForm(); fillForm({}); resetPads(null);
+  buildForm(); fillForm({}); resetPads(null); setPhotos([]);
   route();
 })();
 </script>
