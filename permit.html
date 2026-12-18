@@ -65,7 +65,7 @@ th{background:#F6F7F9;font-weight:700;} td.nm{text-align:left;font-weight:700;co
   <div id="app-view" style="display:none">
     <div class="tabs" id="tabs" style="display:none">
       <button class="btn tab on" id="t-me" onclick="showTab('me')">填寫資料</button>
-      <button class="btn tab" id="t-adm" onclick="showTab('adm')">辦證進度（管理者）</button>
+      <button class="btn tab" id="t-adm" onclick="showTab('adm')">辦證進度</button>
     </div>
 
     <div id="me-view">
@@ -96,13 +96,20 @@ th{background:#F6F7F9;font-weight:700;} td.nm{text-align:left;font-weight:700;co
         <h3>辦證進度</h3>
         <div class="row" style="margin-bottom:8px">
           <select class="f" id="a-site" style="width:auto;margin:0" onchange="drawList()"><option value="">全部據點</option></select>
-          <button class="btn sm" onclick="selAll(true)">全選齊全的</button><button class="btn sm" onclick="selAll(false)">全部取消</button>
+          <button class="btn sm" onclick="selAll(true)">全選齊全的</button><button class="btn sm" onclick="selNoClass()">全選未排課的</button><button class="btn sm" onclick="selAll(false)">全部取消</button>
           <button class="btn sm" onclick="loadList()">重新整理</button>
         </div>
         <div class="tw"><table id="tbl"></table></div>
-        <div class="hint" style="margin-top:6px">點姓名可以幫他補資料或查看檔案。勞保欄顯示上傳後過了幾天（超過 30 天會變橘色）。</div>
+        <div class="hint" style="margin-top:6px">點姓名可以幫他補資料或查看檔案。勞保欄顯示上傳後過了幾天（超過 30 天會變橘色）。「危害告知」欄：日期＝已排課、✔＝已上傳蓋章簽到表。</div>
       </div>
       <div class="card">
+        <h3>排危害告知上課日</h3>
+        <div class="hint" style="margin-bottom:6px">課表：週一、二、三、五 09:00–09:50，洋基工務所－國際會議廳。上課前 2 天（含）要完成報名，不到 5 人不開課。</div>
+        <div class="row"><input type="date" class="f" id="c-date" style="width:auto;margin:0"><button class="btn primary" onclick="setClass(true)">把勾選的人排在這天</button><button class="btn" onclick="setClass(false)">取消勾選的人的排課</button></div>
+        <div class="hint" id="c-sum" style="margin-top:8px"></div>
+        <div class="err" id="c-err"></div>
+      </div>
+      <div class="card" id="x-card">
         <h3>產生送件資料夾</h3>
         <div class="grid">
           <div><label class="l">送件日期（西元）</label><input class="f" id="x-date" inputmode="numeric"></div>
@@ -179,7 +186,7 @@ async function route(){
   loadCred(); const ok=CRED&&CRED.token;
   $("login-view").style.display=ok?"none":""; $("app-view").style.display=ok?"":"none"; $("who").textContent=ok?CRED.name:"";
   if(!ok) return;
-  $("tabs").style.display=CRED.role==="管理者"?"":"none";
+  const staff=CRED.role==="管理者"||CRED.role==="行政"; $("tabs").style.display=staff?"":"none"; $("x-card").style.display=CRED.role==="管理者"?"":"none";
   const d=new Date(); $("x-date").value=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
   await loadMe("");
 }
@@ -204,6 +211,7 @@ function drawSummary(){
 function drawItems(){
   $("items").innerHTML=ITEMS.map((it,i)=>{ const n=i+1, f=ME.files[n];
     return `<div class="card" id="c${n}"><h3><span class="num">${n}</span>${it.t} <span class="badge ${f?"done":"todo"}">${f?"已上傳 "+new Date(f.at).toLocaleDateString("zh-TW"):"未上傳"}</span></h3>
+    ${n===3&&ME.cls&&!f?`<div class="ok" style="margin:4px 0 6px">📅 已幫你安排 ${clsTxt(ME.cls)} 09:00 上危害告知，請準時到洋基工務所－國際會議廳</div>`:""}
     <ul class="hint">${it.h.map(x=>"<li>"+x+"</li>").join("")}</ul>
     <div class="row">
       <input type="file" id="f${n}" accept="image/*,application/pdf" ${it.one?"":"multiple"} style="display:none" onchange="pick(${n},this.files)">
@@ -296,16 +304,29 @@ async function loadList(){ busy("讀取中…");
   const sites=[...new Set(LIST.map(r=>r.site))], s=$("a-site"), v=s.value; s.innerHTML=`<option value="">全部據點</option>`+sites.map(x=>`<option>${x}</option>`).join(""); s.value=v; drawList(); }
 function drawList(){
   const st=$("a-site").value, rows=LIST.filter(r=>!st||r.site===st);
-  $("tbl").innerHTML=`<tr><th></th><th>姓名</th><th>據點</th><th>身分證</th><th>資料</th>${ITEMS.map((_,i)=>`<th>${i+1}</th>`).join("")}<th>勞保</th><th>大小</th></tr>`+
+  $("tbl").innerHTML=`<tr><th></th><th>姓名</th><th>據點</th><th>危害告知</th><th>身分證</th><th>資料</th>${ITEMS.map((_,i)=>`<th>${i+1}</th>`).join("")}<th>勞保</th><th>大小</th></tr>`+
    rows.map(r=>{ const full=!r.miss.length&&!r.infoMiss.length; return `<tr><td><input type="checkbox" ${SEL.has(r.name)?"checked":""} onchange="tg('${r.name}',this.checked)"></td>
-   <td class="nm" onclick="editFor('${r.name}')">${r.name}${full?" ✔":""}</td><td>${r.site}</td><td>${r.id||"—"}</td><td>${r.infoMiss.length?`<span class="lw">缺${r.infoMiss.length}</span>`:`<span class="y">✔</span>`}</td>
+   <td class="nm" onclick="editFor('${r.name}')">${r.name}${full?" ✔":""}</td><td>${r.site}</td><td>${r.have[3]?`<span class="y">✔</span>`:r.cls?`<b>${clsTxt(r.cls)}</b>`:`<span class="lw">未排</span>`}</td><td>${r.id||"—"}</td><td>${r.infoMiss.length?`<span class="lw">缺${r.infoMiss.length}</span>`:`<span class="y">✔</span>`}</td>
    ${ITEMS.map((_,i)=>r.have[i+1]?`<td class="y" style="cursor:pointer" onclick="viewFile(${i+1},'${r.name}')">✔</td>`:`<td class="n">—</td>`).join("")}
    <td class="${r.labor!=null&&r.labor>30?"lw":""}">${r.labor==null?"—":r.labor+"天"}</td><td>${(r.size/1048576).toFixed(1)}M</td></tr>`; }).join("")+
-   (rows.length?"":`<tr><td colspan="15" class="hint" style="padding:14px">還沒有人上傳</td></tr>`);
+   (rows.length?"":`<tr><td colspan="16" class="hint" style="padding:14px">還沒有資料</td></tr>`);
+  const by={}; LIST.filter(r=>r.cls&&!r.have[3]).forEach(r=>(by[r.cls]=by[r.cls]||[]).push(r.name));
+  $("c-sum").innerHTML=Object.keys(by).sort().map(d=>`📅 <b>${clsTxt(d)}</b>（${by[d].length} 人${by[d].length<5?"，<span class='lw'>未滿 5 人可能不開課</span>":""}）：${by[d].join("、")}`).join("<br>")||"目前沒有排課。";
   $("x-n").textContent=SEL.size;
+}
+const WK="日一二三四五六";
+function clsTxt(d){ const t=new Date(d+"T00:00:00"); return `${t.getMonth()+1}/${t.getDate()}（${WK[t.getDay()]}）`; }
+async function setClass(on){
+  const err=$("c-err"); err.textContent=""; if(!SEL.size){ err.textContent="請先在上面的表格勾選人員。"; return; }
+  const d=on?$("c-date").value:""; if(on&&!d){ err.textContent="請選上課日期。"; return; }
+  if(on){ const w=new Date(d+"T00:00:00").getDay(); if(w===0||w===4||w===6){ err.textContent="危害告知只有週一、二、三、五上課，請重新選日期。"; return; }
+    const left=(new Date(d+"T00:00:00")-new Date(new Date().toDateString()))/86400000; if(left<2&&!confirm("距離上課不到 2 天，可能已經來不及報名，確定要排嗎？")) return; }
+  busy("儲存中…");
+  try{ await api({action:"permitClass",token:CRED.token,names:[...SEL],date:d}); SEL.clear(); await loadList(); }catch(e){ busy(""); err.textContent=errMsg(e); }
 }
 function tg(n,on){ on?SEL.add(n):SEL.delete(n); $("x-n").textContent=SEL.size; }
 function selAll(on){ const st=$("a-site").value; if(!on) SEL.clear(); else LIST.filter(r=>(!st||r.site===st)&&!r.miss.length&&!r.infoMiss.length).forEach(r=>SEL.add(r.name)); drawList(); }
+function selNoClass(){ const st=$("a-site").value; LIST.filter(r=>(!st||r.site===st)&&!r.cls&&!r.have[3]).forEach(r=>SEL.add(r.name)); drawList(); }
 function editFor(n){ showTab("me"); loadMe(n); window.scrollTo({top:0}); }
 async function doExport(){
   const err=$("x-err"); err.textContent=""; if(!SEL.size){ err.textContent="請先在上面勾選要送件的人。"; return; }
