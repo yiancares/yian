@@ -40,6 +40,11 @@ th{background:#F6F7F9;font-weight:700;} td.nm{text-align:left;font-weight:700;co
 .tw{overflow-x:auto;} .y{color:var(--teal-deep);font-weight:900;} .n{color:#D6DAE1;} .lw{color:var(--amber);font-weight:700;}
 #modal{position:fixed;inset:0;background:rgba(20,24,32,.7);display:none;z-index:20;padding:20px;overflow:auto;} #modal img{max-width:100%;display:block;margin:0 auto;background:#fff;}
 #modal .x{position:fixed;top:12px;right:14px;background:#fff;border-radius:50%;width:38px;height:38px;border:0;font-size:1.2rem;}
+#sg{position:fixed;inset:0;background:rgba(20,24,32,.6);display:none;z-index:25;overflow:auto;padding:16px 10px;}
+#sg .box{background:#fff;border-radius:16px;max-width:560px;margin:0 auto;padding:16px 18px;}
+.pad{width:100%;height:170px;border:2px dashed var(--teal);border-radius:12px;touch-action:none;background:#FCFEFE;display:block;}
+.ck{display:inline-flex;align-items:center;gap:4px;margin:3px 10px 3px 0;font-size:.95rem;} .ck input{width:18px;height:18px;}
+.cond{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:.9rem;} .cond select{padding:5px;border-radius:8px;border:1px solid var(--line);}
 #busy{position:fixed;inset:0;background:rgba(255,255,255,.7);display:none;z-index:30;align-items:center;justify-content:center;font-weight:700;color:var(--teal-deep);}
 </style>
 </head>
@@ -114,6 +119,25 @@ th{background:#F6F7F9;font-weight:700;} td.nm{text-align:left;font-weight:700;co
   </div>
 </main>
 <div id="modal" onclick="if(event.target===this)closeM()"><button class="x" onclick="closeM()">✕</button><div id="m-body"></div></div>
+<div id="sg"><div class="box">
+  <h3 id="sg-title" style="margin:0 0 6px"></h3>
+  <div class="hint" id="sg-auto"></div>
+  <div id="sg-f7" style="display:none">
+    <label class="l">工種</label><select class="f" id="s-job"><option>救護員</option><option>護理師</option><option>護理長</option></select>
+  </div>
+  <div id="sg-f8" style="display:none">
+    <label class="l">請確認你是否有下列症狀或疾病（沒有就勾「無特殊症狀與疾病」）</label>
+    <div id="s-conds"></div>
+    <label class="ck" style="margin-top:4px"><input type="checkbox" id="s-none" onchange="noneChg()"> <b>無特殊症狀與疾病</b></label>
+    <div id="s-stat" style="display:none;margin-top:6px;background:#F6F7F9;border-radius:10px;padding:8px 10px">
+      <div class="hint">請選擇勾選項目的治療狀況（會填在附件頁）</div><div id="s-stat-list"></div></div>
+  </div>
+  <label class="l" style="margin-top:8px">簽名（請用手指在框內簽名）</label>
+  <canvas class="pad" id="s-pad"></canvas>
+  <div class="row" style="justify-content:space-between"><button class="btn sm" onclick="padClear()">清除重簽</button><span class="hint" id="s-date"></span></div>
+  <div class="err" id="s-err"></div>
+  <div class="row"><button class="btn" style="flex:1" onclick="closeSign()">取消</button><button class="btn primary" style="flex:2" onclick="makeSigned()">產生並上傳</button></div>
+</div></div>
 <div id="busy"><span id="busy-t">處理中…</span></div>
 <script>
 const GAS_URL="https://script.google.com/macros/s/AKfycbyGv6f0CgUNkSf5aVNWtf5s4xnmwNRdAHVVM57L4TKc6JQ7i8ImVsFclrE-T0Vv5Ei7/exec";
@@ -127,8 +151,8 @@ const ITEMS=[
  {t:"勞保",h:["請提供<b>一個月內</b>的勞保投保證明（勞保局 e 化服務或 APP 截圖都可以）"]},
  {t:"體檢表",h:["需<b>勞工局認可醫院</b>的體檢報告","超過 2 頁請一起選，系統會自動上下合併成一個檔案"]},
  {t:"營造六小時",h:["營造業一般安全衛生教育訓練 6 小時結業證明"]},
- {t:"人員安全紀律承諾書",h:["先下載空白表，印出來簽名後拍照或掃描（要正本掃描）"],tpl:7},
- {t:"人員健康自主評估表",h:["先下載空白表，填好簽名後拍照或掃描（要正本掃描）","超過 2 頁請一起選，系統會自動上下合併成一個檔案"],tpl:8},
+ {t:"人員安全紀律承諾書",h:["按「線上填寫簽名」，系統會自動帶入你的資料，簽名後直接產生檔案上傳","也可以下載空白表，印出來簽名後拍照上傳"],tpl:7},
+ {t:"人員健康自主評估表",h:["按「線上填寫簽名」，勾選健康狀況並簽名，系統會自動產生檔案上傳（有勾選疾病時會連同附件頁上下合併）","也可以下載空白表，填好簽名後拍照上傳"],tpl:8},
 ];
 const INFO_KEYS=[["身分證字號","i-id"],["外國身分","i-fr"],["生日","i-bd"],["血型","i-bt"],["性別","i-sx"],["電話","i-tel"],["緊急聯絡人","i-ec"],["緊急聯絡人電話","i-et"],["戶籍地址","i-ad"]];
 let CRED=null, pendingPin=null, ME=null, TARGET="", LIST=[], SEL=new Set();
@@ -185,7 +209,7 @@ function drawItems(){
       <input type="file" id="f${n}" accept="image/*,application/pdf" ${it.one?"":"multiple"} style="display:none" onchange="pick(${n},this.files)">
       <button class="btn primary" onclick="$('f${n}').click()">${f?"重新上傳":"選擇檔案／拍照"}</button>
       ${it.idc?`<button class="btn" onclick="useIdc()">用職員證那張照片</button>`:""}
-      ${it.tpl?`<button class="btn" onclick="tpl(${n})">下載空白表</button>`:""}
+      ${it.tpl?`<button class="btn" style="border-color:var(--teal);color:var(--teal-deep)" onclick="openSign(${n})">✍ 線上填寫簽名</button><button class="btn" onclick="tpl(${n})">下載空白表</button>`:""}
       ${f?`<button class="btn" onclick="viewFile(${n})">查看</button>`:""}
     </div>
     <div class="err" id="e${n}"></div><div class="prev" id="p${n}"></div></div>`; }).join("");
@@ -291,6 +315,92 @@ async function doExport(){
       `<div class="hint">寄件分批（每封 15MB 以內）：<br>${r.batches.map((b,i)=>`第 ${i+1} 封（${(b.size/1048576).toFixed(1)}MB）：${b.names.join("、")}`).join("<br>")}</div>`+
       (r.warn.length?`<div class="warnbox" style="margin-top:8px">⚠ 請先確認：<br>${r.warn.join("<br>")}</div>`:"");
   }catch(e){ err.textContent=errMsg(e); } busy("");
+}
+
+// ---------- 線上填寫簽名（承諾書 / 健康自主評估表） ----------
+const CONDS=[["心肌梗塞",[63.6,587.6]],["狹心症",[129.6,587.6]],["心律不整",[183.6,587.6]],["癲癇",[249.7,587.6]],["糖尿病",[291.6,587.6]],["高血壓",[345.7,587.6]],["低血壓",[399.7,587.6]],["消化道出血患者",[453.7,587.6]],["精神患者",[87.6,614.6]],["其他",[153.6,614.6]]];
+const ROW_Y=[265.5,306,346.5,387,433.5,492.75,559.5,611,648.75,688.5]; // 附件頁各列中心（依序對應附件 1~10）
+const ROW_OF={"心肌梗塞":0,"狹心症":1,"心律不整":2,"癲癇":3,"糖尿病":4,"高血壓":5,"低血壓":6,"消化道出血患者":7,"精神患者":8,"其他":9};
+let SGN=0, padDirty=false;
+function roc(d){ return {y:d.getFullYear()-1911,m:d.getMonth()+1,d:d.getDate()}; }
+function openSign(n){
+  if(!infoOK()){ $("e"+n).textContent="請先填好並儲存上面的基本資料。"; return; }
+  SGN=n; $("s-err").textContent="";
+  $("sg-title").textContent=n===7?"人員安全紀律承諾書｜線上簽署":"人員健康自主評估表｜線上填寫";
+  const i=ME.info; $("sg-auto").innerHTML=`會自動帶入：${ME.name}、${i["身分證字號"]}`+(n===8?`、血型 ${i["血型"]}、緊急聯絡人 ${i["緊急聯絡人"]} ${i["緊急聯絡人電話"]}`:"")+"。資料有錯請先修改上面的基本資料。";
+  $("sg-f7").style.display=n===7?"":"none"; $("sg-f8").style.display=n===8?"":"none";
+  if(n===8){ $("s-conds").innerHTML=CONDS.map(([c])=>`<label class="ck"><input type="checkbox" class="s-c" value="${c}" onchange="condChg()"> ${c}</label>`).join("")+`<input class="f" id="s-other" placeholder="其他（請說明，例如：氣喘）" style="display:none;margin-top:6px">`; $("s-none").checked=false; condChg(); }
+  const r=roc(new Date()); $("s-date").textContent=`簽署日期：民國 ${r.y} 年 ${r.m} 月 ${r.d} 日`;
+  $("sg").style.display="block"; setTimeout(padInit,30);
+}
+function closeSign(){ $("sg").style.display="none"; }
+function noneChg(){ if($("s-none").checked) document.querySelectorAll(".s-c").forEach(x=>x.checked=false); condChg(); }
+function condChg(){
+  const on=[...document.querySelectorAll(".s-c:checked")].map(x=>x.value); if(on.length) $("s-none").checked=false;
+  $("s-other").style.display=on.includes("其他")?"":"none";
+  $("s-stat").style.display=on.length?"":"none";
+  const keep={}; document.querySelectorAll(".s-st").forEach(x=>keep[x.dataset.c]=x.value);
+  $("s-stat-list").innerHTML=on.map(c=>`<div class="cond"><span style="flex:1">${c}</span><select class="s-st" data-c="${c}"><option value="○">○ 定期接受治療</option><option value="X">X 尚未接受治療</option><option value="V">V 待醫師評估</option></select></div>`).join("");
+  document.querySelectorAll(".s-st").forEach(x=>{ if(keep[x.dataset.c]) x.value=keep[x.dataset.c]; });
+}
+function padInit(){
+  const c=$("s-pad"), r=c.getBoundingClientRect(), k=window.devicePixelRatio||1; c.width=r.width*k; c.height=r.height*k;
+  const x=c.getContext("2d"); x.scale(k,k); x.lineWidth=2.6; x.lineCap="round"; x.lineJoin="round"; x.strokeStyle="#111"; padDirty=false;
+  let dn=false, lx=0, ly=0; const pos=e=>{ const b=c.getBoundingClientRect(); return [e.clientX-b.left,e.clientY-b.top]; };
+  c.onpointerdown=e=>{ dn=true; [lx,ly]=pos(e); c.setPointerCapture(e.pointerId); };
+  c.onpointermove=e=>{ if(!dn) return; const [nx,ny]=pos(e); x.beginPath(); x.moveTo(lx,ly); x.lineTo(nx,ny); x.stroke(); lx=nx; ly=ny; padDirty=true; };
+  c.onpointerup=c.onpointercancel=()=>{ dn=false; };
+}
+function padClear(){ const c=$("s-pad"); c.getContext("2d").clearRect(0,0,c.width,c.height); padDirty=false; }
+function sigCrop(){ // 裁出簽名範圍
+  const c=$("s-pad"), x=c.getContext("2d"), d=x.getImageData(0,0,c.width,c.height).data; let x0=c.width,y0=c.height,x1=0,y1=0;
+  for(let y=0;y<c.height;y++) for(let i=0;i<c.width;i++){ if(d[(y*c.width+i)*4+3]>20){ if(i<x0)x0=i; if(i>x1)x1=i; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  if(x1<=x0) return null; const o=document.createElement("canvas"); o.width=x1-x0+8; o.height=y1-y0+8; o.getContext("2d").drawImage(c,x0-4,y0-4,o.width,o.height,0,0,o.width,o.height); return o;
+}
+async function renderTpl(n){
+  const r=await api({action:"permitTemplate",token:CRED.token,n}); const bin=atob(r.data.split(",")[1]), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+  const pdf=await pdfjsLib.getDocument({data:u8}).promise, out=[], S=2.5;
+  for(let p=1;p<=pdf.numPages;p++){ const pg=await pdf.getPage(p), vp=pg.getViewport({scale:S}), c=document.createElement("canvas"); c.width=Math.round(vp.width); c.height=Math.round(vp.height);
+    const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); await pg.render({canvasContext:x,viewport:vp}).promise; out.push(c); }
+  return {pages:out,S};
+}
+function txt(c,S,t,x,y,size,align){ const g=c.getContext("2d"); g.fillStyle="#12306B"; g.font=`500 ${size*S}px "Noto Sans TC","Microsoft JhengHei",sans-serif`; g.textAlign=align||"left"; g.textBaseline="middle"; g.fillText(t,x*S,y*S); }
+function sig(c,S,img,x,yc,hpt,maxW){ const g=c.getContext("2d"); let h=hpt*S, w=img.width*h/img.height; if(w>maxW*S){ w=maxW*S; h=img.height*w/img.width; } g.drawImage(img,x*S,yc*S-h/2,w,h); }
+function mark(c,S,x,y){ const g=c.getContext("2d"); g.strokeStyle="#12306B"; g.lineWidth=1.8*S; g.beginPath(); g.moveTo((x-4)*S,y*S); g.lineTo((x-1)*S,(y+3.5)*S); g.lineTo((x+5)*S,(y-4.5)*S); g.stroke(); }
+async function makeSigned(){
+  const err=$("s-err"); err.textContent=""; const n=SGN, i=ME.info, r=roc(new Date());
+  let conds=[], stat={}, other="";
+  if(n===8){ conds=[...document.querySelectorAll(".s-c:checked")].map(x=>x.value);
+    if(!conds.length && !$("s-none").checked){ err.textContent="請勾選症狀，或勾「無特殊症狀與疾病」。"; return; }
+    other=($("s-other")||{}).value||""; if(conds.includes("其他")&&!other.trim()){ err.textContent="請說明「其他」是什麼。"; return; }
+    document.querySelectorAll(".s-st").forEach(x=>stat[x.dataset.c]=x.value); }
+  const sg=sigCrop(); if(!sg){ err.textContent="請先在框內簽名。"; return; }
+  busy("產生文件中…");
+  try{ await document.fonts.load('500 20px "Noto Sans TC"');
+    const {pages,S}=await renderTpl(n); let use=pages;
+    if(n===7){ const c=pages[0];
+      txt(c,S,"洋基",122.5,98.5,12,"center"); txt(c,S,"怡安",162.5,98.5,12,"center");
+      txt(c,S,$("s-job").value,304,98.5,12,"center"); txt(c,S,ME.name,502,98.5,12,"center");
+      txt(c,S,i["身分證字號"],166.5,125,12,"center");
+      txt(c,S,String(r.y),419,125,11,"center"); txt(c,S,String(r.m),455,125,11,"center"); txt(c,S,String(r.d),486,125,11,"center");
+      sig(c,S,sg,162,766,24,150);
+    } else { const c=pages[0];
+      txt(c,S,"怡安顧問有限",135,54,15,"center");
+      conds.forEach(k=>{ const p=CONDS.find(z=>z[0]===k)[1]; mark(c,S,p[0],p[1]); });
+      if(conds.includes("其他")) txt(c,S,other.trim().slice(0,12),213.5,612,9,"center");
+      if($("s-none").checked) mark(c,S,282.6,641.5);
+      txt(c,S,i["血型"],150,674,11,"center"); txt(c,S,i["緊急聯絡人"],330.5,674,11,"center"); txt(c,S,i["緊急聯絡人電話"],498.5,674,11,"center");
+      txt(c,S,"怡安顧問有限公司",249,755,10.5,"center"); sig(c,S,sg,362,754,22,90);
+      txt(c,S,i["身分證字號"],219,782,11,"center"); txt(c,S,`${r.y}/${r.m}/${r.d}`,357.5,782,11,"center");
+      if(conds.length){ const c2=pages[1]; txt(c2,S,"怡安顧問有限",117,117,15,"center");
+        conds.forEach(k=>{ txt(c2,S,stat[k]||"V",267,ROW_Y[ROW_OF[k]],14,"center"); });
+        if(conds.includes("其他")) txt(c2,S,"："+other.trim().slice(0,10),140,ROW_Y[9],9,"left");
+        use=[pages[0],c2]; } else use=[pages[0]];
+    }
+    const data=encode(stack(use,2000),14.5*1024*1024);
+    closeSign(); const p=$("p"+n); p.style.display="block"; p.innerHTML=`<img src="${data}">`;
+    await upload(n,data); busy(""); $("p"+n).scrollIntoView({block:"center"});
+  }catch(e){ busy(""); err.textContent=e.code?errMsg(e):(e.message||"產生失敗"); $("sg").style.display="block"; }
 }
 $("lg-pass").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
 route();
