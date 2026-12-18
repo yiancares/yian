@@ -215,6 +215,7 @@ async function loadMe(name){
   try{ ME=await api({action:"permitMine",token:CRED.token,name:TARGET||undefined}); }
   catch(e){ busy(""); if(e.code==="auth"){ storeCred(null); route(); } else alert(errMsg(e)); return; }
   busy("");
+  if(DATA_KEY!=="south"&&ME.prog!=="central"){ $("me-view").innerHTML=`<div class="warnbox" style="font-size:1rem">🔧 中區（互助營造）的辦證系統正在更新，暫時還不能上傳，請稍後再回來。</div>`; $("tabs").style.display="none"; return; }
   const ed=$("editing"); if(TARGET){ ed.style.display=""; ed.innerHTML=`正在幫 <b>${TARGET}</b> 填寫資料　<button class="btn sm" onclick="loadMe('')">回到我自己的</button>`; } else ed.style.display="none";
   INFO_KEYS.forEach(([k,id])=>{ $(id).value=ME.info[k]||($(id).tagName==="SELECT"&&k==="外國身分"?"否":""); });
   drawItems(); drawSummary();
