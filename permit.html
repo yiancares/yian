@@ -49,7 +49,7 @@ th{background:#F6F7F9;font-weight:700;} td.nm{text-align:left;font-weight:700;co
 </style>
 </head>
 <body>
-<header><div class="hd"><a class="back" href="./">‹ 班表首頁</a><span class="title">進場辦證資料</span><span class="who" id="who"></span></div></header>
+<header><div class="hd"><a class="back" href="./">‹ 班表首頁</a><span class="title">進場辦證資料<small id="cl" style="font-size:.7em;color:var(--slate);margin-left:6px"></small></span><span class="who" id="who"></span></div></header>
 <main>
   <div id="login-view" class="card" style="display:none">
     <h3>請先登入</h3>
@@ -104,7 +104,7 @@ th{background:#F6F7F9;font-weight:700;} td.nm{text-align:left;font-weight:700;co
       </div>
       <div class="card">
         <h3>排危害告知上課日</h3>
-        <div class="hint" style="margin-bottom:6px">課表：週一、二、三、五 09:00–09:50，洋基工務所－國際會議廳。上課前 2 天（含）要完成報名，不到 5 人不開課。</div>
+        <div class="hint" style="margin-bottom:6px" id="c-note"></div>
         <div class="row"><input type="date" class="f" id="c-date" style="width:auto;margin:0"><button class="btn primary" onclick="setClass(true)">把勾選的人排在這天</button><button class="btn" onclick="setClass(false)">取消勾選的人的排課</button></div>
         <div class="hint" id="c-sum" style="margin-top:8px"></div>
         <div class="err" id="c-err"></div>
@@ -113,11 +113,11 @@ th{background:#F6F7F9;font-weight:700;} td.nm{text-align:left;font-weight:700;co
         <h3>產生送件資料夾</h3>
         <div class="grid">
           <div><label class="l">送件日期（西元）</label><input class="f" id="x-date" inputmode="numeric"></div>
-          <div><label class="l">類別</label><select class="f" id="x-type"><option>新辦證</option><option>轉包</option><option>開卡</option></select></div>
-          <div><label class="l">主承商</label><input class="f" id="x-main" value="洋基"></div>
+          <div class="south-only"><label class="l">類別</label><select class="f" id="x-type"><option>新辦證</option><option>轉包</option><option>開卡</option></select></div>
+          <div class="south-only"><label class="l">主承商</label><input class="f" id="x-main" value="洋基"></div>
           <div><label class="l">次承商</label><input class="f" id="x-sub" value="怡安"></div>
         </div>
-        <div class="hint">會照洋基格式建好資料夾（每人 8 個 JPG＋製證名單），並<b>寄到你自己的信箱</b>，不會直接寄給洋基。</div>
+        <div class="hint" id="x-note"></div>
         <div class="err" id="x-err"></div>
         <button class="btn primary wide" onclick="doExport()">產生並寄給我（已勾選 <span id="x-n">0</span> 人）</button>
         <div id="x-out" style="margin-top:10px"></div>
@@ -151,7 +151,8 @@ const GAS_URL="https://script.google.com/macros/s/AKfycbyGv6f0CgUNkSf5aVNWtf5s4x
 const DATA_KEY=/\/yiansouth(\/|$)/.test(location.pathname)?"south":"central";
 const $=id=>document.getElementById(id);
 if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-const ITEMS=[
+const PROGS={
+ south:{client:"洋基",items:[
  {t:"大頭照",h:["一律<b>白底</b>、五官清晰、肩膀以上","系統會自動壓到 512KB 以內"],one:true,idc:true},
  {t:"身分證",h:["<b>正面、反面各拍一張</b>一起選，系統會自動上下合併成一個檔案","外籍同仁請上傳居留證正反面"]},
  {t:"危害告知",h:["要先參加<b>「入廠危害告知」</b>實體課：<b>週一、二、三、五 09:00–09:50</b>，地點洋基工務所－國際會議廳","上課前 2 天（含）以前用 <a href=\"https://docs.google.com/forms/d/e/1FAIpQLSczKs-MCBKfXShhaFkDC1Jru0Ee0QHFMrVby9F9kvGfSkIADQ/viewform\" target=\"_blank\">報名表</a> 報名，並加入 <a href=\"https://line.me/R/ti/g/qe47p2dagS\" target=\"_blank\">教育訓練 LINE 群組</a>，收到「報名成功」才算完成","報了就一定要到，不能到請先請假（同一週 2 次沒到，公司會被停報名一週）","課後上傳<b>有安委會蓋章的簽到表</b>照片；同一張有 2 人以上，請把自己那一行用<b>紅框</b>標起來"]},
@@ -160,10 +161,27 @@ const ITEMS=[
  {t:"臺灣職安卡",h:["請上傳<b>臺灣職安卡</b>（營造業一般安全衛生教育訓練 6 小時結業）","<b>正面、反面各拍一張</b>一起選，系統會自動上下合併成一個檔案","還沒有職安卡的人，可以先上傳 6 小時課程的結業證書"]},
  {t:"人員安全紀律承諾書",h:["按「線上填寫簽名」，系統會自動帶入你的資料，簽名後直接產生檔案上傳","也可以下載空白表，印出來簽名後拍照上傳"],tpl:7},
  {t:"人員健康自主評估表",h:["按「線上填寫簽名」，勾選健康狀況並簽名，系統會自動產生檔案上傳（有勾選疾病時會連同附件頁上下合併）","也可以下載空白表，填好簽名後拍照上傳"],tpl:8},
-];
+],clsDays:[1,2,3,5],clsTime:{1:"09:00",2:"09:00",3:"09:00",5:"09:00"},clsPlace:"洋基工務所－國際會議廳",clsNote:"課表：週一、二、三、五 09:00–09:50，洋基工務所－國際會議廳。上課前 2 天（含）要完成報名，不到 5 人不開課。",exportNote:"會照洋基格式建好資料夾（每人 8 個 JPG＋製證名單），並<b>寄到你自己的信箱</b>，不會直接寄給洋基。",photoMax:500*1024},
+ central:{client:"互助營造",items:[
+ {t:"身分證",h:["國民身分證<b>正面、反面</b>（要彩色）一起選，系統會自動上下合併成一個檔案","外籍同仁請上傳居留證正反面"]},
+ {t:"大頭照",h:["正面、肩膀以上、五官清晰","系統會自動調整成 400×500 以上、1000×1500 以內"],photo:true,idc:true},
+ {t:"營造六小時或職安卡",h:["<b>臺灣職安卡</b>或<b>營造業 6 小時</b>教育訓練證明，二擇一","正面、反面各拍一張一起選，系統會自動上下合併"]},
+ {t:"體檢表",h:["需<b>勞動部認定合格勞工醫療檢查機構</b>的健康檢查","外籍人士須提供 <b>1 個月內</b>的法定健康檢查表","多頁請一起選，系統會自動上下合併成一個檔案"]},
+ {t:"勞保在職證明",h:["<b>一個月內</b>的勞工保險在職證明（勞保局 e 化服務或 APP 截圖都可以）"],labor:true},
+ {t:"危害告知",h:["要先參加互助安委會<b>「新進人員危害告知訓練」1 小時</b>：<b>週三 下午 2:00</b>、<b>週五 上午 9:00</b>（如有變更會公告在安委會群組）","上傳<b>有講師簽章與「合格」字樣</b>的訓練證明，並要有本人簽名"],cls:true},
+ {t:"個人資料授權使用同意書",h:["填好、簽名後拍照或掃描上傳（空白表請向公司索取）"]},
+ {t:"進廠人員安全紀律承諾書",h:["填好、簽名後拍照或掃描上傳（空白表請向公司索取）"]},
+ {t:"外籍人士證明文件",h:["<b>只有外籍同仁需要</b>：入台作業的法定相關證明文件影本（含契約、保險）","本國籍同仁不用上傳這項"],foreign:true},
+ {t:"施工人員健康承諾書",h:["填好、簽名後拍照或掃描上傳（空白表請向公司索取）"]},
+],clsDays:[3,5],clsTime:{3:"14:00",5:"09:00"},clsPlace:"互助安委會（銅鑼）",clsNote:"互助危害告知：週三 下午 2:00、週五 上午 9:00（如有變更會公告在安委會群組）。",exportNote:"會整理成送件資料夾＋製證名單，並<b>壓縮成 zip</b>（互助要求），<b>寄到你自己的信箱</b>，不會直接寄給互助。",photoMax:2.5*1024*1024}
+};
+const PG=PROGS[DATA_KEY], ITEMS=PG.items;
+ITEMS.forEach((it,i)=>{ if(it.t==="大頭照") it.photo=it.one=true; if(it.t==="危害告知") it.cls=true; if(it.t==="勞保"||it.t==="勞保在職證明") it.labor=true; });
+const PHOTO_N=ITEMS.findIndex(it=>it.photo)+1, CLS_N=ITEMS.findIndex(it=>it.cls)+1;
+const needN=()=>ITEMS.map((it,i)=>i+1).filter(n=>!ITEMS[n-1].foreign||(ME&&ME.info["外國身分"]==="是"));
 const INFO_KEYS=[["身分證字號","i-id"],["外國身分","i-fr"],["生日","i-bd"],["血型","i-bt"],["性別","i-sx"],["電話","i-tel"],["緊急聯絡人","i-ec"],["緊急聯絡人電話","i-et"],["戶籍地址","i-ad"]];
 let CRED=null, pendingPin=null, ME=null, TARGET="", LIST=[], SEL=new Set();
-async function api(body){ const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}); const j=await r.json(); if(!j.ok){ const e=new Error(j.error||"error"); e.code=j.error; throw e; } return j; }
+async function api(body){ const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({prog:DATA_KEY},body))}); const j=await r.json(); if(!j.ok){ const e=new Error(j.error||"error"); e.code=j.error; throw e; } return j; }
 const credKey=()=>"yian_admin_"+DATA_KEY;
 function loadCred(){ try{ CRED=JSON.parse(localStorage.getItem(credKey())||"null"); }catch(e){ CRED=null; } }
 function storeCred(c){ CRED=c; try{ c?localStorage.setItem(credKey(),JSON.stringify(c)):localStorage.removeItem(credKey()); }catch(e){} }
@@ -203,15 +221,16 @@ async function loadMe(name){
 }
 function infoOK(){ return ME && /^[A-Z][0-9A-D]\d{8}$/.test(ME.info["身分證字號"]||"") && INFO_KEYS.every(([k])=>k==="外國身分"||ME.info[k]); }
 function drawSummary(){
-  const done=ITEMS.filter((_,i)=>ME.files[i+1]).length, s=$("summary"); s.style.display="";
+  const need=needN(), done=need.filter(n=>ME.files[n]).length, tot=need.length, s=$("summary"); s.style.display="";
   const b=$("b-info"); b.className="badge "+(infoOK()?"done":"todo"); b.textContent=infoOK()?"已完成":"未完成";
-  s.className=done===8&&infoOK()?"ok":"warnbox";
-  s.innerHTML=done===8&&infoOK()?"✔ 資料都齊了，辛苦了！需要修改可以重新上傳。":`目前完成 <b>${done}/8</b> 項檔案${infoOK()?"":"，基本資料還沒填完"}。`;
+  s.className=done===tot&&infoOK()?"ok":"warnbox";
+  s.innerHTML=done===tot&&infoOK()?"✔ 資料都齊了，辛苦了！需要修改可以重新上傳。":`目前完成 <b>${done}/${tot}</b> 項檔案${infoOK()?"":"，基本資料還沒填完"}。`;
 }
 function drawItems(){
   $("items").innerHTML=ITEMS.map((it,i)=>{ const n=i+1, f=ME.files[n];
     return `<div class="card" id="c${n}"><h3><span class="num">${n}</span>${it.t} <span class="badge ${f?"done":"todo"}">${f?"已上傳 "+new Date(f.at).toLocaleDateString("zh-TW"):"未上傳"}</span></h3>
-    ${n===3&&ME.cls&&!f?`<div class="ok" style="margin:4px 0 6px">📅 已幫你安排 ${clsTxt(ME.cls)} 09:00 上危害告知，請準時到洋基工務所－國際會議廳</div>`:""}
+    ${n===CLS_N&&ME.cls&&!f?`<div class="ok" style="margin:4px 0 6px">📅 已幫你安排 ${clsTxt(ME.cls)} ${PG.clsTime[new Date(ME.cls+"T00:00:00").getDay()]||""} 上危害告知，請準時到${PG.clsPlace}</div>`:""}
+    ${it.foreign&&ME.info["外國身分"]!=="是"?`<div class="hint" style="color:var(--teal-deep);font-weight:700">✔ 你是本國籍，這項不用上傳</div>`:""}
     <ul class="hint">${it.h.map(x=>"<li>"+x+"</li>").join("")}</ul>
     <div class="row">
       <input type="file" id="f${n}" accept="image/*,application/pdf" ${it.one?"":"multiple"} style="display:none" onchange="pick(${n},this.files)">
@@ -256,8 +275,8 @@ async function pick(n,files){
   const e=$("e"+n); e.textContent=""; if(!files||!files.length) return;
   if(!infoOK()){ e.textContent="請先填好並儲存上面的基本資料（檔名要用身分證字號）。"; $("f"+n).value=""; return; }
   busy(files.length>1?"合併中…":"處理中…");
-  try{ const srcs=await toSources([...files]); const one=n===1;
-    const data=encode(stack(one?[srcs[0]]:srcs,one?1200:2000),one?500*1024:14.5*1024*1024);
+  try{ const srcs=await toSources([...files]); const one=!!ITEMS[n-1].photo;
+    const data=one?photoEnc(srcs[0]):encode(stack(srcs,2000),14.5*1024*1024);
     const p=$("p"+n); p.style.display="block"; p.innerHTML=`<img src="${data}">`;
     await upload(n,data);
   }catch(err){ e.textContent=err.code?errMsg(err):(err.message||"處理失敗"); }
@@ -270,13 +289,13 @@ async function upload(n,data){
   const p=$("p"+n); p.style.display="block"; p.innerHTML=keep;
 }
 async function useIdc(){
-  const e=$("e1"); e.textContent="";
+  const e=$("e"+PHOTO_N); e.textContent="";
   if(!infoOK()){ e.textContent="請先填好並儲存上面的基本資料。"; return; }
   if(TARGET){ e.textContent="幫別人填寫時請直接上傳照片。"; return; }
   busy("讀取職員證照片…");
   try{ const r=await api({action:"idcardMine",token:CRED.token}); if(!r.photo) throw new Error("你還沒上傳職員證照片");
-    const im=await loadImg(r.photo), data=encode(stack([im],1200),500*1024);
-    const p=$("p1"); p.style.display="block"; p.innerHTML=`<img src="${data}">`; await upload(1,data);
+    const im=await loadImg(r.photo), data=photoEnc(im);
+    const p=$("p"+PHOTO_N); p.style.display="block"; p.innerHTML=`<img src="${data}">`; await upload(PHOTO_N,data);
   }catch(err){ e.textContent=err.code?errMsg(err):err.message; }
   busy("");
 }
@@ -295,7 +314,7 @@ async function saveInfo(){
   if(!/^[A-Z][0-9A-D]\d{8}$/.test(info["身分證字號"])){ err.textContent="身分證／居留證號碼格式不對（1 個英文字母＋9 個數字）。"; return; }
   const miss=INFO_KEYS.filter(([k])=>k!=="外國身分"&&!info[k]).map(([k])=>k); if(miss.length){ err.textContent="還沒填："+miss.join("、"); return; }
   busy("儲存中…");
-  try{ await api({action:"permitInfo",token:CRED.token,name:TARGET||undefined,info}); ME.info=info; $("i-id").value=info["身分證字號"]; drawSummary(); err.textContent=""; alert("已儲存，接著請上傳下面 8 項檔案。"); }
+  try{ await api({action:"permitInfo",token:CRED.token,name:TARGET||undefined,info}); ME.info=info; $("i-id").value=info["身分證字號"]; drawSummary(); err.textContent=""; alert(`已儲存，接著請上傳下面 ${needN().length} 項檔案。`); }
   catch(e){ err.textContent=errMsg(e); } busy("");
 }
 // ---------- 管理者 ----------
@@ -306,12 +325,12 @@ function drawList(){
   const st=$("a-site").value, rows=LIST.filter(r=>!st||r.site===st);
   $("tbl").innerHTML=`<tr><th></th><th>姓名</th><th>據點</th><th>危害告知</th><th>身分證</th><th>資料</th>${ITEMS.map((_,i)=>`<th>${i+1}</th>`).join("")}<th>勞保</th><th>大小</th></tr>`+
    rows.map(r=>{ const full=!r.miss.length&&!r.infoMiss.length; return `<tr><td><input type="checkbox" ${SEL.has(r.name)?"checked":""} onchange="tg('${r.name}',this.checked)"></td>
-   <td class="nm" onclick="editFor('${r.name}')">${r.name}${full?" ✔":""}</td><td>${r.site}</td><td>${r.have[3]?`<span class="y">✔</span>`:r.cls?`<b>${clsTxt(r.cls)}</b>`:`<span class="lw">未排</span>`}</td><td>${r.id||"—"}</td><td>${r.infoMiss.length?`<span class="lw">缺${r.infoMiss.length}</span>`:`<span class="y">✔</span>`}</td>
-   ${ITEMS.map((_,i)=>r.have[i+1]?`<td class="y" style="cursor:pointer" onclick="viewFile(${i+1},'${r.name}')">✔</td>`:`<td class="n">—</td>`).join("")}
+   <td class="nm" onclick="editFor('${r.name}')">${r.name}${full?" ✔":""}</td><td>${r.site}</td><td>${r.have[CLS_N]?`<span class="y">✔</span>`:r.cls?`<b>${clsTxt(r.cls)}</b>`:`<span class="lw">未排</span>`}</td><td>${r.id||"—"}</td><td>${r.infoMiss.length?`<span class="lw">缺${r.infoMiss.length}</span>`:`<span class="y">✔</span>`}</td>
+   ${ITEMS.map((it,i)=>r.have[i+1]?`<td class="y" style="cursor:pointer" onclick="viewFile(${i+1},'${r.name}')">✔</td>`:(it.foreign&&!r.foreign?`<td class="n">免</td>`:`<td class="n">—</td>`)).join("")}
    <td class="${r.labor!=null&&r.labor>30?"lw":""}">${r.labor==null?"—":r.labor+"天"}</td><td>${(r.size/1048576).toFixed(1)}M</td></tr>`; }).join("")+
    (rows.length?"":`<tr><td colspan="16" class="hint" style="padding:14px">還沒有資料</td></tr>`);
-  const by={}; LIST.filter(r=>r.cls&&!r.have[3]).forEach(r=>(by[r.cls]=by[r.cls]||[]).push(r.name));
-  $("c-sum").innerHTML=Object.keys(by).sort().map(d=>`📅 <b>${clsTxt(d)}</b>（${by[d].length} 人${by[d].length<5?"，<span class='lw'>未滿 5 人可能不開課</span>":""}）：${by[d].join("、")}`).join("<br>")||"目前沒有排課。";
+  const by={}; LIST.filter(r=>r.cls&&!r.have[CLS_N]).forEach(r=>(by[r.cls]=by[r.cls]||[]).push(r.name));
+  $("c-sum").innerHTML=Object.keys(by).sort().map(d=>`📅 <b>${clsTxt(d)}</b>（${by[d].length} 人${DATA_KEY==="south"&&by[d].length<5?"，<span class='lw'>未滿 5 人可能不開課</span>":""}）：${by[d].join("、")}`).join("<br>")||"目前沒有排課。";
   $("x-n").textContent=SEL.size;
 }
 const WK="日一二三四五六";
@@ -319,20 +338,20 @@ function clsTxt(d){ const t=new Date(d+"T00:00:00"); return `${t.getMonth()+1}/$
 async function setClass(on){
   const err=$("c-err"); err.textContent=""; if(!SEL.size){ err.textContent="請先在上面的表格勾選人員。"; return; }
   const d=on?$("c-date").value:""; if(on&&!d){ err.textContent="請選上課日期。"; return; }
-  if(on){ const w=new Date(d+"T00:00:00").getDay(); if(w===0||w===4||w===6){ err.textContent="危害告知只有週一、二、三、五上課，請重新選日期。"; return; }
+  if(on){ const w=new Date(d+"T00:00:00").getDay(); if(!PG.clsDays.includes(w)){ err.textContent="這天沒有危害告知課，請看上面的課表重新選日期。"; return; }
     const left=(new Date(d+"T00:00:00")-new Date(new Date().toDateString()))/86400000; if(left<2&&!confirm("距離上課不到 2 天，可能已經來不及報名，確定要排嗎？")) return; }
   busy("儲存中…");
   try{ await api({action:"permitClass",token:CRED.token,names:[...SEL],date:d}); SEL.clear(); await loadList(); }catch(e){ busy(""); err.textContent=errMsg(e); }
 }
 function tg(n,on){ on?SEL.add(n):SEL.delete(n); $("x-n").textContent=SEL.size; }
 function selAll(on){ const st=$("a-site").value; if(!on) SEL.clear(); else LIST.filter(r=>(!st||r.site===st)&&!r.miss.length&&!r.infoMiss.length).forEach(r=>SEL.add(r.name)); drawList(); }
-function selNoClass(){ const st=$("a-site").value; LIST.filter(r=>(!st||r.site===st)&&!r.cls&&!r.have[3]).forEach(r=>SEL.add(r.name)); drawList(); }
+function selNoClass(){ const st=$("a-site").value; LIST.filter(r=>(!st||r.site===st)&&!r.cls&&!r.have[CLS_N]).forEach(r=>SEL.add(r.name)); drawList(); }
 function editFor(n){ showTab("me"); loadMe(n); window.scrollTo({top:0}); }
 async function doExport(){
   const err=$("x-err"); err.textContent=""; if(!SEL.size){ err.textContent="請先在上面勾選要送件的人。"; return; }
   busy("整理資料夾並寄信中，人多時約 1～2 分鐘…");
   try{ const r=await api({action:"permitExport",token:CRED.token,names:[...SEL],date:$("x-date").value,type:$("x-type").value,main:$("x-main").value,sub:$("x-sub").value});
-    $("x-out").innerHTML=`<div class="ok">✔ 已建好，${r.to?"並寄到 "+r.to:"（找不到你的 Email，沒有寄信）"}<br><a href="${r.folder}" target="_blank">開啟送件資料夾</a>　<a href="${r.sheet}" target="_blank">開啟製證名單</a></div>`+
+    $("x-out").innerHTML=`<div class="ok">✔ 已建好，${r.to?"並寄到 "+r.to:"（找不到你的 Email，沒有寄信）"}<br><a href="${r.folder}" target="_blank">開啟送件資料夾</a>　<a href="${r.sheet}" target="_blank">開啟製證名單</a>${(r.zips||[]).map((z,i)=>`　<a href="${z}" target="_blank">壓縮檔${r.zips.length>1?i+1:""}</a>`).join("")}</div>`+
       `<div class="hint">寄件分批（每封 15MB 以內）：<br>${r.batches.map((b,i)=>`第 ${i+1} 封（${(b.size/1048576).toFixed(1)}MB）：${b.names.join("、")}`).join("<br>")}</div>`+
       (r.warn.length?`<div class="warnbox" style="margin-top:8px">⚠ 請先確認：<br>${r.warn.join("<br>")}</div>`:"");
   }catch(e){ err.textContent=errMsg(e); } busy("");
@@ -422,6 +441,14 @@ async function makeSigned(){
     closeSign(); const p=$("p"+n); p.style.display="block"; p.innerHTML=`<img src="${data}">`;
     await upload(n,data); busy(""); $("p"+n).scrollIntoView({block:"center"});
   }catch(e){ busy(""); err.textContent=e.code?errMsg(e):(e.message||"產生失敗"); $("sg").style.display="block"; }
+}
+$("cl").textContent=PG.client; $("c-note").textContent=PG.clsNote; $("x-note").innerHTML=PG.exportNote;
+if(DATA_KEY!=="south") document.querySelectorAll(".south-only").forEach(x=>x.style.display="none");
+document.title="進場辦證資料（"+PG.client+"）｜怡安救護站";
+function photoEnc(src){ // 大頭照：最小 400×500、最大 1000×1500
+  let w=src.width,h=src.height,k=Math.min(1,1000/w,1500/h); if(w*k<400||h*k<500) k=Math.max(400/w,500/h);
+  const c=document.createElement("canvas"); c.width=Math.round(w*k); c.height=Math.round(h*k); const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(src,0,0,c.width,c.height);
+  let q=0.92,d=c.toDataURL("image/jpeg",q); while(bytesOf(d)>PG.photoMax&&q>0.4){ q-=0.08; d=c.toDataURL("image/jpeg",q); } return d;
 }
 $("lg-pass").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
 route();
