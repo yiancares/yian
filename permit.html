@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>進場辦證資料｜怡安救護站</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--coral:#E07A82;--coral-deep:#C75F68;--teal:#34BCB4;--teal-deep:#1F9E97;--ink:#2C3340;--slate:#5B6472;--muted:#9AA3B2;--bg:#F3F5F8;--line:#E5E9EF;--amber:#B7791F;}
+*{box-sizing:border-box;} body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;}
+button,input,select{font-family:inherit;font-size:1rem;}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;} .hd{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;}
+.back{color:var(--slate);text-decoration:none;font-size:.9rem;} .title{font-family:"Noto Serif TC";font-weight:900;font-size:1.2rem;} .who{margin-left:auto;color:var(--teal-deep);font-weight:700;font-size:.88rem;}
+main{max-width:760px;margin:0 auto;padding:16px 14px 70px;}
+.card{background:#fff;border-radius:16px;box-shadow:0 8px 24px rgba(44,51,64,.06);padding:16px 18px;margin-bottom:12px;}
+.card h3{margin:0 0 8px;font-size:1.02rem;display:flex;align-items:center;gap:8px;}
+.f{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;background:#fff;}
+.f:focus{outline:none;border-color:var(--teal);}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;} .grid .full{grid-column:1/-1;}
+label.l{display:block;font-size:.82rem;color:var(--slate);margin-bottom:2px;}
+.btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 14px;font-weight:700;cursor:pointer;color:var(--ink);}
+.btn.primary{background:linear-gradient(135deg,var(--teal),var(--teal-deep));color:#fff;border:0;}
+.btn.wide{width:100%;font-size:1.05rem;padding:13px;}
+.btn.sm{padding:6px 10px;font-size:.88rem;}
+.btn:disabled{opacity:.55;}
+.hint{font-size:.84rem;color:var(--slate);} .err{color:var(--coral-deep);font-size:.88rem;min-height:20px;}
+.ok{background:#EEF9F8;border:1px solid #BFE6E2;color:var(--teal-deep);border-radius:12px;padding:12px;font-weight:700;margin-bottom:12px;}
+.warnbox{background:#FFF8EB;border:1px solid #F3D9A4;color:#8A5A12;border-radius:12px;padding:10px 12px;font-size:.88rem;margin-bottom:12px;}
+.badge{font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 9px;}
+.badge.done{background:#E3F6F4;color:var(--teal-deep);} .badge.todo{background:#FDECEE;color:var(--coral-deep);}
+.num{background:var(--coral);color:#fff;border-radius:8px;padding:0 7px;font-size:.85rem;}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;}
+.prev{margin-top:8px;max-height:260px;overflow:auto;border:1px dashed var(--line);border-radius:10px;display:none;}
+.prev img{width:100%;display:block;}
+ul{padding-left:20px;margin:4px 0;} li{margin:1px 0;}
+.tabs{display:flex;gap:8px;margin-bottom:12px;} .tab{flex:1;} .tab.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+table{width:100%;border-collapse:collapse;font-size:.85rem;} th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center;white-space:nowrap;}
+th{background:#F6F7F9;font-weight:700;} td.nm{text-align:left;font-weight:700;color:var(--teal-deep);cursor:pointer;}
+.tw{overflow-x:auto;} .y{color:var(--teal-deep);font-weight:900;} .n{color:#D6DAE1;} .lw{color:var(--amber);font-weight:700;}
+#modal{position:fixed;inset:0;background:rgba(20,24,32,.7);display:none;z-index:20;padding:20px;overflow:auto;} #modal img{max-width:100%;display:block;margin:0 auto;background:#fff;}
+#modal .x{position:fixed;top:12px;right:14px;background:#fff;border-radius:50%;width:38px;height:38px;border:0;font-size:1.2rem;}
+#busy{position:fixed;inset:0;background:rgba(255,255,255,.7);display:none;z-index:30;align-items:center;justify-content:center;font-weight:700;color:var(--teal-deep);}
+</style>
+</head>
+<body>
+<header><div class="hd"><a class="back" href="./">‹ 班表首頁</a><span class="title">進場辦證資料</span><span class="who" id="who"></span></div></header>
+<main>
+  <div id="login-view" class="card" style="display:none">
+    <h3>請先登入</h3>
+    <div class="hint" style="margin-bottom:10px">使用打卡的同一組帳號（姓名＋密碼）</div>
+    <input class="f" id="lg-user" placeholder="姓名" autocomplete="username">
+    <input class="f" id="lg-pass" type="password" placeholder="密碼" autocomplete="current-password">
+    <div id="pin-step" style="display:none"><div class="hint">第一次登入，請設定自己的密碼（4～8 位數字）</div>
+      <input class="f" id="pin1" type="password" inputmode="numeric" placeholder="新密碼"><input class="f" id="pin2" type="password" inputmode="numeric" placeholder="再輸入一次"></div>
+    <div class="err" id="lg-err"></div>
+    <button class="btn primary wide" id="lg-btn" onclick="doLogin()">登入</button>
+  </div>
+
+  <div id="app-view" style="display:none">
+    <div class="tabs" id="tabs" style="display:none">
+      <button class="btn tab on" id="t-me" onclick="showTab('me')">填寫資料</button>
+      <button class="btn tab" id="t-adm" onclick="showTab('adm')">辦證進度（管理者）</button>
+    </div>
+
+    <div id="me-view">
+      <div id="editing" class="warnbox" style="display:none"></div>
+      <div id="summary" class="ok" style="display:none"></div>
+      <div class="card">
+        <h3>基本資料 <span class="badge" id="b-info"></span></h3>
+        <div class="hint" style="margin-bottom:8px">辦證規定要用身分證字號命名檔案，請先填好這裡再上傳檔案。資料只存在公司雲端，不會公開。</div>
+        <div class="grid">
+          <div><label class="l">身分證／居留證號碼 *</label><input class="f" id="i-id" autocapitalize="characters" autocomplete="off" placeholder="A123456789"></div>
+          <div><label class="l">外國身分</label><select class="f" id="i-fr"><option>否</option><option>是</option></select></div>
+          <div><label class="l">生日 *</label><input class="f" id="i-bd" placeholder="例：1990/05/20" inputmode="numeric"></div>
+          <div><label class="l">血型 *</label><select class="f" id="i-bt"><option value="">請選擇</option><option>O</option><option>A</option><option>B</option><option>AB</option></select></div>
+          <div><label class="l">性別 *</label><select class="f" id="i-sx"><option value="">請選擇</option><option>男</option><option>女</option></select></div>
+          <div><label class="l">手機 *</label><input class="f" id="i-tel" inputmode="tel" placeholder="0912345678"></div>
+          <div><label class="l">緊急聯絡人 *</label><input class="f" id="i-ec" placeholder="姓名"></div>
+          <div><label class="l">緊急聯絡人電話 *</label><input class="f" id="i-et" inputmode="tel"></div>
+          <div class="full"><label class="l">戶籍地址 *</label><input class="f" id="i-ad" placeholder="跟身分證背面一樣"></div>
+        </div>
+        <div class="err" id="info-err"></div>
+        <button class="btn primary wide" onclick="saveInfo()">儲存基本資料</button>
+      </div>
+      <div id="items"></div>
+    </div>
+
+    <div id="adm-view" style="display:none">
+      <div class="card">
+        <h3>辦證進度</h3>
+        <div class="row" style="margin-bottom:8px">
+          <select class="f" id="a-site" style="width:auto;margin:0" onchange="drawList()"><option value="">全部據點</option></select>
+          <button class="btn sm" onclick="selAll(true)">全選齊全的</button><button class="btn sm" onclick="selAll(false)">全部取消</button>
+          <button class="btn sm" onclick="loadList()">重新整理</button>
+        </div>
+        <div class="tw"><table id="tbl"></table></div>
+        <div class="hint" style="margin-top:6px">點姓名可以幫他補資料或查看檔案。勞保欄顯示上傳後過了幾天（超過 30 天會變橘色）。</div>
+      </div>
+      <div class="card">
+        <h3>產生送件資料夾</h3>
+        <div class="grid">
+          <div><label class="l">送件日期（西元）</label><input class="f" id="x-date" inputmode="numeric"></div>
+          <div><label class="l">類別</label><select class="f" id="x-type"><option>新辦證</option><option>轉包</option><option>開卡</option></select></div>
+          <div><label class="l">主承商</label><input class="f" id="x-main" value="洋基"></div>
+          <div><label class="l">次承商</label><input class="f" id="x-sub" value="怡安"></div>
+        </div>
+        <div class="hint">會照洋基格式建好資料夾（每人 8 個 JPG＋製證名單），並<b>寄到你自己的信箱</b>，不會直接寄給洋基。</div>
+        <div class="err" id="x-err"></div>
+        <button class="btn primary wide" onclick="doExport()">產生並寄給我（已勾選 <span id="x-n">0</span> 人）</button>
+        <div id="x-out" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div id="modal" onclick="if(event.target===this)closeM()"><button class="x" onclick="closeM()">✕</button><div id="m-body"></div></div>
+<div id="busy"><span id="busy-t">處理中…</span></div>
+<script>
+const GAS_URL="https://script.google.com/macros/s/AKfycbyGv6f0CgUNkSf5aVNWtf5s4xnmwNRdAHVVM57L4TKc6JQ7i8ImVsFclrE-T0Vv5Ei7/exec";
+const DATA_KEY=/\/yiansouth(\/|$)/.test(location.pathname)?"south":"central";
+const $=id=>document.getElementById(id);
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const ITEMS=[
+ {t:"大頭照",h:["一律<b>白底</b>、五官清晰、肩膀以上","系統會自動壓到 512KB 以內"],one:true,idc:true},
+ {t:"身分證",h:["<b>正面、反面各拍一張</b>一起選，系統會自動上下合併成一個檔案","外籍同仁請上傳居留證正反面"]},
+ {t:"危害告知",h:["簽好名的危害告知單，拍清楚或掃描"]},
+ {t:"勞保",h:["請提供<b>一個月內</b>的勞保投保證明（勞保局 e 化服務或 APP 截圖都可以）"]},
+ {t:"體檢表",h:["需<b>勞工局認可醫院</b>的體檢報告","超過 2 頁請一起選，系統會自動上下合併成一個檔案"]},
+ {t:"營造六小時",h:["營造業一般安全衛生教育訓練 6 小時結業證明"]},
+ {t:"人員安全紀律承諾書",h:["先下載空白表，印出來簽名後拍照或掃描（要正本掃描）"],tpl:7},
+ {t:"人員健康自主評估表",h:["先下載空白表，填好簽名後拍照或掃描（要正本掃描）","超過 2 頁請一起選，系統會自動上下合併成一個檔案"],tpl:8},
+];
+const INFO_KEYS=[["身分證字號","i-id"],["外國身分","i-fr"],["生日","i-bd"],["血型","i-bt"],["性別","i-sx"],["電話","i-tel"],["緊急聯絡人","i-ec"],["緊急聯絡人電話","i-et"],["戶籍地址","i-ad"]];
+let CRED=null, pendingPin=null, ME=null, TARGET="", LIST=[], SEL=new Set();
+async function api(body){ const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}); const j=await r.json(); if(!j.ok){ const e=new Error(j.error||"error"); e.code=j.error; throw e; } return j; }
+const credKey=()=>"yian_admin_"+DATA_KEY;
+function loadCred(){ try{ CRED=JSON.parse(localStorage.getItem(credKey())||"null"); }catch(e){ CRED=null; } }
+function storeCred(c){ CRED=c; try{ c?localStorage.setItem(credKey(),JSON.stringify(c)):localStorage.removeItem(credKey()); }catch(e){} }
+function busy(t){ $("busy").style.display=t?"flex":"none"; if(t) $("busy-t").textContent=t; }
+function errMsg(e){ return e.code==="auth"?"登入已過期，請重新整理後登入。":(e.code&&e.code!=="error"?e.code:"連不上雲端，請確認網路後再試一次。"); }
+async function doLogin(){
+  const err=$("lg-err"), btn=$("lg-btn"); err.textContent="";
+  if(pendingPin){ const p1=$("pin1").value.trim(),p2=$("pin2").value.trim();
+    if(!/^\d{4,8}$/.test(p1)){ err.textContent="密碼請設 4～8 位數字。"; return; } if(p1!==p2){ err.textContent="兩次輸入的密碼不一樣。"; return; }
+    btn.disabled=true; try{ finish(await api({action:"setPin",user:pendingPin.user,code:pendingPin.code,pin:p1})); }catch(e){ err.textContent=e.code||"設定失敗"; } btn.disabled=false; return; }
+  const user=$("lg-user").value.trim(), pass=$("lg-pass").value.trim(); if(!user||!pass){ err.textContent="請輸入姓名與密碼。"; return; }
+  btn.disabled=true;
+  try{ const r=await api({action:"login",user,pass});
+    if(r.needPin){ pendingPin={user:r.name,code:pass}; $("pin-step").style.display=""; btn.textContent="設定密碼並登入"; }
+    else if(!r.token) err.textContent="請改用「人員帳號」裡的姓名登入。"; else finish(r);
+  }catch(e){ err.textContent=e.code&&e.code!=="error"?e.code:"連不上雲端，請稍後再試。"; } btn.disabled=false;
+}
+function finish(r){ storeCred({name:r.name,role:r.role,site:r.site||"",token:r.token,user:"",pass:""}); pendingPin=null; route(); }
+async function route(){
+  loadCred(); const ok=CRED&&CRED.token;
+  $("login-view").style.display=ok?"none":""; $("app-view").style.display=ok?"":"none"; $("who").textContent=ok?CRED.name:"";
+  if(!ok) return;
+  $("tabs").style.display=CRED.role==="管理者"?"":"none";
+  const d=new Date(); $("x-date").value=d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  await loadMe("");
+}
+function showTab(t){ $("t-me").classList.toggle("on",t==="me"); $("t-adm").classList.toggle("on",t==="adm");
+  $("me-view").style.display=t==="me"?"":"none"; $("adm-view").style.display=t==="adm"?"":"none"; if(t==="adm") loadList(); }
+async function loadMe(name){
+  TARGET=name||""; busy("讀取中…");
+  try{ ME=await api({action:"permitMine",token:CRED.token,name:TARGET||undefined}); }
+  catch(e){ busy(""); if(e.code==="auth"){ storeCred(null); route(); } else alert(errMsg(e)); return; }
+  busy("");
+  const ed=$("editing"); if(TARGET){ ed.style.display=""; ed.innerHTML=`正在幫 <b>${TARGET}</b> 填寫資料　<button class="btn sm" onclick="loadMe('')">回到我自己的</button>`; } else ed.style.display="none";
+  INFO_KEYS.forEach(([k,id])=>{ $(id).value=ME.info[k]||($(id).tagName==="SELECT"&&k==="外國身分"?"否":""); });
+  drawItems(); drawSummary();
+}
+function infoOK(){ return ME && /^[A-Z][0-9A-D]\d{8}$/.test(ME.info["身分證字號"]||"") && INFO_KEYS.every(([k])=>k==="外國身分"||ME.info[k]); }
+function drawSummary(){
+  const done=ITEMS.filter((_,i)=>ME.files[i+1]).length, s=$("summary"); s.style.display="";
+  const b=$("b-info"); b.className="badge "+(infoOK()?"done":"todo"); b.textContent=infoOK()?"已完成":"未完成";
+  s.className=done===8&&infoOK()?"ok":"warnbox";
+  s.innerHTML=done===8&&infoOK()?"✔ 資料都齊了，辛苦了！需要修改可以重新上傳。":`目前完成 <b>${done}/8</b> 項檔案${infoOK()?"":"，基本資料還沒填完"}。`;
+}
+function drawItems(){
+  $("items").innerHTML=ITEMS.map((it,i)=>{ const n=i+1, f=ME.files[n];
+    return `<div class="card" id="c${n}"><h3><span class="num">${n}</span>${it.t} <span class="badge ${f?"done":"todo"}">${f?"已上傳 "+new Date(f.at).toLocaleDateString("zh-TW"):"未上傳"}</span></h3>
+    <ul class="hint">${it.h.map(x=>"<li>"+x+"</li>").join("")}</ul>
+    <div class="row">
+      <input type="file" id="f${n}" accept="image/*,application/pdf" ${it.one?"":"multiple"} style="display:none" onchange="pick(${n},this.files)">
+      <button class="btn primary" onclick="$('f${n}').click()">${f?"重新上傳":"選擇檔案／拍照"}</button>
+      ${it.idc?`<button class="btn" onclick="useIdc()">用職員證那張照片</button>`:""}
+      ${it.tpl?`<button class="btn" onclick="tpl(${n})">下載空白表</button>`:""}
+      ${f?`<button class="btn" onclick="viewFile(${n})">查看</button>`:""}
+    </div>
+    <div class="err" id="e${n}"></div><div class="prev" id="p${n}"></div></div>`; }).join("");
+}
+// ---------- 圖片處理 ----------
+function loadImg(src){ return new Promise((ok,no)=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>no(new Error("這個檔案打不開，請改用 JPG 照片或 PDF")); im.src=src; }); }
+async function toSources(files){
+  const out=[];
+  for(const f of files){
+    if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){
+      if(!window.pdfjsLib) throw new Error("PDF 讀取元件載入失敗，請改上傳照片");
+      const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+      for(let p=1;p<=pdf.numPages;p++){ const pg=await pdf.getPage(p), vp0=pg.getViewport({scale:1}), sc=Math.min(3,1800/vp0.width), vp=pg.getViewport({scale:sc});
+        const c=document.createElement("canvas"); c.width=Math.round(vp.width); c.height=Math.round(vp.height); const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height);
+        await pg.render({canvasContext:x,viewport:vp}).promise; out.push(c); }
+    } else { const u=URL.createObjectURL(f); out.push(await loadImg(u)); URL.revokeObjectURL(u); }
+  }
+  return out;
+}
+function stack(srcs,maxW){
+  const ratio=srcs.reduce((t,s)=>t+s.height/s.width,0);
+  const W=Math.max(400,Math.floor(Math.min(maxW,Math.max(...srcs.map(s=>s.width)),Math.sqrt(15e6/ratio))));
+  const hs=srcs.map(s=>Math.round(W*s.height/s.width)), c=document.createElement("canvas"); c.width=W; c.height=hs.reduce((a,b)=>a+b,0);
+  const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); let y=0;
+  srcs.forEach((s,i)=>{ x.drawImage(s,0,y,W,hs[i]); y+=hs[i]; }); return c;
+}
+const bytesOf=d=>Math.round((d.length-d.indexOf(",")-1)*3/4);
+function encode(c,limit){
+  let q=0.9, d=c.toDataURL("image/jpeg",q);
+  while(bytesOf(d)>limit && q>0.4){ q-=0.1; d=c.toDataURL("image/jpeg",q); }
+  while(bytesOf(d)>limit && c.width>300){ const k=0.8, n=document.createElement("canvas"); n.width=Math.round(c.width*k); n.height=Math.round(c.height*k);
+    const x=n.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,n.width,n.height); x.drawImage(c,0,0,n.width,n.height); c=n; d=c.toDataURL("image/jpeg",0.8); }
+  return d;
+}
+async function pick(n,files){
+  const e=$("e"+n); e.textContent=""; if(!files||!files.length) return;
+  if(!infoOK()){ e.textContent="請先填好並儲存上面的基本資料（檔名要用身分證字號）。"; $("f"+n).value=""; return; }
+  busy(files.length>1?"合併中…":"處理中…");
+  try{ const srcs=await toSources([...files]); const one=n===1;
+    const data=encode(stack(one?[srcs[0]]:srcs,one?1200:2000),one?500*1024:14.5*1024*1024);
+    const p=$("p"+n); p.style.display="block"; p.innerHTML=`<img src="${data}">`;
+    await upload(n,data);
+  }catch(err){ e.textContent=err.code?errMsg(err):(err.message||"處理失敗"); }
+  busy(""); $("f"+n).value="";
+}
+async function upload(n,data){
+  busy("上傳中…");
+  await api({action:"permitUpload",token:CRED.token,name:TARGET||undefined,n,data});
+  ME.files[n]={at:Date.now(),size:bytesOf(data)}; const keep=$("p"+n).innerHTML; drawItems(); drawSummary();
+  const p=$("p"+n); p.style.display="block"; p.innerHTML=keep;
+}
+async function useIdc(){
+  const e=$("e1"); e.textContent="";
+  if(!infoOK()){ e.textContent="請先填好並儲存上面的基本資料。"; return; }
+  if(TARGET){ e.textContent="幫別人填寫時請直接上傳照片。"; return; }
+  busy("讀取職員證照片…");
+  try{ const r=await api({action:"idcardMine",token:CRED.token}); if(!r.photo) throw new Error("你還沒上傳職員證照片");
+    const im=await loadImg(r.photo), data=encode(stack([im],1200),500*1024);
+    const p=$("p1"); p.style.display="block"; p.innerHTML=`<img src="${data}">`; await upload(1,data);
+  }catch(err){ e.textContent=err.code?errMsg(err):err.message; }
+  busy("");
+}
+async function tpl(n){ busy("下載中…");
+  try{ const r=await api({action:"permitTemplate",token:CRED.token,n}); const blob=await (await fetch(r.data)).blob(), u=URL.createObjectURL(blob);
+    const a=document.createElement("a"); a.href=u; a.download=r.fileName; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); }
+  catch(e){ $("e"+n).textContent=errMsg(e); } busy(""); }
+async function viewFile(n,name){ busy("讀取中…");
+  try{ const r=await api({action:"permitFile",token:CRED.token,name:name||TARGET||undefined,n}); $("m-body").innerHTML=`<img src="${r.data}">`; $("modal").style.display="block"; }
+  catch(e){ alert(errMsg(e)); } busy(""); }
+function closeM(){ $("modal").style.display="none"; $("m-body").innerHTML=""; }
+async function saveInfo(){
+  const err=$("info-err"); err.textContent=""; const info={};
+  INFO_KEYS.forEach(([k,id])=>info[k]=$(id).value.trim());
+  info["身分證字號"]=info["身分證字號"].toUpperCase();
+  if(!/^[A-Z][0-9A-D]\d{8}$/.test(info["身分證字號"])){ err.textContent="身分證／居留證號碼格式不對（1 個英文字母＋9 個數字）。"; return; }
+  const miss=INFO_KEYS.filter(([k])=>k!=="外國身分"&&!info[k]).map(([k])=>k); if(miss.length){ err.textContent="還沒填："+miss.join("、"); return; }
+  busy("儲存中…");
+  try{ await api({action:"permitInfo",token:CRED.token,name:TARGET||undefined,info}); ME.info=info; $("i-id").value=info["身分證字號"]; drawSummary(); err.textContent=""; alert("已儲存，接著請上傳下面 8 項檔案。"); }
+  catch(e){ err.textContent=errMsg(e); } busy("");
+}
+// ---------- 管理者 ----------
+async function loadList(){ busy("讀取中…");
+  try{ LIST=(await api({action:"permitList",token:CRED.token})).rows; }catch(e){ busy(""); alert(errMsg(e)); return; } busy("");
+  const sites=[...new Set(LIST.map(r=>r.site))], s=$("a-site"), v=s.value; s.innerHTML=`<option value="">全部據點</option>`+sites.map(x=>`<option>${x}</option>`).join(""); s.value=v; drawList(); }
+function drawList(){
+  const st=$("a-site").value, rows=LIST.filter(r=>!st||r.site===st);
+  $("tbl").innerHTML=`<tr><th></th><th>姓名</th><th>據點</th><th>身分證</th><th>資料</th>${ITEMS.map((_,i)=>`<th>${i+1}</th>`).join("")}<th>勞保</th><th>大小</th></tr>`+
+   rows.map(r=>{ const full=!r.miss.length&&!r.infoMiss.length; return `<tr><td><input type="checkbox" ${SEL.has(r.name)?"checked":""} onchange="tg('${r.name}',this.checked)"></td>
+   <td class="nm" onclick="editFor('${r.name}')">${r.name}${full?" ✔":""}</td><td>${r.site}</td><td>${r.id||"—"}</td><td>${r.infoMiss.length?`<span class="lw">缺${r.infoMiss.length}</span>`:`<span class="y">✔</span>`}</td>
+   ${ITEMS.map((_,i)=>r.have[i+1]?`<td class="y" style="cursor:pointer" onclick="viewFile(${i+1},'${r.name}')">✔</td>`:`<td class="n">—</td>`).join("")}
+   <td class="${r.labor!=null&&r.labor>30?"lw":""}">${r.labor==null?"—":r.labor+"天"}</td><td>${(r.size/1048576).toFixed(1)}M</td></tr>`; }).join("")+
+   (rows.length?"":`<tr><td colspan="15" class="hint" style="padding:14px">還沒有人上傳</td></tr>`);
+  $("x-n").textContent=SEL.size;
+}
+function tg(n,on){ on?SEL.add(n):SEL.delete(n); $("x-n").textContent=SEL.size; }
+function selAll(on){ const st=$("a-site").value; if(!on) SEL.clear(); else LIST.filter(r=>(!st||r.site===st)&&!r.miss.length&&!r.infoMiss.length).forEach(r=>SEL.add(r.name)); drawList(); }
+function editFor(n){ showTab("me"); loadMe(n); window.scrollTo({top:0}); }
+async function doExport(){
+  const err=$("x-err"); err.textContent=""; if(!SEL.size){ err.textContent="請先在上面勾選要送件的人。"; return; }
+  busy("整理資料夾並寄信中，人多時約 1～2 分鐘…");
+  try{ const r=await api({action:"permitExport",token:CRED.token,names:[...SEL],date:$("x-date").value,type:$("x-type").value,main:$("x-main").value,sub:$("x-sub").value});
+    $("x-out").innerHTML=`<div class="ok">✔ 已建好，${r.to?"並寄到 "+r.to:"（找不到你的 Email，沒有寄信）"}<br><a href="${r.folder}" target="_blank">開啟送件資料夾</a>　<a href="${r.sheet}" target="_blank">開啟製證名單</a></div>`+
+      `<div class="hint">寄件分批（每封 15MB 以內）：<br>${r.batches.map((b,i)=>`第 ${i+1} 封（${(b.size/1048576).toFixed(1)}MB）：${b.names.join("、")}`).join("<br>")}</div>`+
+      (r.warn.length?`<div class="warnbox" style="margin-top:8px">⚠ 請先確認：<br>${r.warn.join("<br>")}</div>`:"");
+  }catch(e){ err.textContent=errMsg(e); } busy("");
+}
+$("lg-pass").addEventListener("keydown",e=>{ if(e.key==="Enter") doLogin(); });
+route();
+</script>
+</body>
+</html>
