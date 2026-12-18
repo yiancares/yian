@@ -928,7 +928,7 @@ body.editing .edit-banner{display:flex;}
 .ab-btn:hover{transform:translateY(-1px);}
 .ab-panel{position:relative;z-index:1;max-height:0;overflow:hidden;opacity:0;
   transition:max-height .32s ease,opacity .28s ease,margin-top .32s ease;}
-.ab-panel.open{max-height:1400px;opacity:1;margin-top:14px;}
+.ab-panel.open{max-height:8000px;opacity:1;margin-top:14px;}
 .ab-textarea,.ab-readbox{width:100%;background:#fff;color:#111;font-weight:700;border:none;
   border-radius:12px;padding:14px 16px;font-family:inherit;font-size:1rem;line-height:1.8;
   box-shadow:0 6px 16px rgba(0,0,0,.18);}
@@ -936,6 +936,15 @@ body.editing .edit-banner{display:flex;}
 .ab-textarea:focus{outline:2px solid #fff;outline-offset:1px;}
 .ab-readbox{white-space:pre-wrap;word-break:break-word;min-height:46px;}
 .ab-readbox.empty{color:#666;font-weight:600;}
+.ann-edit-item{background:rgba(255,255,255,.16);border-radius:14px;padding:12px;margin-bottom:12px;}
+.ann-edit-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.ann-no{flex:none;font-weight:900;color:#fff;font-size:.9rem;}
+.ann-title-in{flex:1;min-width:0;border:none;border-radius:10px;padding:9px 12px;font-family:inherit;font-size:.95rem;font-weight:700;}
+.ann-del{flex:none;background:#fff;color:var(--coral-deep);border:none;border-radius:10px;padding:8px 12px;font-weight:900;cursor:pointer;}
+.ann-add{background:#fff;color:var(--coral-deep);border:none;border-radius:12px;padding:11px 16px;font-weight:900;font-size:.95rem;cursor:pointer;margin-top:4px;}
+.ann-read-title{font-weight:900;color:var(--coral-deep);margin-bottom:4px;}
+.ann-pop-item+.ann-pop-item{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);}
+.ann-pop-no{font-weight:900;color:var(--coral-deep);margin-bottom:2px;}
 .ab-edit-hint{font-size:.8rem;color:rgba(255,255,255,.92);font-weight:700;margin-top:8px;}
 .sb-head{display:flex;align-items:center;gap:16px;position:relative;z-index:1;}
 .sb-icon{flex:none;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;
@@ -1647,6 +1656,11 @@ function normalizeState(){
   ensureExtraSections();
   STATE.announcement = STATE.announcement || {title:"公告事項", body:"", popup:true};
   if(STATE.announcement.popup===undefined) STATE.announcement.popup=true;
+  if(!Array.isArray(STATE.announcement.items)){
+    const a0=STATE.announcement;
+    STATE.announcement.items=[{title:"", body:a0.body||"", popup:a0.popup!==false}];
+  }
+  if(!STATE.announcement.items.length) STATE.announcement.items.push({title:"",body:"",popup:true});
   STATE.sheetEmbed = STATE.sheetEmbed || {title:"最新班表", url:""};
   STATE.sheetEmbed.shots = STATE.sheetEmbed.shots || [];
   if(!STATE.sheetEmbed.title || STATE.sheetEmbed.title.indexOf("Google")>=0 || STATE.sheetEmbed.title.indexOf("試算表")>=0) STATE.sheetEmbed.title="最新班表";
@@ -1746,41 +1760,85 @@ function noteColor(t){ if(/注意|須知|警示|警告|停車/.test(t)) return "
 
 /* ---------- Google 線上簽到橫幅(常駐顯眼處) ---------- */
 let announceOpen=false;
+function annItems(){
+  const a=STATE.announcement=STATE.announcement||{title:"公告事項",body:"",popup:true};
+  if(!Array.isArray(a.items)) a.items=[{title:"",body:a.body||"",popup:a.popup!==false}];
+  return a.items;
+}
+function annSync(){   // 舊欄位保持同步(相容舊版)
+  const a=STATE.announcement, its=annItems();
+  a.body=its.filter(x=>(x.body||"").trim()).map(x=>(x.title?x.title+"\n":"")+x.body.trim()).join("\n\n");
+  a.popup=its.some(x=>x.popup!==false);
+}
+function annPopupHTML(list){
+  return list.map((x,k)=>`<div class="ann-pop-item">${list.length>1?`<div class="ann-pop-no">${k+1}. ${esc(x.title||"公告")}</div>`:(x.title?`<div class="ann-pop-no">${esc(x.title)}</div>`:"")}<div>${esc((x.body||"").trim())}</div></div>`).join("");
+}
 function renderAnnouncement(){
   const a=STATE.announcement||{};
+  const its=annItems();
+  const filled=its.filter(x=>(x.body||"").trim());
   if(editMode) announceOpen=true;
   const wrap=document.createElement("div"); wrap.className="announce-banner";
   const head=document.createElement("div"); head.className="ab-head";
   head.innerHTML=`<div class="ab-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></div>`
-    + `<div class="ab-title">${esc(a.title||"\u516C\u544A\u4E8B\u9805")} <span class="ab-emoji">\u26A0\uFE0F</span></div>`;
+    + `<div class="ab-title">${esc(a.title||"公告事項")}${filled.length>1?`(${filled.length} 則)`:""} <span class="ab-emoji">\u26A0\uFE0F</span></div>`;
   const panel=document.createElement("div"); panel.className="ab-panel"+(announceOpen?" open":"");
   const btn=document.createElement("button"); btn.type="button"; btn.className="ab-btn";
-  btn.textContent = announceOpen ? "\u6536\u5408\u516C\u544A \u25B4" : "\u5C55\u958B\u516C\u544A \u25BE";
+  btn.textContent = announceOpen ? "收合公告 ▴" : "展開公告 ▾";
   btn.onclick=()=>{ announceOpen=!announceOpen; panel.classList.toggle("open",announceOpen);
-    btn.textContent = announceOpen ? "\u6536\u5408\u516C\u544A \u25B4" : "\u5C55\u958B\u516C\u544A \u25BE"; };
+    btn.textContent = announceOpen ? "收合公告 ▴" : "展開公告 ▾"; };
   head.appendChild(btn); wrap.appendChild(head);
   if(editMode){
-    const ta=document.createElement("textarea"); ta.className="ab-textarea"; ta.value=a.body||"";
-    ta.placeholder="\u8F38\u5165\u516C\u544A\u5167\u5BB9\uFF08\u53EF\u63DB\u884C\uFF09";
-    ta.oninput=e=>{ STATE.announcement=STATE.announcement||{title:"\u516C\u544A\u4E8B\u9805",body:""}; STATE.announcement.body=e.target.value; };
-    const hint=document.createElement("div"); hint.className="ab-edit-hint"; hint.textContent="\u4FEE\u6539\u5F8C\u8ACB\u6309\u53F3\u4E0A\u300C\u5132\u5B58\u5230\u96F2\u7AEF\u300D";
-    const lab=document.createElement("label"); lab.className="ab-popset";
-    const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=(a.popup!==false);
-    cb.onchange=e=>{ STATE.announcement=STATE.announcement||{title:"\u516C\u544A\u4E8B\u9805",body:""}; STATE.announcement.popup=e.target.checked; };
-    const sp=document.createElement("span"); sp.textContent="\u8A2A\u5BA2\u9032\u7AD9\u6642\u81EA\u52D5\u5F48\u51FA\u6B64\u516C\u544A";
-    lab.append(cb,sp);
-    const prev=document.createElement("button"); prev.type="button"; prev.className="mini-btn"; prev.textContent="\u9810\u89BD\u5F48\u51FA\u6548\u679C";
-    prev.style.marginTop="10px";
+    its.forEach((it,k)=>{
+      const card=document.createElement("div"); card.className="ann-edit-item";
+      const top=document.createElement("div"); top.className="ann-edit-top";
+      const no=document.createElement("span"); no.className="ann-no"; no.textContent="第 "+(k+1)+" 則";
+      const ti=document.createElement("input"); ti.type="text"; ti.className="ann-title-in"; ti.value=it.title||"";
+      ti.placeholder="標題(可不填)";
+      ti.oninput=e=>{ it.title=e.target.value; annSync(); };
+      top.append(no,ti);
+      if(its.length>1){
+        const del=document.createElement("button"); del.type="button"; del.className="ann-del"; del.textContent="刪除";
+        del.onclick=()=>{ if(!confirm("確定刪除第 "+(k+1)+" 則公告?")) return; its.splice(k,1); annSync(); render(); };
+        top.appendChild(del);
+      }
+      const ta=document.createElement("textarea"); ta.className="ab-textarea"; ta.value=it.body||"";
+      ta.placeholder="輸入公告內容(可換行)";
+      ta.oninput=e=>{ it.body=e.target.value; annSync(); };
+      const lab=document.createElement("label"); lab.className="ab-popset";
+      const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=(it.popup!==false);
+      cb.onchange=e=>{ it.popup=e.target.checked; annSync(); };
+      const sp=document.createElement("span"); sp.textContent="訪客進站時自動彈出這則公告";
+      lab.append(cb,sp);
+      card.append(top,ta,lab);
+      panel.appendChild(card);
+    });
+    const add=document.createElement("button"); add.type="button"; add.className="ann-add"; add.textContent="＋ 新增一則公告";
+    add.onclick=()=>{ its.push({title:"",body:"",popup:true}); annSync(); render(); };
+    const hint=document.createElement("div"); hint.className="ab-edit-hint"; hint.textContent="修改後請按右上「儲存到雲端」";
+    const prev=document.createElement("button"); prev.type="button"; prev.className="mini-btn"; prev.textContent="預覽彈出效果";
+    prev.style.marginTop="10px"; prev.style.marginLeft="8px";
     prev.onclick=()=>{ const t=document.getElementById("news-title");
-      if(t) t.textContent=(STATE.announcement.title||"\u6700\u65B0\u6D88\u606F");
-      const b=document.getElementById("news-body"); if(b) b.textContent=(STATE.announcement.body||"").trim()||"(\u5C1A\u672A\u8F38\u5165\u516C\u544A\u5167\u5BB9)";
+      if(t) t.textContent=(STATE.announcement.title||"最新消息");
+      const list=its.filter(x=>x.popup!==false&&(x.body||"").trim());
+      const b=document.getElementById("news-body");
+      if(b){ if(list.length) b.innerHTML=annPopupHTML(list); else b.textContent="(沒有要彈出的公告內容)"; }
       document.getElementById("news-modal").classList.add("open"); };
-    panel.append(ta,hint,lab,prev);
+    panel.append(add,prev,hint);
   } else {
-    const has=a.body&&a.body.trim();
-    const box=document.createElement("div"); box.className="ab-readbox"+(has?"":" empty");
-    box.textContent = has ? a.body : "\u76EE\u524D\u7121\u516C\u544A\u4E8B\u9805";
-    panel.appendChild(box);
+    if(!filled.length){
+      const box=document.createElement("div"); box.className="ab-readbox empty";
+      box.textContent="目前無公告事項"; panel.appendChild(box);
+    } else filled.forEach((x,k)=>{
+      const box=document.createElement("div"); box.className="ab-readbox";
+      if(k) box.style.marginTop="10px";
+      if(filled.length>1||x.title){
+        const h=document.createElement("div"); h.className="ann-read-title";
+        h.textContent=(filled.length>1?(k+1)+". ":"")+(x.title||"公告"); box.appendChild(h);
+      }
+      box.appendChild(document.createTextNode(x.body));
+      panel.appendChild(box);
+    });
   }
   wrap.appendChild(panel);
   return wrap;
@@ -3013,16 +3071,16 @@ function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth(
 function maybeShowNews(){
   if(newsShown || editMode) return;
   const a=STATE.announcement||{};
-  const body=(a.body||"").trim();
-  if(!body) return;                       // 沒有公告內容就不打擾
-  if(a.popup===false) return;             // 主管關閉了自動彈出
+  const list=annItems().filter(x=>x.popup!==false&&(x.body||"").trim());
+  if(!list.length) return;                // 沒有要彈出的公告就不打擾
+  const body=list.map(x=>(x.title||"")+"|"+x.body.trim()).join("\n");
   let skip=null;
   try{ skip=localStorage.getItem(newsKey(body)); }catch(e){}
   if(skip===todayStr()) return;           // 同一則公告,今天已勾選不再顯示
   newsShown=true;
   const t=document.getElementById("news-title");
   if(t) t.textContent=(a.title&&a.title.trim())?a.title:"最新消息";
-  const b=document.getElementById("news-body"); if(b) b.textContent=body;
+  const b=document.getElementById("news-body"); if(b) b.innerHTML=annPopupHTML(list);
   const cb=document.getElementById("news-skip"); if(cb) cb.checked=false;
   document.getElementById("news-modal").classList.add("open");
 }
@@ -3030,7 +3088,7 @@ function closeNews(){
   const m=document.getElementById("news-modal"); if(!m) return;
   const cb=document.getElementById("news-skip");
   if(cb&&cb.checked){
-    const body=((STATE.announcement||{}).body||"").trim();
+    const body=annItems().filter(x=>x.popup!==false&&(x.body||"").trim()).map(x=>(x.title||"")+"|"+x.body.trim()).join("\n");
     try{ localStorage.setItem(newsKey(body), todayStr()); }catch(e){}
   }
   m.classList.remove("open");
