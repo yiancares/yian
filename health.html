@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>健康檢查基本資料｜怡安救護站</title><link rel="stylesheet" href="health/style.css"></head><body>
+<header><div><small>怡安救護站</small><h1>健康檢查基本資料</h1></div></header>
+<main>
+<form class="card" id="f" novalidate>
+  <h2 id="ft">填寫受檢人的資料</h2>
+  <div class="hint">同仁和家屬都可以填，一次填一位。<span class="r">＊</span>一定要填，請照身分證填寫。</div>
+  <div class="lg">受檢人是 <span class="r">＊</span></div>
+  <div class="two"><label class="pick"><input type="radio" name="who" value="同仁" checked>同仁本人</label><label class="pick"><input type="radio" name="who" value="家屬">同仁家屬</label></div>
+  <div id="fam" hidden><label class="l" for="staff">是哪位同仁的家屬 <span class="r">＊</span></label><input id="staff" placeholder="同仁姓名"></div>
+  <label class="l" for="name">受檢人姓名 <span class="r">＊</span></label><input id="name" autocomplete="off">
+  <div class="lg">性別 <span class="r">＊</span></div>
+  <div class="two" id="sex"><label class="pick"><input type="radio" name="sex" value="男">男</label><label class="pick"><input type="radio" name="sex" value="女">女</label></div>
+  <div class="lg">生日 <span class="r">＊</span> <small>民國年</small></div>
+  <div class="three"><select id="by" aria-label="出生年"></select><select id="bm" aria-label="出生月"></select><select id="bd" aria-label="出生日"></select></div>
+  <label class="l" for="id">身分證字號 <span class="r">＊</span> <small>外籍請填居留證號碼</small></label><input id="id" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="A123456789">
+  <label class="l" for="tel">手機 <span class="r">＊</span> <small>醫院 APP 登入會用到</small></label><input id="tel" inputmode="numeric" autocomplete="off" placeholder="0912345678">
+  <label class="l" for="addr">地址 <span class="r">＊</span> <small>不用寫郵遞區號、里、鄰</small></label><input id="addr" autocomplete="off" placeholder="台中市南區建國北路一段110號">
+  <details><summary>其他資料（有就填，沒有可以跳過）</summary>
+    <label class="l" for="dept">部門／服務據點</label><input id="dept">
+    <div id="job"><div class="lg">受僱日期 <small>民國年</small></div>
+    <div class="three"><select id="hy" aria-label="受僱年"></select><select id="hm" aria-label="受僱月"></select><select id="hd" aria-label="受僱日"></select></div>
+    <label class="l" for="emp">員工編號</label><input id="emp" autocomplete="off"></div>
+    <label class="l" for="nation">國籍</label><input id="nation" placeholder="外籍請填寫">
+    <label class="l" for="mail">Email</label><input id="mail" type="email" autocomplete="off">
+  </details>
+  <div class="err" id="err" role="alert"></div>
+  <button class="btn p" type="submit">確認，加入名單</button>
+</form>
+<section class="card" id="done" hidden>
+  <h2>已填好 <span id="cnt"></span> 位</h2><div id="list"></div>
+  <button class="btn p" id="out">產生 Excel 並傳送</button>
+  <button class="btn" id="more">再填一位家屬</button>
+  <div id="msg" role="status"></div>
+</section>
+<p class="hint">資料只用來辦理這次健康檢查建檔。這個網頁不會保存你填的內容，關掉就清空；產生的 Excel 有身分證字號，請只傳給公司負責人員。幫家屬填寫前，請先取得他本人同意。</p>
+</main>
+<script src="health/exceljs.min.js"></script><script src="health/common.js"></script>
+<script>
+let P=[], sent=true, READY=null;
+const now=new Date().getFullYear()-1911, opt=(t,a,b)=>{let h=`<option value="">${t}</option>`; for(let i=a;a<b?i<=b:i>=b;i+=a<b?1:-1) h+=`<option value="${String(i).padStart(2,"0")}">${i}</option>`; return h;};
+$("by").innerHTML=opt("年",now,1); $("hy").innerHTML=opt("年",now,40);
+["bm","hm"].forEach(i=>$(i).innerHTML=opt("月",1,12)); ["bd","hd"].forEach(i=>$(i).innerHTML=opt("日",1,31));
+const rad=n=>(document.querySelector(`[name=${n}]:checked`)||{}).value||"";
+const TXT=["staff","name","id","tel","addr","dept","emp","nation","mail"], SEL=["by","bm","bd","hy","hm","hd"];
+function who(){ const fam=rad("who")==="家屬"; $("fam").hidden=!fam; $("job").hidden=fam; }
+document.querySelectorAll("[name=who]").forEach(r=>r.onchange=who);
+$("f").oninput=e=>e.target.classList.remove("bad");
+$("f").onsubmit=e=>{ e.preventDefault(); document.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));
+  const bad=[], no=(id,t)=>{ bad.push(t); $(id).classList.add("bad"); }, fam=rad("who")==="家屬";
+  const p={name:half($("name").value),sex:rad("sex"),birth:$("by").value+$("bm").value+$("bd").value,id:half($("id").value).toUpperCase().replace(/[\s-]/g,""),tel:digits($("tel").value).replace(/^886/,"0"),
+    addr:cleanAddr($("addr").value),dept:half($("dept").value),hire:fam?"":$("hy").value+$("hm").value+$("hd").value,emp:fam?"":half($("emp").value),nation:half($("nation").value),mail:half($("mail").value),note:fam?half($("staff").value)+"之家屬":""};
+  if(fam&&!half($("staff").value)) no("staff","同仁姓名"); if(!p.name) no("name","姓名"); if(!p.sex) bad.push("性別");
+  if(!$("by").value||!$("bm").value||!$("bd").value||!rocOK(p.birth)) ["by","bm","bd"].forEach((i,k)=>k?$(i).classList.add("bad"):no(i,"生日"));
+  if(!idOK(p.id)) no("id","身分證字號（請確認有沒有打錯）"); if(!/^09\d{8}$/.test(p.tel)) no("tel","手機（09 開頭共 10 碼）"); if(p.addr.length<6) no("addr","地址");
+  if(p.hire&&(!$("hy").value||!$("hm").value||!$("hd").value||!rocOK(p.hire))){ no("hy","受僱日期"); document.querySelector("details").open=true; }
+  const i1=p.id[1]; if(!bad.length&&((/[18AC]/.test(i1)&&p.sex==="女")||(/[29BD]/.test(i1)&&p.sex==="男"))&&!confirm("身分證字號和性別好像對不起來，確定沒有填錯嗎？")) return;
+  if(!bad.length&&P.some(q=>q.id===p.id)) no("id","這個身分證字號已經在名單裡了");
+  if(bad.length){ $("err").textContent="請檢查："+bad.join("、"); const b=document.querySelector(".bad"); if(b) b.scrollIntoView({block:"center"}); return; }
+  p._f={who:rad("who")}; TXT.concat(SEL).forEach(i=>p._f[i]=$(i).value); P.push(p); changed(); reset(); $("f").hidden=true; $("done").scrollIntoView();
+};
+function changed(){ sent=!P.length; READY=null; $("out").textContent="產生 Excel 並傳送"; $("msg").innerHTML=""; draw(); }
+function reset(){ $("f").reset(); $("err").textContent=""; who(); }
+function draw(){ $("done").hidden=!P.length; $("cnt").textContent=P.length;
+  $("list").innerHTML=P.map((p,i)=>`<div class="person"><div><b>${esc(p.name)}</b>（${p.sex}）${p.note?`<span class="hint">${esc(p.note)}</span>`:""}<br><span class="hint">生日 ${p.birth}　${esc(p.id)}　${p.tel}<br>${esc(p.addr)}</span></div><button class="btn s" data-e="${i}">修改</button><button class="btn s" data-d="${i}">刪除</button></div>`).join(""); if(!P.length) $("f").hidden=false; }
+$("list").onclick=e=>{ const d=e.target.dataset; if(d.d!=null){ if(confirm("要刪除這位的資料嗎？")){ P.splice(+d.d,1); changed(); } }
+  if(d.e!=null){ if(!$("f").hidden&&$("name").value&&!confirm("正在填的資料還沒加入名單，要放棄嗎？")) return; const p=P.splice(+d.e,1)[0]; changed(); reset(); $("f").hidden=false;
+    document.querySelector(`[name=who][value=${p._f.who}]`).checked=true; document.querySelector(`[name=sex][value=${p.sex}]`).checked=true; TXT.concat(SEL).forEach(i=>$(i).value=p._f[i]); who(); $("f").scrollIntoView(); } };
+$("more").onclick=()=>{ reset(); document.querySelector("[name=who][value=家屬]").checked=true; $("staff").value=P[0].note?P[0]._f.staff:P[0].name; who(); $("f").hidden=false; $("f").scrollIntoView(); };
+$("out").onclick=async()=>{ const b=$("out"); 
+  if(!$("f").hidden&&$("name").value&&!confirm("上面還有一位沒有加入名單，要直接產生嗎？")) return;
+  b.disabled=true;
+  try{
+    if(!READY){ const nm=P[0].name.replace(/[^\p{L}\d]/gu,"")||"資料"; READY=new File([await buildXlsx(P)],`健檢資料_${nm}${P.length>1?`等${P.length}人`:""}_${stamp()}.xlsx`,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}); }
+    let shared=false;
+    if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[READY]})){
+      try{ await navigator.share({files:[READY]}); shared=true; }catch(e){ if(e.name==="AbortError"){ $("msg").innerHTML='<div class="warn">還沒傳出去，請再按一次按鈕，選 LINE 傳給負責人員。</div>'; b.disabled=false; return; } }
+    }
+    if(!shared) download(READY,READY.name);
+    sent=true; $("msg").innerHTML=shared?'<div class="ok"><b>完成了！</b>請確認檔案已經傳給負責人員。</div>':`<div class="ok"><b>Excel 已下載：</b>${esc(READY.name)}<br>請到手機或電腦的「下載」資料夾找到檔案，用 LINE 傳給負責人員。</div>`;
+  }catch(e){ $("msg").innerHTML=`<div class="warn">${esc(e.message||"產生失敗，請再試一次")}</div>`; }
+  b.disabled=false; };
+addEventListener("beforeunload",e=>{ if(!sent) e.preventDefault(); });
+</script></body></html>
