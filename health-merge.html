@@ -1,22 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>健檢資料彙整｜怡安救護站</title><link rel="stylesheet" href="health/style.css"></head><body>
-<header><div><small>怡安救護站</small><h1>健檢資料彙整</h1></div></header>
-<main><section class="card"><h2>1. 選擇大家傳來的 Excel</h2><div class="hint">可以一次選很多個，也可以分次加。檔案只在你的裝置上處理，不會上傳。</div>
-<input type="file" id="files" accept=".xlsx" multiple style="margin-top:12px;width:100%"><div id="msg" role="status"></div></section>
-<section class="card" id="res" hidden><h2>2. 確認名單（<span id="cnt"></span> 位）</h2><div id="list"></div>
+<title>健檢名單下載｜怡安救護站</title><link rel="stylesheet" href="health/style.css"></head><body>
+<header><div><small>怡安救護站・管理者</small><h1>健檢名單下載</h1></div></header>
+<main><form class="card" id="login" hidden><h2>請先登入</h2><div class="hint">用班表網站的管理者帳號（姓名＋密碼）</div>
+<label class="l" for="u">姓名</label><input id="u" autocomplete="username"><label class="l" for="p">密碼</label><input id="p" type="password" autocomplete="current-password">
+<div class="err" id="lerr" role="alert"></div><button class="btn p">登入</button></form>
+<section class="card" id="res" hidden><h2>已收到 <span id="cnt">0</span> 位</h2><button class="btn s" id="re">重新整理</button><div id="list" style="margin-top:12px"></div>
 <label class="l" for="plan">方案 <small>整批套用，可不填</small></label><input id="plan" placeholder="醫囑組套名稱">
 <label class="l" for="special">特殊作業類別 <small>整批套用，可不填</small></label><input id="special" placeholder="例：01+02">
-<button class="btn p" id="out">合併成一份 Excel</button></section></main>
+<button class="btn p" id="out">下載 Excel</button><div id="msg" role="status"></div></section></main>
 <script src="health/exceljs.min.js"></script><script src="health/common.js"></script>
 <script>
-let M=new Map();
-$("files").onchange=async e=>{ const w=[]; let dup=0,add=0;
-  for(const f of [...e.target.files].sort((a,b)=>a.lastModified-b.lastModified)){ try{ const wb=new ExcelJS.Workbook(); await wb.xlsx.load(await f.arrayBuffer()); const ws=wb.getWorksheet(SHEET); if(!ws||!/姓名/.test(ws.getCell("B1").text)) throw 0; let n=0;
-    for(let r=2;r<=ws.rowCount;r++){ const p={}; COLS.forEach((k,c)=>p[k]=half(ws.getCell(r,c+1).text)); if(!p.name&&!p.id) continue; n++; const k=p.id||f.name+r; if(M.has(k)) dup++; else add++; M.set(k,p); }
-    if(!n) w.push(f.name+"：裡面沒有資料"); }catch(x){ w.push(f.name+"：不是健檢公版格式，已略過"); } }
-  e.target.value=""; $("msg").innerHTML=`<div class="ok">新增 ${add} 位${dup?`，${dup} 位重複，已改用較新的檔案`:""}。</div>`+(w.length?`<div class="warn">${w.map(esc).join("<br>")}</div>`:""); draw(); };
-function draw(){ $("res").hidden=!M.size; $("cnt").textContent=M.size; $("list").innerHTML=[...M].map(([k,p])=>{ const e=check(p); return `<div class="person"><div><b>${esc(p.name)}</b> <span class="hint">${esc(p.dept)} ${esc(p.note)}</span>${e.length?`<br><span class="r">請確認：${e.join("、")}</span>`:""}</div><button class="btn s" data-k="${esc(k)}">移除</button></div>`; }).join(""); }
-$("list").onclick=e=>{ const k=e.target.dataset.k; if(k!=null){ M.delete(k); draw(); } };
-$("out").onclick=async()=>{ const pl=half($("plan").value), sp=half($("special").value); try{ download(await buildXlsx([...M.values()].map(p=>({...p,plan:pl||p.plan,special:sp||p.special}))),`健檢人事資料_${M.size}人_${stamp()}.xlsx`); }catch(e){ $("msg").innerHTML=`<div class="warn">${esc(e.message)}</div>`; } };
+if(/\bLine\//i.test(navigator.userAgent)&&!/openExternalBrowser=1/.test(location.search)) location.replace(location.pathname+"?openExternalBrowser=1");
+const KEY="yian_admin_central"; let C=null,L=[],OFF=new Set(); try{ C=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+function show(on){ $("login").hidden=on; $("res").hidden=!on; }
+async function load(){ if(!C||!C.token) return show(false); show(true); $("list").textContent="讀取中…";
+  try{ L=(await api({action:"healthList",token:C.token})).rows; draw(); }
+  catch(e){ if(e.code==="auth"){ show(false); $("lerr").textContent=C.name?"請用管理者帳號登入。":""; } else $("list").textContent=e.message; } }
+$("login").onsubmit=async e=>{ e.preventDefault(); $("lerr").textContent="登入中…"; try{ const r=await api({action:"login",user:$("u").value.trim(),pass:$("p").value.trim()}); if(!r.token) throw new Error("請先到班表網站開通帳號"); C={name:r.name,role:r.role,site:r.site||"",token:r.token,user:"",pass:""}; try{ localStorage.setItem(KEY,JSON.stringify(C)); }catch(x){} $("p").value=""; $("lerr").textContent=""; load(); }catch(x){ $("lerr").textContent=x.message; } };
+function pick(){ return L.filter(p=>!OFF.has(p.id)); }
+function draw(){ $("cnt").textContent=L.length; $("out").textContent=`下載 Excel（${pick().length} 位）`; $("out").disabled=!pick().length;
+  $("list").innerHTML=L.length?L.map((p,i)=>{ const e=check(p); return `<label class="person"><input type="checkbox" data-i="${i}" ${OFF.has(p.id)?"":"checked"} style="width:20px;height:20px;padding:0;flex:none"><div><b>${esc(p.name)}</b> <span class="hint">${esc(p.dept)} ${esc(p.note)}</span><br><span class="hint">${esc(p.at)} 送出</span>${e.length?`<br><span class="r">請確認：${e.join("、")}</span>`:""}</div></label>`; }).join(""):"還沒有人送出資料。"; }
+$("list").onchange=e=>{ const p=L[e.target.dataset.i]; e.target.checked?OFF.delete(p.id):OFF.add(p.id); draw(); };
+$("re").onclick=load;
+$("out").onclick=async()=>{ const pl=half($("plan").value), sp=half($("special").value), a=pick(); try{ download(await buildXlsx(a.map(p=>({...p,plan:pl||p.plan,special:sp||p.special}))),`健檢人事資料_${a.length}人_${stamp()}.xlsx`); $("msg").innerHTML='<div class="ok">Excel 已下載，可以傳給醫院了。</div>'; }catch(e){ $("msg").innerHTML=`<div class="warn">${esc(e.message)}</div>`; } };
+load();
 </script></body></html>

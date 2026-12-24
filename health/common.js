@@ -35,5 +35,5 @@ async function buildXlsx(list){
 }
 function download(blob,name){ const u=URL.createObjectURL(blob),a=document.createElement("a"); a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),60000); }
 function stamp(){ const d=new Date(); return d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0"); }
-// LINE 內建瀏覽器不能下載檔案，改用手機瀏覽器開啟
-if(/\bLine\//i.test(navigator.userAgent)&&!/openExternalBrowser=1/.test(location.search)) location.replace(location.pathname+"?openExternalBrowser=1");
+const GAS_URL="https://script.google.com/macros/s/AKfycbyGv6f0CgUNkSf5aVNWtf5s4xnmwNRdAHVVM57L4TKc6JQ7i8ImVsFclrE-T0Vv5Ei7/exec";
+async function api(body){ let r; try{ r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}); r=await r.json(); }catch(e){ throw new Error("連不上網路，資料還在，請再按一次"); } if(!r.ok){ const e=new Error(r.error||"失敗，請再試一次"); e.code=r.error; throw e; } return r; }

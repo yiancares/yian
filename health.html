@@ -26,19 +26,20 @@
     <label class="l" for="mail">Email</label><input id="mail" type="email" autocomplete="off">
   </details>
   <div class="err" id="err" role="alert"></div>
-  <button class="btn p" type="submit">確認，加入名單</button>
+  <button class="btn p" type="submit">下一步</button>
 </form>
 <section class="card" id="done" hidden>
-  <h2>已填好 <span id="cnt"></span> 位</h2><div id="list"></div>
-  <button class="btn p" id="out">產生 Excel 並傳送</button>
+  <h2>請確認資料，共 <span id="cnt"></span> 位</h2><div id="list"></div>
+  <button class="btn p" id="out">送出</button>
   <button class="btn" id="more">再填一位家屬</button>
   <div id="msg" role="status"></div>
 </section>
-<p class="hint">資料只用來辦理這次健康檢查建檔。這個網頁不會保存你填的內容，關掉就清空；產生的 Excel 有身分證字號，請只傳給公司負責人員。幫家屬填寫前，請先取得他本人同意。</p>
+<section class="card" id="fin" hidden tabindex="-1"><h2>✔ 已送出，謝謝！</h2><div id="fintx"></div><button class="btn" id="again">再填其他人</button></section>
+<p class="hint">資料只用來辦理這次健康檢查建檔。送出後只有公司管理者看得到。幫家屬填寫前，請先取得他本人同意。</p>
 </main>
-<script src="health/exceljs.min.js"></script><script src="health/common.js"></script>
+<script src="health/common.js"></script>
 <script>
-let P=[], sent=true, READY=null;
+let P=[], sent=true;
 const now=new Date().getFullYear()-1911, opt=(t,a,b)=>{let h=`<option value="">${t}</option>`; for(let i=a;a<b?i<=b:i>=b;i+=a<b?1:-1) h+=`<option value="${String(i).padStart(2,"0")}">${i}</option>`; return h;};
 $("by").innerHTML=opt("年",now,1); $("hy").innerHTML=opt("年",now,40);
 ["bm","hm"].forEach(i=>$(i).innerHTML=opt("月",1,12)); ["bd","hd"].forEach(i=>$(i).innerHTML=opt("日",1,31));
@@ -60,7 +61,7 @@ $("f").onsubmit=e=>{ e.preventDefault(); document.querySelectorAll(".bad").forEa
   if(bad.length){ $("err").textContent="請檢查："+bad.join("、"); const b=document.querySelector(".bad"); if(b) b.scrollIntoView({block:"center"}); return; }
   p._f={who:rad("who")}; TXT.concat(SEL).forEach(i=>p._f[i]=$(i).value); P.push(p); changed(); reset(); $("f").hidden=true; $("done").scrollIntoView();
 };
-function changed(){ sent=!P.length; READY=null; $("out").textContent="產生 Excel 並傳送"; $("msg").innerHTML=""; draw(); }
+function changed(){ sent=!P.length; $("out").textContent=`送出（${P.length} 位）`; $("msg").innerHTML=""; draw(); }
 function reset(){ $("f").reset(); $("err").textContent=""; who(); }
 function draw(){ $("done").hidden=!P.length; $("cnt").textContent=P.length;
   $("list").innerHTML=P.map((p,i)=>`<div class="person"><div><b>${esc(p.name)}</b>（${p.sex}）${p.note?`<span class="hint">${esc(p.note)}</span>`:""}<br><span class="hint">生日 ${p.birth}　${esc(p.id)}　${p.tel}<br>${esc(p.addr)}</span></div><button class="btn s" data-e="${i}">修改</button><button class="btn s" data-d="${i}">刪除</button></div>`).join(""); if(!P.length) $("f").hidden=false; }
@@ -68,18 +69,14 @@ $("list").onclick=e=>{ const d=e.target.dataset; if(d.d!=null){ if(confirm("要�
   if(d.e!=null){ if(!$("f").hidden&&$("name").value&&!confirm("正在填的資料還沒加入名單，要放棄嗎？")) return; const p=P.splice(+d.e,1)[0]; changed(); reset(); $("f").hidden=false;
     document.querySelector(`[name=who][value=${p._f.who}]`).checked=true; document.querySelector(`[name=sex][value=${p.sex}]`).checked=true; TXT.concat(SEL).forEach(i=>$(i).value=p._f[i]); who(); $("f").scrollIntoView(); } };
 $("more").onclick=()=>{ reset(); document.querySelector("[name=who][value=家屬]").checked=true; $("staff").value=P[0].note?P[0]._f.staff:P[0].name; who(); $("f").hidden=false; $("f").scrollIntoView(); };
-$("out").onclick=async()=>{ const b=$("out"); 
-  if(!$("f").hidden&&$("name").value&&!confirm("上面還有一位沒有加入名單，要直接產生嗎？")) return;
-  b.disabled=true;
-  try{
-    if(!READY){ const nm=P[0].name.replace(/[^\p{L}\d]/gu,"")||"資料"; READY=new File([await buildXlsx(P)],`健檢資料_${nm}${P.length>1?`等${P.length}人`:""}_${stamp()}.xlsx`,{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}); }
-    let shared=false;
-    if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[READY]})){
-      try{ await navigator.share({files:[READY]}); shared=true; }catch(e){ if(e.name==="AbortError"){ $("msg").innerHTML='<div class="warn">還沒傳出去，請再按一次按鈕，選 LINE 傳給負責人員。</div>'; b.disabled=false; return; } }
-    }
-    if(!shared) download(READY,READY.name);
-    sent=true; $("msg").innerHTML=shared?'<div class="ok"><b>完成了！</b>請確認檔案已經傳給負責人員。</div>':`<div class="ok"><b>Excel 已下載：</b>${esc(READY.name)}<br>請到手機或電腦的「下載」資料夾找到檔案，用 LINE 傳給負責人員。</div>`;
-  }catch(e){ $("msg").innerHTML=`<div class="warn">${esc(e.message||"產生失敗，請再試一次")}</div>`; }
+$("out").onclick=async()=>{ const b=$("out");
+  if(!$("f").hidden&&$("name").value&&!confirm("上面還有一位沒有按「下一步」，要先送出其他人嗎？")) return;
+  b.disabled=true; b.textContent="送出中…"; $("msg").innerHTML="";
+  try{ await api({action:"healthSubmit",people:P.map(({_f,...p})=>p)});
+    $("fintx").textContent=`已收到 ${P.map(p=>p.name).join("、")} 的資料，可以關掉這個網頁了。資料有錯的話，重新填一次送出就好。`;
+    P=[]; changed(); reset(); $("f").hidden=true; $("fin").hidden=false; $("fin").scrollIntoView(); $("fin").focus();
+  }catch(e){ $("msg").innerHTML=`<div class="warn">${esc(e.message)}</div>`; b.textContent=`送出（${P.length} 位）`; }
   b.disabled=false; };
+$("again").onclick=()=>{ $("fin").hidden=true; $("f").hidden=false; $("f").scrollIntoView(); };
 addEventListener("beforeunload",e=>{ if(!sent) e.preventDefault(); });
 </script></body></html>
